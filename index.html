@@ -1337,21 +1337,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <p class="text-xs text-[var(--muted)] leading-relaxed">업로드한 교재 페이지의 <strong>실제 단원 배지·본문 제목·코너명(Power Dialog, Power Article, Power Note, Vocabulary 등)·순서·모든 예문과 내용</strong>을 임의 변형 없이 교재 구성 그대로 반영합니다.</p>
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
-          <label class="block text-xs font-bold text-[var(--muted)]">Gemini API 키 (미리보기에서는 비워두면 자동 연결)</label>
+          <label class="block text-xs font-bold text-[var(--muted)]">Gemini API 키 (동기화된 기기끼리 자동 공유됨)</label>
           <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-[var(--acc)] underline">무료 키 발급 ↗</a>
         </div>
         <div class="flex items-center gap-1.5">
-          <input id="inp-photo-key" type="password" autocomplete="off" spellcheck="false" placeholder="AQ... 또는 AIza... 키 (미리보기 시 비워두기)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-mono">
+          <input id="inp-photo-key" type="password" autocomplete="off" spellcheck="false" placeholder="AQ... 또는 AIza... 키 입력 (한 기기만 등록하면 자동 연동)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-mono">
           <button type="button" onclick="app.toggleKeyVis('inp-photo-key', this)" class="tb-btn px-2.5 py-2 text-[11px] shrink-0">표시</button>
           <button type="button" onclick="app.clearPhotoKey()" class="tb-btn px-2.5 py-2 text-[11px] shrink-0">지움</button>
         </div>
-        <p class="text-[11px] text-[var(--muted)]">※ 외부 앱(Netlify 등) 이용 시 <code class="font-mono text-[var(--acc)]">AQ.</code> 또는 <code class="font-mono text-[var(--acc)]">AIza</code>로 시작하는 API 키를 입력해 주세요.</p>
+        <p class="text-[11px] text-[var(--muted)]">※ 아이폰·아이패드(Netlify 등 외부 웹앱)에서는 <code class="font-mono text-[var(--acc)]">AQ.</code> 또는 <code class="font-mono text-[var(--acc)]">AIza</code> 키가 필요하며, 한 기기에 저장 후 동기화하면 다른 기기에도 자동 적용됩니다.</p>
       </div>
-      <div>
-        <label class="tb-btn w-full py-3 border border-dashed border-[var(--acc)] text-xs font-extrabold cursor-pointer">
+      <div class="relative">
+        <label for="inp-photo-files" class="tb-btn w-full py-3 border border-dashed border-[var(--acc)] text-xs font-extrabold cursor-pointer">
           📷 교재 사진 선택 (페이지 순서대로 여러 장 가능)
-          <input id="inp-photo-files" type="file" accept="image/*,.heic,.heif" multiple="" class="hidden" onchange="app.handlePhotoFiles(this)">
         </label>
+        <input id="inp-photo-files" type="file" accept="image/*" multiple="" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none" onchange="app.handlePhotoFiles(this)">
         <div id="photo-file-info" class="text-xs text-[var(--muted)] mt-1.5 text-center leading-relaxed">선택된 사진 없음</div>
       </div>
       <div id="photo-mode-wrap" class="hidden space-y-1.5">
@@ -1463,11 +1463,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <div class="p-3.5 rounded-xl tb-sub space-y-1.5 text-xs">
         <div class="flex items-center justify-between gap-2">
-          <span id="sync-modal-state" class="font-extrabold text-[var(--acc)]">📱 미리보기 로컬 저장 (배포 주소 접속 시 자동 클라우드 연동)</span>
+          <span id="sync-modal-state" class="font-extrabold text-[var(--acc)]">📱 미리보기 로컬 상태 (아래 코드 입력 시 외부 기기와 즉시 연동)</span>
           <button onclick="app.syncNow(true, false, true)" class="tb-btn tb-btn-acc px-2.5 py-1 text-[11px]">🔄 지금 동기화</button>
         </div>
         <div id="sync-modal-room" class="text-[11.5px] font-extrabold text-[var(--ink)]">연결 방: 로컬 미리보기</div>
-        <div id="sync-modal-meta" class="text-[11px] text-[var(--muted)] font-medium">마지막 동기화 오전 12:05:48 · 수록 회차 5강 · 필기 0강 · 단어장 0개</div>
+        <div id="sync-modal-direct" class="hidden text-[11px] font-bold text-[var(--acc)]"></div>
+        <div id="sync-modal-meta" class="text-[11px] text-[var(--muted)] font-medium">최근 동기화 오전 12:39:12 · 5강 · 필기 0강 · 단어장 0개 · API키 미등록</div>
       </div>
 
       <div class="space-y-2 text-xs font-bold">
@@ -2493,6 +2494,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         hlWidth: 16,
         eraserWidth: 20,
         apiKey: '',
+        apiKeyAt: 0,
         bandiUrl: 'bandi://',
         syncMode: 'auto', // 'auto' (same deployed URL / seed) | 'custom' (user-specified code)
         syncCode: '',
@@ -2530,9 +2532,31 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       _suppressNextClick: false,
       _confirmTimers: {},
 
+      cleanApiKey(k) {
+        return String(k || '').replace(/[\s\u200B-\u200D\uFEFF"'‘’“”`]/g, '').trim();
+      },
+
       isValidApiKey(k) {
-        const s = String(k || '').trim();
-        return /^(?:AIza[0-9A-Za-z_-]{25,}|AQ\.[0-9A-Za-z._-]{20,})$/.test(s);
+        const s = this.cleanApiKey(k);
+        return /^(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z._-]{16,})$/.test(s);
+      },
+
+      encodeKeyForSync(k) {
+        const clean = this.cleanApiKey(k);
+        if (!this.isValidApiKey(clean)) return '';
+        try {
+          const x = Array.from(clean).map((ch, idx) => String.fromCharCode(ch.charCodeAt(0) ^ (19 + (idx % 13)))).join('');
+          return btoa(x);
+        } catch (_) { return ''; }
+      },
+
+      decodeKeyFromSync(enc) {
+        if (!enc) return '';
+        try {
+          const bin = atob(String(enc));
+          const out = Array.from(bin).map((ch, idx) => String.fromCharCode(ch.charCodeAt(0) ^ (19 + (idx % 13)))).join('');
+          return this.isValidApiKey(out) ? this.cleanApiKey(out) : '';
+        } catch (_) { return ''; }
       },
 
       init() {
@@ -2562,9 +2586,10 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           }
           // Load embedded or URL-shared sync seed so all devices visiting the same deployed URL share one sync room
           this.bootstrapSyncSeed();
-          // Clean up any accidentally autofilled non-Gemini password (accepts both 'AQ.' and 'AIza' keys)
-          if (this.state.apiKey && !this.isValidApiKey(this.state.apiKey)) {
-            this.state.apiKey = '';
+          // Sanitize & clean up any accidentally autofilled non-Gemini password (accepts both 'AQ.' and 'AIza' keys)
+          if (this.state.apiKey) {
+            const cleaned = this.cleanApiKey(this.state.apiKey);
+            this.state.apiKey = this.isValidApiKey(cleaned) ? cleaned : '';
           }
           // Strip any legacy bottom handwriting copy sections
           this.state.lessons.forEach(l => {
@@ -3817,15 +3842,15 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           const prompt = `Return pure JSON {"w":"dictionary base form","r":"${h.lang === 'ja' ? 'hiragana reading' : 'POS e.g. noun/verb/adj/idiom'}","m":"concise Korean meaning in this sentence"} for the word "${h.w}" in the sentence: "${h.sent || h.w}"`;
           const payload = {
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json', temperature: 0.1, maxOutputTokens: 256 }
+            generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 2048 }
           };
-          const key = (this.state.apiKey || '').trim();
-          const data = this.isValidApiKey(key)
-            ? await this.callGeminiWithKey(key, payload)
-            : await this.callGeminiWithRetry('gemini-3-flash-preview', '', payload);
-          const raw = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-          const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
-          const res = JSON.parse(raw.slice(s, e + 1));
+          let key = this.cleanApiKey(this.state.apiKey);
+          if (!key && this.isDeployedSite()) {
+            await this.pullFromCloudSilent();
+            key = this.cleanApiKey(this.state.apiKey);
+          }
+          const data = await this.callGeminiWithKey(key, payload);
+          const res = this.extractModelJson(data);
           if (res && res.m) {
             const w = (res.w || h.w).trim();
             const r = (res.r || '').trim();
@@ -3844,7 +3869,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
             this.toast(`'${w}' 뜻이 오프라인 사전에 저장되었습니다.`);
           }
         } catch (_) {
-          if (btn) { btn.disabled = false; btn.textContent = '✨ AI 문맥 뜻 자동 채우기 (API 키 확인 또는 뜻 편집 이용)'; }
+          if (btn) { btn.disabled = false; btn.textContent = '✨ AI 문맥 뜻 자동 채우기 (설정에서 API 키 확인 또는 뜻 편집)'; }
         }
       },
 
@@ -4169,11 +4194,53 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       },
 
       /* =====================================================================
-         4-B. MULTI-DEVICE REAL-TIME CLOUD SYNC (Lessons, Ink, Vocab, Dict)
+         4-B. MULTI-DEVICE REAL-TIME CLOUD SYNC (Lessons, Ink, Vocab, Dict, Key)
       ===================================================================== */
       isDirectBlobId(s) {
         const v = String(s || '').trim();
         return /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{24}|[0-9]{15,24})$/i.test(v);
+      },
+
+      encodeDirectCode(blobId) {
+        const v = String(blobId || '').trim();
+        if (!this.isDirectBlobId(v)) return '';
+        try {
+          if (/^[0-9]{15,24}$/.test(v)) {
+            return 'JB-' + BigInt(v).toString(36).toUpperCase();
+          }
+          if (/^[0-9a-f]{8}-/i.test(v)) {
+            const hex = v.replace(/-/g, '').toLowerCase();
+            return 'JU-' + BigInt('0x' + hex).toString(36).toUpperCase();
+          }
+          if (/^[0-9a-f]{24}$/i.test(v)) {
+            return 'JM-' + BigInt('0x' + v.toLowerCase()).toString(36).toUpperCase();
+          }
+        } catch (_) {}
+        return v;
+      },
+
+      decodeDirectCode(code) {
+        const v = String(code || '').trim();
+        if (this.isDirectBlobId(v)) return v;
+        const m = v.match(/^(JB|JU|JM)-([0-9A-Z]+)$/i);
+        if (!m) return '';
+        try {
+          const kind = m[1].toUpperCase();
+          const body = m[2].toLowerCase();
+          let n = 0n;
+          for (const ch of body) {
+            const d = parseInt(ch, 36);
+            if (Number.isNaN(d)) return '';
+            n = n * 36n + BigInt(d);
+          }
+          if (kind === 'JB') return n.toString(10);
+          if (kind === 'JM') return n.toString(16).padStart(24, '0');
+          if (kind === 'JU') {
+            const h = n.toString(16).padStart(32, '0');
+            return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
+          }
+        } catch (_) {}
+        return '';
       },
 
       isDeployedSite() {
@@ -4209,13 +4276,19 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       getActiveRoomInfo() {
         if (this.state.syncMode === 'custom' && (this.state.syncCode || '').trim()) {
           const code = this.state.syncCode.trim();
-          if (this.isDirectBlobId(code)) {
-            return { mode: 'direct', label: code.slice(0, 12) + '…', dirKey: '', directBlobId: code };
+          const decodedBlob = this.decodeDirectCode(code);
+          if (decodedBlob) {
+            return {
+              mode: 'direct',
+              label: code.length > 16 ? (code.slice(0, 14) + '…') : code,
+              dirKey: 'ebsd5_' + this.hashStringHex(decodedBlob.toLowerCase()),
+              directBlobId: decodedBlob
+            };
           }
           return {
             mode: 'custom',
             label: code,
-            dirKey: 'ebsc4_' + this.hashStringHex(code.toLowerCase()),
+            dirKey: 'ebsc5_' + this.hashStringHex(code.toLowerCase()),
             directBlobId: ''
           };
         }
@@ -4224,19 +4297,25 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           return {
             mode: 'site',
             label: 'SITE-' + hex.slice(0, 6).toUpperCase(),
-            dirKey: 'ebss4_' + hex,
+            dirKey: 'ebss5_' + hex,
             directBlobId: ''
           };
         }
         if ((this.state.syncCode || '').trim()) {
           const code = this.state.syncCode.trim();
-          if (this.isDirectBlobId(code)) {
-            return { mode: 'seed', label: code.slice(0, 12) + '…', dirKey: '', directBlobId: code };
+          const decodedBlob = this.decodeDirectCode(code);
+          if (decodedBlob) {
+            return {
+              mode: 'seed',
+              label: code.length > 16 ? (code.slice(0, 14) + '…') : code,
+              dirKey: 'ebsd5_' + this.hashStringHex(decodedBlob.toLowerCase()),
+              directBlobId: decodedBlob
+            };
           }
           return {
             mode: 'seed',
             label: code,
-            dirKey: 'ebsc4_' + this.hashStringHex(code.toLowerCase()),
+            dirKey: 'ebsc5_' + this.hashStringHex(code.toLowerCase()),
             directBlobId: ''
           };
         }
@@ -4251,7 +4330,8 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           if (urlSync) {
             this.state.syncMode = 'custom';
             this.state.syncCode = urlSync;
-            this.state.syncBlobId = this.isDirectBlobId(urlSync) ? urlSync : '';
+            const dec = this.decodeDirectCode(urlSync);
+            this.state.syncBlobId = dec || '';
           }
           if (urlDb && /^https?:\/\//i.test(urlDb)) this.state.syncDbUrl = urlDb;
           if (urlSync || urlDb) {
@@ -4299,7 +4379,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           btn.classList.remove('is-syncing');
           ico.textContent = '⚠️';
           ico.classList.remove('sync-spin');
-          txt.textContent = labelText || '동기화 재시도';
+          txt.textContent = labelText || '동기화 확인';
           dot.className = 'sync-dot warn';
         } else {
           btn.classList.remove('is-syncing');
@@ -4332,7 +4412,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         let lastWakeSync = 0;
         const onWake = () => {
           const now = Date.now();
-          if (now - lastWakeSync < 3500 || this._isDrawingStroke) return;
+          if (now - lastWakeSync < 3000 || this._isDrawingStroke) return;
           lastWakeSync = now;
           this.syncNow(true, true);
         };
@@ -4343,16 +4423,20 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         window.addEventListener('pageshow', onWake);
         window.addEventListener('online', () => this.syncNow(true, true));
 
-        // Live background pull every 12s across iPhone <-> iPad <-> Galaxy Tab
+        // Live background pull every 10s across iPhone <-> iPad <-> Galaxy Tab
         setInterval(() => {
           if (document.visibilityState === 'visible' && !this._isDrawingStroke && !this._syncInFlight) {
             if (this.state.dirtySync) this.syncNow(true, true);
             else this.pullFromCloudSilent();
           }
-        }, 12000);
+        }, 10000);
 
-        // Initial startup cloud sync & merge
-        this.syncNow(true, true);
+        // Initial startup cloud sync & merge (also pushes any existing iPhone lessons into the shared cloud room)
+        const hasCustomLessons = (this.state.lessons || []).length > DEFAULT_LESSONS.length
+          || Object.keys(this.state.inkMeta || {}).length > 0
+          || (this.state.vocab || []).length > 0
+          || Boolean(this.state.apiKey);
+        this.syncNow(true, true, hasCustomLessons);
       },
 
       broadcastLocalSync() {
@@ -4389,8 +4473,10 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
 
       buildSyncPayload() {
         return {
-          v: 4,
+          v: 5,
           updatedAt: this.state.updatedAt || Date.now(),
+          apiKeyEnc: this.encodeKeyForSync(this.state.apiKey),
+          apiKeyAt: this.state.apiKey ? (this.state.apiKeyAt || this.state.updatedAt || 1) : 0,
           courses: this.state.courses,
           lessons: this.state.lessons,
           vocab: this.state.vocab,
@@ -4405,6 +4491,9 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       hasLocalUnsyncedData(remote) {
         if (!remote || typeof remote !== 'object') return true;
         if (this.state.dirtySync) return true;
+
+        if (this.state.apiKey && !remote.apiKeyEnc) return true;
+        if (this.state.apiKey && (this.state.apiKeyAt || 0) > (remote.apiKeyAt || 0)) return true;
 
         const rLesMap = new Map((remote.lessons || []).filter(Boolean).map(l => [l.id, l]));
         const rDelLes = remote.deletedLessons || {};
@@ -4443,6 +4532,21 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         let dataChanged = false;
         let inkChanged = false;
 
+        // 0. Sync Gemini API key across user's own devices (so iPad automatically gets iPhone's saved key)
+        if (remote.apiKeyEnc) {
+          const remoteKey = this.decodeKeyFromSync(remote.apiKeyEnc);
+          const rKeyAt = remote.apiKeyAt || remote.updatedAt || 1;
+          if (remoteKey && (!this.state.apiKey || rKeyAt > (this.state.apiKeyAt || 0))) {
+            this.state.apiKey = remoteKey;
+            this.state.apiKeyAt = rKeyAt;
+            const pInp = document.getElementById('inp-photo-key');
+            if (pInp && !pInp.value) pInp.value = remoteKey;
+            const sInp = document.getElementById('set-api-key');
+            if (sInp && !sInp.value) sInp.value = remoteKey;
+            dataChanged = true;
+          }
+        }
+
         // 1. Merge deletion tombstones
         const delLes = { ...(this.state.deletedLessons || {}) };
         Object.entries(remote.deletedLessons || {}).forEach(([id, ts]) => {
@@ -4456,7 +4560,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         });
         this.state.deletedVocab = delVoc;
 
-        // 2. Merge textbook lessons (union merge: preserves newly photographed chapters from iPhone onto iPad & Galaxy Tab)
+        // 2. Merge textbook lessons (union merge across iPhone <-> iPad <-> Galaxy Tab)
         if (Array.isArray(remote.lessons) && remote.lessons.length) {
           const localMap = new Map((this.state.lessons || []).map(l => [l.id, l]));
           const mergedLessons = [...(this.state.lessons || [])];
@@ -4564,7 +4668,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         return dataChanged || inkChanged;
       },
 
-      async fetchWithTimeout(url, opts = {}, ms = 6500) {
+      async fetchWithTimeout(url, opts = {}, ms = 7000) {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
         try {
@@ -4583,15 +4687,50 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         return `${rawDb}/ebs_audio_sync/${encodeURIComponent(safeRoom)}.json`;
       },
 
-      /* Directory Service Lookup & Registration (maps deterministic site URL or short code -> shared JSONBlob ID) */
+      /* Primary Deterministic Edge KV (Cloudflare Workers KV — Zero CORS Preflight, Direct Room Key, up to 25MB) */
+      async edgeKvGet(key) {
+        if (!key) return null;
+        try {
+          const resp = await this.fetchWithTimeout(`https://kvs.ix.workers.dev/ebs_audio_v5/${encodeURIComponent(key)}.json?_t=${Date.now()}`, {
+            method: 'GET'
+          }, 6500);
+          if (resp.status === 404 || !resp.ok) return null;
+          const txt = (await resp.text()).trim();
+          if (!txt || txt[0] !== '{') return null;
+          return JSON.parse(txt);
+        } catch (_) {
+          return null;
+        }
+      },
+
+      async edgeKvPut(key, obj) {
+        if (!key) return false;
+        try {
+          // Use POST with plain string body (CORS Simple Request -> skips OPTIONS preflight on iPadOS Safari!)
+          const resp = await this.fetchWithTimeout(`https://kvs.ix.workers.dev/ebs_audio_v5/${encodeURIComponent(key)}.json`, {
+            method: 'POST',
+            body: JSON.stringify(obj)
+          }, 8000);
+          return resp.ok;
+        } catch (_) {
+          return false;
+        }
+      },
+
+      /* Secondary Directory & JSONBlob Mirror */
       async dirGetBlobId(dirKey) {
         if (!dirKey) return '';
+        try {
+          const ptr = await this.edgeKvGet(dirKey + '_ptr');
+          if (ptr && this.isDirectBlobId(ptr.blobId)) return ptr.blobId;
+        } catch (_) {}
+
         const appKeys = ['3cg7aby9', 'zkwqn46r'];
         for (const ak of appKeys) {
           try {
-            const resp = await this.fetchWithTimeout(`https://keyvalue.immanuel.co/api/KeyVal/GetValue/${ak}/${encodeURIComponent(dirKey)}`, {
+            const resp = await this.fetchWithTimeout(`https://keyvalue.immanuel.co/api/KeyVal/GetValue/${ak}/${encodeURIComponent(dirKey)}?_t=${Date.now()}`, {
               method: 'GET'
-            }, 4500);
+            }, 4000);
             if (!resp.ok) continue;
             let val = (await resp.text()).trim();
             if (val.startsWith('"') && val.endsWith('"')) {
@@ -4607,11 +4746,15 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       async dirSetBlobId(dirKey, blobId) {
         if (!dirKey || !this.isDirectBlobId(blobId)) return;
         const appKeys = ['3cg7aby9', 'zkwqn46r'];
-        await Promise.allSettled(appKeys.map(ak =>
-          this.fetchWithTimeout(`https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${ak}/${encodeURIComponent(dirKey)}/${encodeURIComponent(blobId)}`, {
-            method: 'POST'
-          }, 4500)
-        ));
+        await Promise.allSettled([
+          this.edgeKvPut(dirKey + '_ptr', { blobId, updatedAt: Date.now() }),
+          ...appKeys.map(ak =>
+            this.fetchWithTimeout(`https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${ak}/${encodeURIComponent(dirKey)}/${encodeURIComponent(blobId)}`, {
+              method: 'POST',
+              body: ''
+            }, 4000)
+          )
+        ]);
       },
 
       extractBlobIdFromHeaders(resp) {
@@ -4646,13 +4789,33 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       },
 
       async getJsonBlob(blobId) {
-        const resp = await this.fetchWithTimeout(`https://jsonblob.com/api/jsonBlob/${encodeURIComponent(blobId)}`, {
+        const resp = await this.fetchWithTimeout(`https://jsonblob.com/api/jsonBlob/${encodeURIComponent(blobId)}?_t=${Date.now()}`, {
           method: 'GET',
           headers: { 'Accept': 'application/json' }
         }, 6500);
         if (resp.status === 404) return null;
         if (!resp.ok) throw new Error('BLOB_GET_' + resp.status);
         return await resp.json();
+      },
+
+      async pullFullJsonBlob(blobId) {
+        if (!this.isDirectBlobId(blobId)) return null;
+        const master = await this.getJsonBlob(blobId);
+        if (!master) return null;
+        if (Array.isArray(master.chunkBlobIds) && master.chunkBlobIds.length) {
+          this.state.chunkBlobIds = master.chunkBlobIds;
+          const chunks = await Promise.all(master.chunkBlobIds.map(cid => this.getJsonBlob(cid).catch(() => null)));
+          const extraLessons = [];
+          const extraInk = {};
+          chunks.forEach(ch => {
+            if (!ch) return;
+            if (Array.isArray(ch.lessons)) extraLessons.push(...ch.lessons);
+            if (ch.inkMap && typeof ch.inkMap === 'object') Object.assign(extraInk, ch.inkMap);
+          });
+          master.lessons = [...(master.lessons || []), ...extraLessons];
+          master.inkMap = { ...(master.inkMap || {}), ...extraInk };
+        }
+        return master;
       },
 
       async resolveCloudBlobId() {
@@ -4665,7 +4828,6 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           const mapped = await this.dirGetBlobId(info.dirKey);
           if (mapped) {
             if (this.state.syncBlobId && this.state.syncBlobId !== mapped) {
-              // Another device registered the canonical room blob; remember previous local blob to rescue any data
               this.state.legacyBlobId = this.state.syncBlobId;
             }
             this.state.syncBlobId = mapped;
@@ -4681,13 +4843,13 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       },
 
       async cloudPull() {
-        // Rescue & merge one-time legacy v3 blob if present
+        // Rescue & merge any previous isolated JSONBlob so chapters already converted on iPhone are never lost
         if (this.isDirectBlobId(this.state.legacyBlobId)) {
           const oldId = this.state.legacyBlobId;
           this.state.legacyBlobId = '';
           safeLS.set('ebs_study_state_v3', this.state);
           try {
-            const legacyData = await this.getJsonBlob(oldId);
+            const legacyData = await this.pullFullJsonBlob(oldId);
             if (legacyData) await this.mergeRemotePayload(legacyData);
           } catch (_) {}
         }
@@ -4703,28 +4865,31 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const info = this.getActiveRoomInfo();
         if (info.mode === 'local') return null;
 
-        const blobId = await this.resolveCloudBlobId();
-        if (!blobId) return null;
-
-        const master = await this.getJsonBlob(blobId);
-        if (!master) return null;
-        this.syncCloudLinked = true;
-
-        // Reassemble overflow chunks transparently when user has many photographed lessons + stylus ink
-        if (Array.isArray(master.chunkBlobIds) && master.chunkBlobIds.length) {
-          this.state.chunkBlobIds = master.chunkBlobIds;
-          const chunks = await Promise.all(master.chunkBlobIds.map(cid => this.getJsonBlob(cid).catch(() => null)));
-          const extraLessons = [];
-          const extraInk = {};
-          chunks.forEach(ch => {
-            if (!ch) return;
-            if (Array.isArray(ch.lessons)) extraLessons.push(...ch.lessons);
-            if (ch.inkMap && typeof ch.inkMap === 'object') Object.assign(extraInk, ch.inkMap);
-          });
-          master.lessons = [...(master.lessons || []), ...extraLessons];
-          master.inkMap = { ...(master.inkMap || {}), ...extraInk };
+        // Fetch from BOTH deterministic Cloudflare Edge KV and JSONBlob mirror in parallel & merge!
+        const tasks = [];
+        if (info.dirKey) {
+          tasks.push(this.edgeKvGet(info.dirKey).catch(() => null));
+        } else {
+          tasks.push(Promise.resolve(null));
         }
-        return master;
+        tasks.push((async () => {
+          try {
+            const blobId = await this.resolveCloudBlobId();
+            return blobId ? await this.pullFullJsonBlob(blobId) : null;
+          } catch (_) {
+            return null;
+          }
+        })());
+
+        const [kvData, blobData] = await Promise.all(tasks);
+        if (kvData || blobData) {
+          this.syncCloudLinked = true;
+        }
+        if (kvData && blobData) {
+          await this.mergeRemotePayload(blobData);
+          return kvData;
+        }
+        return kvData || blobData || null;
       },
 
       async cloudPush(payload) {
@@ -4743,73 +4908,77 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const info = this.getActiveRoomInfo();
         if (info.mode === 'local') return false;
 
-        const enc = new TextEncoder();
-        let masterObj = { ...payload, chunkBlobIds: [] };
-        const fullBytes = enc.encode(JSON.stringify(masterObj)).length;
+        let kvOk = false;
+        let blobOk = false;
 
-        // Automatic multi-blob chunking if total lessons + ink exceed 72 KB
-        if (fullBytes > 72000) {
-          const buckets = [];
-          let curBucket = { lessons: [], inkMap: {} };
-          let curSize = 0;
-
-          for (const les of (payload.lessons || [])) {
-            const sz = enc.encode(JSON.stringify(les)).length;
-            if (curSize + sz > 54000 && (curBucket.lessons.length || Object.keys(curBucket.inkMap).length)) {
-              buckets.push(curBucket);
-              curBucket = { lessons: [], inkMap: {} };
-              curSize = 0;
-            }
-            curBucket.lessons.push(les);
-            curSize += sz;
-          }
-          for (const [ik, strokes] of Object.entries(payload.inkMap || {})) {
-            if (!Array.isArray(strokes) || !strokes.length) continue;
-            const sz = enc.encode(JSON.stringify(strokes)).length;
-            if (curSize + sz > 54000 && (curBucket.lessons.length || Object.keys(curBucket.inkMap).length)) {
-              buckets.push(curBucket);
-              curBucket = { lessons: [], inkMap: {} };
-              curSize = 0;
-            }
-            curBucket.inkMap[ik] = strokes;
-            curSize += sz;
-          }
-          if (curBucket.lessons.length || Object.keys(curBucket.inkMap).length) buckets.push(curBucket);
-
-          const prevIds = Array.isArray(this.state.chunkBlobIds) ? this.state.chunkBlobIds : [];
-          const nextIds = [];
-          for (let i = 0; i < buckets.length; i++) {
-            let cid = prevIds[i] || '';
-            let ok = false;
-            if (this.isDirectBlobId(cid)) {
-              ok = await this.putJsonBlob(cid, buckets[i]);
-            }
-            if (!ok) {
-              cid = await this.createJsonBlob(buckets[i]);
-            }
-            nextIds.push(cid);
-          }
-          this.state.chunkBlobIds = nextIds;
-          masterObj = {
-            ...payload,
-            lessons: [],
-            inkMap: {},
-            chunkBlobIds: nextIds
-          };
-        }
-
-        let blobId = await this.resolveCloudBlobId();
-        let savedOk = false;
-        if (blobId) {
-          savedOk = await this.putJsonBlob(blobId, masterObj);
-        }
-        if (!savedOk) {
-          blobId = await this.createJsonBlob(masterObj);
-          this.state.syncBlobId = blobId;
-          if (info.mode === 'direct') this.state.syncCode = blobId;
-        }
+        // 1. Push full atomic payload directly to deterministic Cloudflare Edge KV room (no size chunking needed, zero preflight)
         if (info.dirKey) {
-          await this.dirSetBlobId(info.dirKey, blobId);
+          kvOk = await this.edgeKvPut(info.dirKey, payload);
+        }
+
+        // 2. Also mirror to JSONBlob (enables JB-... direct code pairing & redundant backup)
+        try {
+          const enc = new TextEncoder();
+          let masterObj = { ...payload, chunkBlobIds: [] };
+          const fullBytes = enc.encode(JSON.stringify(masterObj)).length;
+
+          if (fullBytes > 72000) {
+            const buckets = [];
+            let curBucket = { lessons: [], inkMap: {} };
+            let curSize = 0;
+
+            for (const les of (payload.lessons || [])) {
+              const sz = enc.encode(JSON.stringify(les)).length;
+              if (curSize + sz > 54000 && (curBucket.lessons.length || Object.keys(curBucket.inkMap).length)) {
+                buckets.push(curBucket);
+                curBucket = { lessons: [], inkMap: {} };
+                curSize = 0;
+              }
+              curBucket.lessons.push(les);
+              curSize += sz;
+            }
+            for (const [ik, strokes] of Object.entries(payload.inkMap || {})) {
+              if (!Array.isArray(strokes) || !strokes.length) continue;
+              const sz = enc.encode(JSON.stringify(strokes)).length;
+              if (curSize + sz > 54000 && (curBucket.lessons.length || Object.keys(curBucket.inkMap).length)) {
+                buckets.push(curBucket);
+                curBucket = { lessons: [], inkMap: {} };
+                curSize = 0;
+              }
+              curBucket.inkMap[ik] = strokes;
+              curSize += sz;
+            }
+            if (curBucket.lessons.length || Object.keys(curBucket.inkMap).length) buckets.push(curBucket);
+
+            const prevIds = Array.isArray(this.state.chunkBlobIds) ? this.state.chunkBlobIds : [];
+            const nextIds = [];
+            for (let i = 0; i < buckets.length; i++) {
+              let cid = prevIds[i] || '';
+              let ok = false;
+              if (this.isDirectBlobId(cid)) ok = await this.putJsonBlob(cid, buckets[i]);
+              if (!ok) cid = await this.createJsonBlob(buckets[i]);
+              nextIds.push(cid);
+            }
+            this.state.chunkBlobIds = nextIds;
+            masterObj = { ...payload, lessons: [], inkMap: {}, chunkBlobIds: nextIds };
+          }
+
+          let blobId = await this.resolveCloudBlobId();
+          let savedOk = false;
+          if (blobId) savedOk = await this.putJsonBlob(blobId, masterObj);
+          if (!savedOk) {
+            blobId = await this.createJsonBlob(masterObj);
+            this.state.syncBlobId = blobId;
+            if (info.mode === 'direct') this.state.syncCode = this.encodeDirectCode(blobId) || blobId;
+          }
+          if (info.dirKey && blobId) {
+            await this.dirSetBlobId(info.dirKey, blobId);
+          }
+          blobOk = Boolean(blobId);
+        } catch (_) {}
+
+        if (!kvOk && !blobOk) {
+          throw new Error('CLOUD_UNREACHABLE');
         }
         safeLS.set('ebs_study_state_v3', this.state);
         this.syncCloudLinked = true;
@@ -4859,41 +5028,41 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
             safeLS.set('ebs_study_state_v3', this.state);
             this.lastSyncAt = Date.now();
             this.setSyncBadge('done', '동기화 완료');
-            if (!silentToast) this.toast('현재 미리보기 기기에 저장되었습니다. 웹 배포 또는 동기화 코드 입력 시 기기 간 연동됩니다.');
+            if (!silentToast) this.toast('미리보기 기기에 저장됨 · 아이패드 연동은 공통 동기화 코드를 입력해 주세요.');
             return;
           }
 
           let remote = null;
+          let pullErr = null;
           if (pullFirst) {
             try {
               remote = await this.cloudPull();
               if (remote) await this.mergeRemotePayload(remote);
-            } catch (_) {}
+            } catch (e) {
+              pullErr = e;
+            }
           }
 
-          if (mustPush || this.hasLocalUnsyncedData(remote)) {
+          if (mustPush || !remote || this.hasLocalUnsyncedData(remote)) {
             const pushed = await this.cloudPush(this.buildSyncPayload());
             if (pushed) {
               this.state.dirtySync = false;
               safeLS.set('ebs_study_state_v3', this.state);
             }
+          } else if (pullErr && !this.syncCloudLinked) {
+            throw pullErr;
           }
 
           this.lastSyncAt = Date.now();
           const elapsed = Date.now() - startedAt;
-          if (elapsed < 280) await new Promise(r => setTimeout(r, 280 - elapsed));
+          if (elapsed < 260) await new Promise(r => setTimeout(r, 260 - elapsed));
           this.setSyncBadge('done', '동기화 완료');
           if (!silentToast) this.toast(`동기화 완료! (총 ${this.state.lessons.length}강 연동됨)`);
         } catch (_) {
           const elapsed = Date.now() - startedAt;
-          if (elapsed < 280) await new Promise(r => setTimeout(r, 280 - elapsed));
-          if (this.state.dirtySync) {
-            this.setSyncBadge('warn', '동기화 재시도');
-            if (!silentToast) this.toast('네트워크 연결을 확인해 주세요. 연결 시 새 회차가 자동 업로드됩니다.');
-          } else {
-            this.setSyncBadge('done', '동기화 완료');
-            if (!silentToast) this.toast('기기 저장 완료 (네트워크 연결 시 클라우드와 자동 동기화됩니다).');
-          }
+          if (elapsed < 260) await new Promise(r => setTimeout(r, 260 - elapsed));
+          this.setSyncBadge('warn', '동기화 확인');
+          if (!silentToast) this.toast('클라우드 연결을 확인해 주세요. 인터넷 연결 후 [지금 동기화]를 눌러 주세요.');
         } finally {
           this._syncInFlight = false;
           if (this._syncPending) {
@@ -4915,6 +5084,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       refreshSyncModalInfo() {
         const stEl = document.getElementById('sync-modal-state');
         const rmEl = document.getElementById('sync-modal-room');
+        const drEl = document.getElementById('sync-modal-direct');
         const metaEl = document.getElementById('sync-modal-meta');
         const info = this.getActiveRoomInfo();
 
@@ -4922,32 +5092,41 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           if (this.syncState === 'syncing') {
             stEl.textContent = '🔄 클라우드 동기화 진행 중...';
           } else if (this.syncState === 'warn') {
-            stEl.textContent = '⚠️ 업로드 대기 중 ([지금 동기화]를 눌러 재시도)';
+            stEl.textContent = '⚠️ 클라우드 연결 재시도 필요 ([지금 동기화]를 눌러 주세요)';
           } else if (this.syncCloudLinked) {
-            stEl.textContent = '☁️ 클라우드 실시간 동기화 연결됨';
+            stEl.textContent = '☁️ 아이폰 · 아이패드 · 갤럭시탭 실시간 연결됨';
           } else if (info.mode === 'local') {
-            stEl.textContent = '📱 미리보기 로컬 저장 (배포 주소 접속 시 자동 클라우드 연동)';
+            stEl.textContent = '📱 미리보기 로컬 상태 (아래 코드 입력 시 외부 기기와 즉시 연동)';
           } else {
-            stEl.textContent = '☁️ 클라우드 자동 동기화 대기 중';
+            stEl.textContent = '☁️ 클라우드 자동 동기화 준비됨';
           }
         }
         if (rmEl) {
           const modeDesc = info.mode === 'site'
             ? `${info.label} (같은 접속 주소 자동 연결)`
-            : (info.mode === 'custom' || info.mode === 'direct' ? `${info.label} (사용자 지정 코드)` : info.label);
+            : (info.mode === 'custom' || info.mode === 'direct' ? `${info.label} (공통 코드 연결)` : info.label);
           rmEl.textContent = `연결 방: ${modeDesc}`;
+        }
+        if (drEl) {
+          const directCode = this.encodeDirectCode(this.state.syncBlobId);
+          if (directCode) {
+            drEl.textContent = `직접 연결 백업 코드: ${directCode}`;
+            drEl.classList.remove('hidden');
+          } else {
+            drEl.classList.add('hidden');
+          }
         }
         if (metaEl) {
           const inkPages = Object.values(this.inkMap || {}).filter(arr => Array.isArray(arr) && arr.length > 0).length;
-          const timeStr = this.lastSyncAt ? new Date(this.lastSyncAt).toLocaleTimeString('ko-KR') : '방금 전';
-          metaEl.textContent = `마지막 동기화 ${timeStr} · 수록 회차 ${this.state.lessons.length}강 · 필기 ${inkPages}강 · 단어장 ${this.state.vocab.length}개`;
+          const timeStr = this.lastSyncAt ? new Date(this.lastSyncAt).toLocaleTimeString('ko-KR') : '대기 중';
+          const keyTxt = this.state.apiKey ? 'API키 연동됨' : 'API키 미등록';
+          metaEl.textContent = `최근 동기화 ${timeStr} · ${this.state.lessons.length}강 · 필기 ${inkPages}강 · 단어장 ${this.state.vocab.length}개 · ${keyTxt}`;
         }
       },
 
       async useAutoSiteSync() {
         this.state.syncMode = 'auto';
         this.state.syncCode = '';
-        this.state.syncBlobId = '';
         this.state.dirtySync = true;
         safeLS.set('ebs_study_state_v3', this.state);
         const inp = document.getElementById('inp-sync-code');
@@ -4968,11 +5147,13 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           const changed = (this.state.syncMode !== 'custom' || this.state.syncCode !== code);
           this.state.syncMode = 'custom';
           this.state.syncCode = code;
-          if (changed) this.state.syncBlobId = this.isDirectBlobId(code) ? code : '';
+          if (changed) {
+            if (this.isDirectBlobId(this.state.syncBlobId)) this.state.legacyBlobId = this.state.syncBlobId;
+            this.state.syncBlobId = this.decodeDirectCode(code) || '';
+          }
         } else {
           this.state.syncMode = 'auto';
           this.state.syncCode = '';
-          this.state.syncBlobId = '';
         }
         this.state.dirtySync = true;
         safeLS.set('ebs_study_state_v3', this.state);
@@ -4981,14 +5162,23 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       },
 
       async createNewSyncRoom() {
-        const rand = 'EBS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        // Creates a self-routing JB-... direct code backed by both Edge KV and JSONBlob (100% deterministic without directory lookup)
+        this.setSyncBadge('syncing', '코드 생성 중');
+        let newCode = 'EBS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        try {
+          await this.loadAllLocalInk();
+          const blobId = await this.createJsonBlob(this.buildSyncPayload());
+          if (blobId) {
+            this.state.syncBlobId = blobId;
+            newCode = this.encodeDirectCode(blobId) || newCode;
+          }
+        } catch (_) {}
         this.state.syncMode = 'custom';
-        this.state.syncCode = rand;
-        this.state.syncBlobId = '';
+        this.state.syncCode = newCode;
         this.state.dirtySync = true;
         safeLS.set('ebs_study_state_v3', this.state);
         const inp = document.getElementById('inp-sync-code');
-        if (inp) inp.value = rand;
+        if (inp) inp.value = newCode;
         await this.syncNow(false, false, true);
         this.refreshSyncModalInfo();
       },
@@ -4997,7 +5187,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const info = this.getActiveRoomInfo();
         const code = (document.getElementById('inp-sync-code')?.value || '').trim()
           || (this.state.syncMode === 'custom' ? this.state.syncCode : '')
-          || this.state.syncBlobId
+          || this.encodeDirectCode(this.state.syncBlobId)
           || (info.mode === 'site' ? info.label : '');
         if (!code) {
           this.toast('복사할 동기화 코드가 없습니다. [새 전용 코드 만들기]를 눌러 주세요.');
@@ -5018,19 +5208,19 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       async copySyncLink() {
         const code = (document.getElementById('inp-sync-code')?.value || '').trim()
           || (this.state.syncMode === 'custom' ? this.state.syncCode : '')
-          || this.state.syncBlobId;
+          || this.encodeDirectCode(this.state.syncBlobId);
         const db = (document.getElementById('inp-sync-db')?.value || this.state.syncDbUrl || '').trim();
         const u = new URL(window.location.href);
         if (code) u.searchParams.set('sync', code);
         if (db) u.searchParams.set('db', db);
         const link = u.toString();
         if (this.copyTextFallback(link)) {
-          this.toast('동기화 접속 주소를 복사했습니다! 다른 기기에서 열면 바로 연동됩니다.');
+          this.toast('동기화 접속 주소를 복사했습니다! 아이패드에서 열면 즉시 연동됩니다.');
           return;
         }
         try {
           await navigator.clipboard.writeText(link);
-          this.toast('동기화 접속 주소를 복사했습니다! 다른 기기에서 열면 바로 연동됩니다.');
+          this.toast('동기화 접속 주소를 복사했습니다! 아이패드에서 열면 즉시 연동됩니다.');
         } catch (_) {
           this.toast('주소 복사가 제한된 환경입니다. 공통 동기화 코드를 입력해 주세요.');
         }
@@ -5131,7 +5321,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       },
 
       /* =====================================================================
-         9. AI TEXTBOOK PHOTO CONVERTER (Supports AQ. & AIza Keys + Auto Sync)
+         9. AI TEXTBOOK PHOTO CONVERTER (Supports AQ. & AIza Keys + iPad Safe)
       ===================================================================== */
       toggleKeyVis(inputId, btn) {
         const inp = document.getElementById(inputId);
@@ -5139,6 +5329,327 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const toText = inp.type === 'password';
         inp.type = toText ? 'text' : 'password';
         if (btn) btn.textContent = toText ? '숨김' : '표시';
+      },
+
+      clearPhotoKey() {
+        const inp = document.getElementById('inp-photo-key');
+        if (inp) inp.value = '';
+        this.state.apiKey = '';
+        this.state.apiKeyAt = Date.now();
+        this.save();
+        this.toast('저장된 API 키를 지웠습니다.');
+      },
+
+      openPhotoConvert(defaultMode) {
+        this.photoFiles = [];
+        const fileInp = document.getElementById('inp-photo-files');
+        if (fileInp) fileInp.value = '';
+        const info = document.getElementById('photo-file-info');
+        if (info) info.textContent = '선택된 사진 없음';
+        const st = document.getElementById('photo-status');
+        if (st) { st.classList.add('hidden'); st.textContent = ''; }
+        const keyInp = document.getElementById('inp-photo-key');
+        if (keyInp) keyInp.value = this.state.apiKey || '';
+
+        const inLesson = this.state.view === 'lesson' && Boolean(this.getLesson(this.state.lessonId));
+        const modeWrap = document.getElementById('photo-mode-wrap');
+        if (modeWrap) modeWrap.classList.toggle('hidden', !inLesson);
+
+        const nextMode = inLesson ? (defaultMode || 'append') : 'new';
+        this.setPhotoMode(nextMode);
+        document.getElementById('modal-photo')?.classList.remove('hidden');
+
+        // If API key is empty on iPad, silently check cloud once to auto-fill key synced from iPhone
+        if (!this.state.apiKey && this.isDeployedSite()) {
+          this.pullFromCloudSilent().then(() => {
+            const kEl = document.getElementById('inp-photo-key');
+            if (kEl && !kEl.value && this.state.apiKey) kEl.value = this.state.apiKey;
+          });
+        }
+      },
+
+      setPhotoMode(mode) {
+        this.photoMode = mode || 'new';
+        document.querySelectorAll('input[name="photo-mode"]').forEach(r => {
+          r.checked = (r.value === this.photoMode);
+        });
+        const btn = document.getElementById('btn-run-photo');
+        const title = document.getElementById('photo-modal-title');
+        if (this.photoMode === 'append') {
+          if (title) title.textContent = '현재 회차에 누락 페이지 이어붙이기';
+          if (btn) btn.textContent = '현재 회차 끝에 추가';
+        } else if (this.photoMode === 'replace') {
+          if (title) title.textContent = '현재 회차 전체 재변환';
+          if (btn) btn.textContent = '현재 회차 덮어쓰기';
+        } else {
+          if (title) title.textContent = '교재 사진 AI 변환 추가';
+          if (btn) btn.textContent = '본문에 변환 추가';
+        }
+      },
+
+      handlePhotoFiles(input) {
+        this.photoFiles = Array.from(input?.files || []);
+        const info = document.getElementById('photo-file-info');
+        if (!info) return;
+        if (!this.photoFiles.length) {
+          info.textContent = '선택된 사진 없음';
+        } else {
+          const names = this.photoFiles.map(f => f.name).join(', ');
+          info.textContent = `${this.photoFiles.length}장 선택됨 (${names})`;
+        }
+      },
+
+      detectImageMime(file, dataUrlMime) {
+        const m = String(dataUrlMime || file?.type || '').toLowerCase().trim();
+        if (/^image\/(jpeg|png|webp|heic|heif)$/.test(m)) return m;
+        if (m === 'image/jpg') return 'image/jpeg';
+        const name = String(file?.name || '').toLowerCase();
+        if (name.endsWith('.heic')) return 'image/heic';
+        if (name.endsWith('.heif')) return 'image/heif';
+        if (name.endsWith('.png')) return 'image/png';
+        if (name.endsWith('.webp')) return 'image/webp';
+        return 'image/jpeg';
+      },
+
+      resizeImageToPart(file) {
+        return new Promise((resolve, reject) => {
+          const drawToJpegPart = (source, nw, nh) => {
+            const maxDim = 1400;
+            let w = nw || 1200;
+            let h = nh || 1600;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+            }
+            const cv = document.createElement('canvas');
+            cv.width = w;
+            cv.height = h;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(source, 0, 0, w, h);
+            const outUrl = cv.toDataURL('image/jpeg', 0.82);
+            const b64 = outUrl.split(',')[1] || '';
+            if (!b64) throw new Error('EMPTY_CANVAS');
+            return { inlineData: { mimeType: 'image/jpeg', data: b64 } };
+          };
+
+          const fallbackFileReader = () => {
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('사진 파일을 읽을 수 없습니다.'));
+            reader.onload = () => {
+              const dataUrl = String(reader.result || '');
+              const comma = dataUrl.indexOf(',');
+              const rawMime = (dataUrl.match(/^data:([^;]+);/) || [])[1] || '';
+              const safeMime = this.detectImageMime(file, rawMime);
+              resolve({
+                inlineData: {
+                  mimeType: safeMime,
+                  data: comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl
+                }
+              });
+            };
+            reader.readAsDataURL(file);
+          };
+
+          // Low-memory ObjectURL path first (prevents iPad Safari multi-photo memory crash)
+          try {
+            const objUrl = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const part = drawToJpegPart(img, img.naturalWidth || img.width, img.naturalHeight || img.height);
+                URL.revokeObjectURL(objUrl);
+                resolve(part);
+              } catch (_) {
+                URL.revokeObjectURL(objUrl);
+                fallbackFileReader();
+              }
+            };
+            img.onerror = () => {
+              URL.revokeObjectURL(objUrl);
+              fallbackFileReader();
+            };
+            img.src = objUrl;
+          } catch (_) {
+            fallbackFileReader();
+          }
+        });
+      },
+
+      extractModelJson(data) {
+        const cand = data?.candidates?.[0];
+        if (!cand) {
+          const blockMsg = data?.promptFeedback?.blockReason || '';
+          throw new Error(blockMsg ? `응답 차단됨 (${blockMsg})` : 'AI 응답이 비어 있습니다.');
+        }
+        const parts = Array.isArray(cand?.content?.parts) ? cand.content.parts : [];
+        // Filter out internal reasoning/thought parts on Gemini 3.x / 2.5 thinking models!
+        const nonThoughtText = parts
+          .filter(p => !p?.thought && typeof p?.text === 'string')
+          .map(p => p.text)
+          .join('\n')
+          .trim();
+        let raw = nonThoughtText || parts.map(p => p?.text || '').join('\n').trim();
+        if (!raw) throw new Error('AI 응답 텍스트가 비어 있습니다.');
+
+        // Strip markdown ```json ... ``` fences if present
+        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+        const tryParse = (str) => {
+          try { return JSON.parse(str); } catch (_) {}
+          try {
+            const cleaned = str
+              .replace(/,\s*([}\]])/g, '$1')
+              .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ');
+            return JSON.parse(cleaned);
+          } catch (_) { return null; }
+        };
+
+        let direct = tryParse(raw);
+        if (direct && typeof direct === 'object') return direct;
+
+        // Balanced JSON object extractor (ignores stray braces outside main JSON payload)
+        let depth = 0, start = -1, inStr = false, esc = false;
+        const candidates = [];
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw[i];
+          if (inStr) {
+            if (esc) esc = false;
+            else if (ch === '\\') esc = true;
+            else if (ch === '"') inStr = false;
+            continue;
+          }
+          if (ch === '"') { inStr = true; continue; }
+          if (ch === '{') {
+            if (depth === 0) start = i;
+            depth++;
+          } else if (ch === '}') {
+            depth--;
+            if (depth === 0 && start !== -1) {
+              candidates.push(raw.slice(start, i + 1));
+              start = -1;
+            }
+          }
+        }
+        candidates.sort((a, b) => b.length - a.length);
+        for (const sub of candidates) {
+          const obj = tryParse(sub);
+          if (obj && typeof obj === 'object') return obj;
+        }
+
+        const sIdx = raw.indexOf('{');
+        const eIdx = raw.lastIndexOf('}');
+        if (sIdx !== -1 && eIdx > sIdx) {
+          const obj = tryParse(raw.slice(sIdx, eIdx + 1));
+          if (obj) return obj;
+        }
+        throw new Error('변환 결과 JSON을 해석할 수 없습니다. 사진을 1~2장씩 나누어 다시 시도해 주세요.');
+      },
+
+      async callGeminiWithRetry(model, apiKey, payload) {
+        const cleanKey = this.cleanApiKey(apiKey);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+        let lastErr = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (resp.ok) return await resp.json();
+            const errTxt = await resp.text().catch(() => '');
+            lastErr = new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 180)}`);
+            if (resp.status !== 429 && resp.status !== 503) break;
+          } catch (e) {
+            lastErr = e;
+          }
+          await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+        }
+        throw lastErr || new Error('AI 요청 실패');
+      },
+
+      async callGeminiWithKey(apiKey, payload) {
+        const key = this.cleanApiKey(apiKey);
+        const activeModels = [
+          'gemini-3.6-flash',
+          'gemini-3.5-flash-lite',
+          'gemini-3-flash-preview',
+          'gemini-3.8-flash',
+          'gemini-2.5-flash'
+        ];
+
+        if (!key) {
+          if (this.isDeployedSite()) {
+            throw new Error('Gemini API 키가 비어 있습니다. 아이폰에서 이미 입력하셨다면 상단 [🔄 동기화]를 먼저 누르거나 API 키(AQ... 또는 AIza...)를 입력해 주세요.');
+          }
+          let lastErr = null;
+          for (const m of activeModels) {
+            try { return await this.callGeminiWithRetry(m, '', payload); } catch (e) { lastErr = e; }
+          }
+          throw lastErr || new Error('Gemini API 키를 입력해 주세요.');
+        }
+
+        // Google AI Studio issues BOTH 'AIza...' and 'AQ.Ab8...' keys bound to generativelanguage.googleapis.com!
+        // Always probe generativelanguage.googleapis.com FIRST, then fall back to Vertex Express aiplatform.googleapis.com if needed.
+        const endpoints = [
+          (m) => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,
+          ...(key.startsWith('AQ.') ? [
+            (m) => `https://aiplatform.googleapis.com/v1/publishers/google/models/${m}:generateContent?key=${encodeURIComponent(key)}`,
+            (m) => `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${m}:generateContent?key=${encodeURIComponent(key)}`
+          ] : [])
+        ];
+
+        let lastErr = null;
+        for (const makeUrl of endpoints) {
+          let hostAuthRejected = false;
+          for (const m of activeModels) {
+            try {
+              const resp = await fetch(makeUrl(m), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (resp.ok) return await resp.json();
+
+              const txt = await resp.text().catch(() => '');
+              // If maxOutputTokens / generationConfig rejected on a specific model, retry once with minimal config
+              if (resp.status === 400 && /generationConfig|maxOutputTokens|thinking/i.test(txt)) {
+                const slimPayload = {
+                  contents: payload.contents,
+                  generationConfig: { responseMimeType: 'application/json' }
+                };
+                const retryResp = await fetch(makeUrl(m), {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(slimPayload)
+                });
+                if (retryResp.ok) return await retryResp.json();
+              }
+
+              let apiMsg = txt.slice(0, 160);
+              try {
+                const errJson = JSON.parse(txt);
+                if (errJson?.error?.message) apiMsg = errJson.error.message;
+              } catch (_) {}
+              lastErr = new Error(`(${resp.status}) ${apiMsg}`);
+
+              // If this host rejects the key family (401/403 API_KEY_INVALID / UNAUTHENTICATED), jump immediately to next endpoint host
+              if (resp.status === 401 || (resp.status === 403 && !/quota|rate|overloaded/i.test(apiMsg)) || /API_KEY_INVALID/i.test(txt)) {
+                hostAuthRejected = true;
+                break;
+              }
+            } catch (e) {
+              lastErr = e;
+            }
+          }
+          if (!hostAuthRejected && lastErr && /quota|RESOURCE_EXHAUSTED/i.test(lastErr.message)) {
+            break;
+          }
+        }
+        throw lastErr || new Error('API 호출에 실패했습니다. API 키와 네트워크 상태를 확인해 주세요.');
       },
 
       clearPhotoKey() {
@@ -5396,14 +5907,18 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           this.toast('변환할 교재 사진을 먼저 선택해 주세요.');
           return;
         }
-        const keyVal = (document.getElementById('inp-photo-key')?.value || '').trim();
+        const rawInputKey = document.getElementById('inp-photo-key')?.value || '';
+        const keyVal = this.cleanApiKey(rawInputKey);
         if (keyVal && !this.isValidApiKey(keyVal)) {
-          this.toast('유효한 Gemini API 키(AQ. 또는 AIza로 시작)를 입력하거나 비워 두세요.');
+          this.toast('유효한 Gemini API 키(AQ. 또는 AIza로 시작)를 확인해 주세요.');
           return;
         }
         if (keyVal) {
           this.state.apiKey = keyVal;
-          this.save();
+          this.state.apiKeyAt = Date.now();
+          this.save(true);
+        } else if (!this.state.apiKey && this.isDeployedSite()) {
+          await this.pullFromCloudSilent();
         }
 
         const st = document.getElementById('photo-status');
@@ -5462,18 +5977,13 @@ Return pure JSON matching:
             contents: [{ role: 'user', parts: [...imgParts, { text: prompt }] }],
             generationConfig: {
               responseMimeType: 'application/json',
-              temperature: 0.1,
-              maxOutputTokens: 16384
+              maxOutputTokens: 32768
             }
           };
 
-          const data = await this.callGeminiWithKey(keyVal || this.state.apiKey, payload);
-          const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-          const sIdx = rawText.indexOf('{');
-          const eIdx = rawText.lastIndexOf('}');
-          if (sIdx === -1 || eIdx === -1) throw new Error('변환 결과 JSON을 해석할 수 없습니다.');
-
-          const parsed = JSON.parse(rawText.slice(sIdx, eIdx + 1));
+          const activeKey = keyVal || this.cleanApiKey(this.state.apiKey);
+          const data = await this.callGeminiWithKey(activeKey, payload);
+          const parsed = this.extractModelJson(data);
           const cleanSections = this.normalizeConvertedSections(parsed.sections || []);
           if (!cleanSections.length) throw new Error('추출된 교재 코너가 없습니다. 사진이 선명한지 확인해 주세요.');
 
@@ -5511,7 +6021,6 @@ Return pure JSON matching:
           this.save(true);
           this.closeModal('modal-photo');
           this.openLesson(targetLessonId);
-          // Immediately push newly converted chapter to cloud so iPad / Galaxy Tab receives it right away
           this.syncNow(true, true, true);
           this.toast(`교재 변환 완료! (코너 ${cleanSections.length}개 · 사전 단어 ${addedWords}개 등록)`);
         } catch (err) {
@@ -5605,17 +6114,18 @@ Return pure JSON matching:
       },
 
       saveSettings() {
-        const k = (document.getElementById('set-api-key')?.value || '').trim();
+        const k = this.cleanApiKey(document.getElementById('set-api-key')?.value || '');
         const b = (document.getElementById('set-bandi-url')?.value || 'bandi://').trim() || 'bandi://';
         if (k && !this.isValidApiKey(k)) {
           this.toast('API 키는 AQ. 또는 AIza로 시작하는 코드를 입력해 주세요.');
           return;
         }
         this.state.apiKey = k;
+        if (k) this.state.apiKeyAt = Date.now();
         this.state.bandiUrl = b;
-        this.save();
+        this.save(true);
         this.closeModal('modal-settings');
-        this.toast('설정이 저장되었습니다.');
+        this.toast('설정이 저장 및 기기 간 동기화되었습니다.');
       },
 
       buildExportHtml() {
