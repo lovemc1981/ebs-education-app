@@ -773,7 +773,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <link id="app-manifest" rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;800&amp;family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Noto+Serif+JP:wght@500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet" media="all" onload="this.media='all'">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+  <!-- Korean Web Fonts: Pretendard, Noto Sans KR, IBM Plex Sans KR, Gowun Dodum, Noto Serif KR -->
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Noto+Serif+KR:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Japanese Web Fonts: Noto Sans JP, BIZ UDPGothic, IBM Plex Sans JP, M PLUS Rounded 1c, Noto Serif JP -->
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=IBM+Plex+Sans+JP:wght@400;500;600;700&amp;family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;800&amp;family=Noto+Serif+JP:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- English Web Fonts: Inter, IBM Plex Sans, Lexend, Nunito, Lora -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Lexend:wght@400;500;600;700;800&amp;family=Lora:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com" async=""></script>
   <style>
     :root {
@@ -790,7 +797,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       --fs-base: 20px;
       --lh-base: 1.85;
       --ls-base: 0em;
-      --ff-body: 'Inter', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ff-ko: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --ff-ja: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      --ff-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-body: var(--ff-ko);
     }
     html.dark {
       --bg: #161513;
@@ -904,23 +914,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     /* Proportional Reader Typography */
     .rd-body {
-      font-family: var(--ff-body);
       font-size: var(--fs-base);
       line-height: var(--lh-base);
       letter-spacing: var(--ls-base);
     }
     .rd-expr {
-      font-family: var(--ff-body);
       font-size: calc(var(--fs-base) * 0.96);
-      line-height: 1.42;
+      line-height: max(1.12, calc(var(--lh-base) * 0.88));
       letter-spacing: var(--ls-base);
       font-weight: 800;
       color: var(--ink);
     }
     .rd-mean {
-      font-family: var(--ff-body);
+      font-family: var(--ff-ko);
       font-size: calc(var(--fs-base) * 0.86);
-      line-height: calc(var(--lh-base) * 0.9);
+      line-height: max(1.12, calc(var(--lh-base) * 0.9));
       letter-spacing: var(--ls-base);
       font-weight: 700;
       color: var(--ink);
@@ -928,64 +936,78 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       overflow-wrap: break-word;
     }
     .rd-def {
-      font-family: var(--ff-body);
       font-size: calc(var(--fs-base) * 0.85);
-      line-height: calc(var(--lh-base) * 0.88);
+      line-height: max(1.12, calc(var(--lh-base) * 0.9));
       letter-spacing: var(--ls-base);
       color: var(--ko-ink);
       overflow-wrap: break-word;
     }
     .rd-ex {
-      font-family: var(--ff-body);
       font-size: calc(var(--fs-base) * 0.88);
-      line-height: calc(var(--lh-base) * 0.92);
+      line-height: max(1.12, calc(var(--lh-base) * 0.92));
       letter-spacing: var(--ls-base);
       color: var(--ink);
       overflow-wrap: break-word;
     }
     .rd-ko {
-      font-family: var(--ff-body);
+      font-family: var(--ff-ko);
       font-size: calc(var(--fs-base) * 0.82);
-      line-height: calc(var(--lh-base) * 0.9);
+      line-height: max(1.12, calc(var(--lh-base) * 0.9));
       letter-spacing: var(--ls-base);
       color: var(--ko-ink);
       word-break: keep-all;
       overflow-wrap: break-word;
     }
     .rd-sub {
-      font-family: var(--ff-body);
+      font-family: var(--ff-ko);
       font-size: calc(var(--fs-base) * 0.76);
-      line-height: 1.55;
+      line-height: max(1.12, calc(var(--lh-base) * 0.86));
       word-break: keep-all;
     }
     .rd-tag {
-      font-family: var(--ff-body);
       font-size: calc(var(--fs-base) * 0.72);
-      line-height: 1.35;
+      line-height: 1.25;
       font-weight: 800;
     }
     .rd-title {
-      font-family: var(--ff-body);
       font-size: calc(var(--fs-base) * 1.24);
-      line-height: 1.42;
+      line-height: max(1.14, calc(var(--lh-base) * 0.86));
       font-weight: 800;
     }
     .rd-quiz {
-      font-family: var(--ff-body);
       font-size: calc(var(--fs-base) * 0.9);
-      line-height: calc(var(--lh-base) * 0.92);
+      line-height: max(1.12, calc(var(--lh-base) * 0.92));
       letter-spacing: var(--ls-base);
       font-weight: 700;
       color: var(--ink);
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .lang-ja { word-break: normal; line-break: strict; overflow-wrap: anywhere; }
-    .lang-en { word-break: normal; overflow-wrap: break-word; }
+    .lang-ko {
+      font-family: var(--ff-ko);
+    }
+    .lang-ja {
+      font-family: var(--ff-ja), var(--ff-ko);
+      word-break: normal;
+      line-break: strict;
+      overflow-wrap: anywhere;
+    }
+    .lang-en {
+      font-family: var(--ff-en), var(--ff-ko);
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
 
-    /* Tight Furigana Alignment (prevents iOS Safari ruby gap floating) */
-    ruby { ruby-align: center; ruby-position: over; line-height: 1; }
+    /* Tight Furigana Baseline Alignment (prevents iOS/iPadOS Safari kana floating & ruby gap) */
+    ruby {
+      font-family: var(--ff-ja), var(--ff-ko);
+      ruby-align: center;
+      ruby-position: over;
+      line-height: 1;
+      vertical-align: baseline;
+    }
     ruby rt {
+      font-family: var(--ff-ja), var(--ff-ko);
       font-size: 0.52em;
       font-weight: 600;
       line-height: 1;
@@ -1034,23 +1056,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     .art-row:last-child { border-bottom: none; padding-bottom: 4px; }
 
-    /* Speech-Bubble Chapter Unit Badge */
-    .tb-unit-badge {
-      position: relative;
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--acc); color: var(--acc-ink);
-      font-size: 12px; font-weight: 800;
-      padding: 4px 11px; border-radius: 999px;
-    }
-
-    /* Pentagon Headword Accent Tag */
+    /* Pentagon Headword Accent Tag (inline-block keeps mixed <ruby> + hiragana on one exact baseline) */
     .tb-pent {
-      display: inline-flex; align-items: center;
+      display: inline-block;
+      vertical-align: baseline;
       background: var(--acc-soft); color: var(--acc);
       font-weight: 800;
-      padding: 2px 10px 2px 8px;
+      padding: 3px 10px 3px 9px;
       border-left: 3.5px solid var(--acc);
       border-radius: 4px 10px 10px 4px;
+    }
+    .tb-pent:has(ruby) {
+      padding-top: 7px;
     }
 
     /* Responsive Dialogue Layout: Full-Width on iPhone Portrait, 2-Column on Tablet/Landscape */
@@ -1061,8 +1078,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     .dlg-row:last-child { border-bottom: none; padding-bottom: 4px; }
     .dlg-spk {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-family: var(--ff-body);
+      display: inline-flex; align-items: baseline; gap: 6px;
       font-size: var(--fs-base);
       line-height: var(--lh-base);
       letter-spacing: var(--ls-base);
@@ -1070,14 +1086,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     .dlg-spk::before {
       content: ''; width: 0.34em; height: 0.34em; border-radius: 999px; background: var(--acc); flex-shrink: 0;
+      transform: translateY(-0.2em);
     }
     @media (min-width: 640px) {
-      .dlg-row { flex-direction: row; align-items: flex-start; gap: 14px; }
+      .dlg-row { flex-direction: row; align-items: baseline; gap: 14px; }
       .dlg-spk { min-width: 96px; max-width: 160px; flex-shrink: 0; padding-top: 0; }
     }
 
     /* Interactive Clickable Words */
     .tb-w {
+      vertical-align: baseline;
       cursor: pointer;
       border-radius: 4px;
       padding: 0 0.5px;
@@ -1085,9 +1103,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     .tb-w:hover, .tb-w:active { background: var(--acc-soft); }
 
-    /* Fill-in-the-blank Quiz Pill */
+    /* Fill-in-the-blank Quiz Pill (baseline-locked with surrounding Japanese/English text) */
     .quiz-blank {
-      display: inline-flex; align-items: center; justify-content: center;
+      display: inline-block;
+      vertical-align: baseline;
+      text-align: center;
+      line-height: 1.36;
       min-width: 68px; padding: 1px 10px; margin: 0 3px;
       border-bottom: 2px solid var(--acc);
       background: var(--acc-soft); color: transparent;
@@ -1113,9 +1134,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     .quiz-sent-blank:not(.open) .qs-ans { display: none !important; }
     .quiz-sent-blank .qs-ans {
-      font-family: var(--ff-body);
       font-size: calc(var(--fs-base) * 0.9);
-      line-height: calc(var(--lh-base) * 0.92);
+      line-height: max(1.12, calc(var(--lh-base) * 0.92));
       letter-spacing: var(--ls-base);
       font-weight: 700; color: var(--ink);
       word-break: keep-all; overflow-wrap: break-word;
@@ -1190,8 +1210,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .sync-dot.ok { background: #16A34A; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18); }
     .sync-dot.busy { background: #D97706; }
     .sync-dot.warn { background: #EA580C; }
+
+    /* DAUM Dictionary Phonetic Symbol Typography (preserves vowel-top stress marks) */
+    .daum-phon {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--acc);
+    }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-full{top:100%}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-0\.5{margin-top:0.125rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-\[92vw\]{max-width:92vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3\.5{gap:0.875rem}.gap-3{gap:0.75rem}.gap-2\.5{gap:0.625rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-l{border-left-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.border-transparent{border-color:transparent}.bg-\[\#221F1B\]{--tw-bg-opacity:1;background-color:rgb(34 31 27 / var(--tw-bg-opacity, 1))}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-\[var\(--acc-soft\)\]{background-color:var(--acc-soft)}.p-0\.5{padding:0.125rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.p-4{padding:1rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-24{padding-bottom:6rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-1\.5{padding-top:0.375rem}.pt-2\.5{padding-top:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10\.5px\]{font-size:10.5px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ink\)\]{color:var(--ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[var\(--ko-ink\)\]{color:var(--ko-ink)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-dotted{-webkit-text-decoration-style:dotted;text-decoration-style:dotted}.underline-offset-2{text-underline-offset:2px}.accent-\[\#8E5B34\]{accent-color:#8E5B34}.opacity-80{opacity:0.8}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:p-6{padding:1.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-full{top:100%}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-\[92vw\]{max-width:92vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3\.5{gap:0.875rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.border-transparent{border-color:transparent}.bg-\[\#221F1B\]{--tw-bg-opacity:1;background-color:rgb(34 31 27 / var(--tw-bg-opacity, 1))}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.p-0\.5{padding:0.125rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-24{padding-bottom:6rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10\.5px\]{font-size:10.5px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ink\)\]{color:var(--ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-dotted{-webkit-text-decoration-style:dotted;text-decoration-style:dotted}.underline-offset-2{text-underline-offset:2px}.accent-\[\#8E5B34\]{accent-color:#8E5B34}.opacity-80{opacity:0.8}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:p-6{padding:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}</style></head>
 <body>
   <!-- Top App Navigation Header -->
   <header id="top-header" class="border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur">
@@ -1215,7 +1243,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
 
     <!-- Lesson Sticky Tool & Typography Sub-Bar -->
-    <div id="lesson-bar" class="border-t border-[var(--line)] bg-[var(--card)]/95 hidden">
+    <div id="lesson-bar" class="hidden border-t border-[var(--line)] bg-[var(--card)]/95">
       <div class="max-w-3xl mx-auto px-2 py-1.5 flex items-center justify-between gap-1 relative">
         <button onclick="app.backToCourse()" class="tb-btn px-2 py-1.5 text-xs shrink-0">← 목록</button>
 
@@ -1284,69 +1312,76 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
   <!-- Context Dictionary Bottom Sheet -->
   <div id="modal-dict" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-dict')">
-    <div class="modal-box" id="dict-sheet-body">
-          <div class="space-y-3.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-1">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[var(--acc-soft)] text-[var(--acc)] text-[11px] font-extrabold">문맥 숙어·관용구</span>
-                <div class="flex flex-wrap items-baseline gap-2 pt-0.5">
-                  <span id="dict-head-view" class="text-2xl font-black">sounds like a plan</span>
-                  <span id="dict-read-view" class="text-sm font-bold text-[var(--acc)]">[phrase]</span>
-                </div>
-              </div>
-              <button onclick="app.closeModal('modal-dict')" class="w-8 h-8 rounded-full tb-sub text-xs font-bold">✕</button>
-            </div>
-
-            <div id="dict-mean-view" class="text-base font-semibold text-[var(--ko-ink)] leading-relaxed">좋은 생각이야!, 그렇게 하자!</div>
-
-            
-
-            <div id="dict-edit-box" class="hidden space-y-2 pt-1">
-              <input id="de-w" value="sounds like a plan" placeholder="표제어 (기본형)" class="w-full px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold">
-              <input id="de-r" value="phrase" placeholder="독음 / 품사" class="w-full px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold">
-              <input id="de-m" value="좋은 생각이야!, 그렇게 하자!" placeholder="우리말 뜻" class="w-full px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold">
-              <button onclick="app.saveDictEdit()" class="tb-btn tb-btn-acc w-full py-2 text-xs">사전 뜻 저장</button>
-            </div>
-
-            <div class="flex items-center gap-2 pt-1">
-              <button onclick="app.toggleDictEdit()" class="tb-btn text-xs px-3 py-2.5">뜻 편집</button>
-              <button onclick="app.addCurrentToVocab()" class="tb-btn tb-btn-acc flex-1 py-2.5 text-xs font-extrabold">+ 단어장에 추가</button>
-            </div>
-          </div>
-        </div>
+    <div class="modal-box" id="dict-sheet-body"></div>
   </div>
 
   <!-- Typography (Font / Size / Line-Height / Letter-Spacing) Modal -->
   <div id="modal-typo" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-typo')">
-    <div class="modal-box space-y-4">
+    <div class="modal-box space-y-3.5">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base">글자 · 조판 상세 설정</h3>
+        <h3 class="font-extrabold text-base">언어별 서체 · 조판 상세 설정</h3>
         <button onclick="app.closeModal('modal-typo')" class="w-7 h-7 rounded-full tb-sub text-xs font-bold">✕</button>
       </div>
       <div class="space-y-3 text-xs font-bold">
+        <!-- Korean Font Selector (6 Fonts) -->
         <div>
-          <div class="text-[var(--muted)] mb-1.5">서체 선택</div>
+          <div class="text-[var(--muted)] mb-1.5">한국어 서체 (해석 · 설명 · UI)</div>
           <div class="grid grid-cols-3 gap-1.5">
-            <button id="ff-sans" onclick="app.setTypo('font','sans')" class="tb-btn py-2 text-xs">본고딕</button>
-            <button id="ff-serif" onclick="app.setTypo('font','serif')" class="tb-btn py-2 text-xs" style="font-family:'Noto Serif KR','Noto Serif JP',serif">교재 명조</button>
-            <button id="ff-round" onclick="app.setTypo('font','round')" class="tb-btn py-2 text-xs">부드러운 고딕</button>
+            <button id="ff-ko-system" onclick="app.setTypo('fontKo','system')" class="tb-btn py-1.5 px-2 text-xs" style="font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif">내장 기본</button>
+            <button id="ff-ko-pretendard" onclick="app.setTypo('fontKo','pretendard')" class="tb-btn py-1.5 px-2 text-xs" style="font-family:'Pretendard Variable',Pretendard,sans-serif">프리텐다드</button>
+            <button id="ff-ko-notosans" onclick="app.setTypo('fontKo','notosans')" class="tb-btn py-1.5 px-2 text-xs" style="font-family:'Noto Sans KR',sans-serif">본고딕</button>
+            <button id="ff-ko-ibmplex" onclick="app.setTypo('fontKo','ibmplex')" class="tb-btn py-1.5 px-2 text-xs" style="font-family:'IBM Plex Sans KR',sans-serif">IBM 플렉스</button>
+            <button id="ff-ko-gowun" onclick="app.setTypo('fontKo','gowun')" class="tb-btn py-1.5 px-2 text-xs" style="font-family:'Gowun Dodum',sans-serif">고운돋움</button>
+            <button id="ff-ko-notoserif" onclick="app.setTypo('fontKo','notoserif')" class="tb-btn py-1.5 px-2 text-xs" style="font-family:'Noto Serif KR',Georgia,serif">본명조</button>
           </div>
         </div>
+
+        <!-- Japanese Font Selector (6 Fonts) -->
         <div>
+          <div class="text-[var(--muted)] mb-1.5">일본어 서체 (한자 · 가나 · 후리가나)</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="ff-ja-system" onclick="app.setTypo('fontJa','system')" class="tb-btn py-1.5 px-2 text-xs"><span>내장 기본</span><span class="opacity-80" style="font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif">あ永</span></button>
+            <button id="ff-ja-notosansjp" onclick="app.setTypo('fontJa','notosansjp')" class="tb-btn py-1.5 px-2 text-xs"><span>노토 고딕</span><span class="opacity-80" style="font-family:'Noto Sans JP',sans-serif">あ永</span></button>
+            <button id="ff-ja-bizud" onclick="app.setTypo('fontJa','bizud')" class="tb-btn py-1.5 px-2 text-xs"><span>UD 고딕</span><span class="opacity-80" style="font-family:'BIZ UDPGothic',sans-serif">あ永</span></button>
+            <button id="ff-ja-ibmplexjp" onclick="app.setTypo('fontJa','ibmplexjp')" class="tb-btn py-1.5 px-2 text-xs"><span>IBM 플렉스</span><span class="opacity-80" style="font-family:'IBM Plex Sans JP',sans-serif">あ永</span></button>
+            <button id="ff-ja-maru" onclick="app.setTypo('fontJa','maru')" class="tb-btn py-1.5 px-2 text-xs"><span>둥근 마루</span><span class="opacity-80" style="font-family:'M PLUS Rounded 1c',sans-serif">あ永</span></button>
+            <button id="ff-ja-notoserifjp" onclick="app.setTypo('fontJa','notoserifjp')" class="tb-btn py-1.5 px-2 text-xs"><span>노토 명조</span><span class="opacity-80" style="font-family:'Noto Serif JP',serif">あ永</span></button>
+          </div>
+        </div>
+
+        <!-- English Font Selector (6 Fonts) -->
+        <div>
+          <div class="text-[var(--muted)] mb-1.5">영어 서체 (회화 · 지문 · 표현)</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="ff-en-system" onclick="app.setTypo('fontEn','system')" class="tb-btn py-1.5 px-2 text-xs"><span>내장 기본</span><span class="opacity-80" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">Ag</span></button>
+            <button id="ff-en-inter" onclick="app.setTypo('fontEn','inter')" class="tb-btn py-1.5 px-2 text-xs"><span>인터</span><span class="opacity-80" style="font-family:'Inter',sans-serif">Ag</span></button>
+            <button id="ff-en-ibmplexen" onclick="app.setTypo('fontEn','ibmplexen')" class="tb-btn py-1.5 px-2 text-xs"><span>IBM 플렉스</span><span class="opacity-80" style="font-family:'IBM Plex Sans',sans-serif">Ag</span></button>
+            <button id="ff-en-lexend" onclick="app.setTypo('fontEn','lexend')" class="tb-btn py-1.5 px-2 text-xs"><span>렉센드</span><span class="opacity-80" style="font-family:'Lexend',sans-serif">Ag</span></button>
+            <button id="ff-en-nunito" onclick="app.setTypo('fontEn','nunito')" class="tb-btn py-1.5 px-2 text-xs"><span>누니토</span><span class="opacity-80" style="font-family:'Nunito',sans-serif">Ag</span></button>
+            <button id="ff-en-lora" onclick="app.setTypo('fontEn','lora')" class="tb-btn py-1.5 px-2 text-xs"><span>로라 명조</span><span class="opacity-80" style="font-family:'Lora',Georgia,serif">Ag</span></button>
+          </div>
+        </div>
+
+        <div class="pt-1 border-t border-[var(--line)]">
           <div class="flex justify-between mb-1"><span class="text-[var(--muted)]">글자 크기 (본문·해석 동시 비례)</span><span id="typo-fs-v" class="text-[var(--acc)]">20px</span></div>
           <input id="typo-fs-r" type="range" min="15" max="30" step="1" oninput="app.setTypo('fs',Number(this.value))" class="w-full accent-[#8E5B34]">
         </div>
         <div>
-          <div class="flex justify-between mb-1"><span class="text-[var(--muted)]">행간 (줄 간격)</span><span id="typo-lh-v" class="text-[var(--acc)]">1.85</span></div>
-          <input id="typo-lh-r" type="range" min="1.45" max="2.4" step="0.05" oninput="app.setTypo('lh',Number(this.value))" class="w-full accent-[#8E5B34]">
+          <div class="flex justify-between mb-1"><span class="text-[var(--muted)]">행간 (줄 간격 · 1.10까지 촘촘하게 조절)</span><span id="typo-lh-v" class="text-[var(--acc)]">1.85</span></div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="app.stepLh(-0.05)" class="w-7 h-7 rounded-full tb-sub font-black shrink-0">−</button>
+            <input id="typo-lh-r" type="range" min="1.10" max="2.40" step="0.05" oninput="app.setTypo('lh',Number(this.value))" class="flex-1 accent-[#8E5B34]">
+            <button type="button" onclick="app.stepLh(0.05)" class="w-7 h-7 rounded-full tb-sub font-black shrink-0">+</button>
+          </div>
         </div>
         <div>
           <div class="flex justify-between mb-1"><span class="text-[var(--muted)]">자간 (글자 간격)</span><span id="typo-ls-v" class="text-[var(--acc)]">0em</span></div>
           <input id="typo-ls-r" type="range" min="-0.03" max="0.08" step="0.01" oninput="app.setTypo('ls',Number(this.value))" class="w-full accent-[#8E5B34]">
         </div>
         <div class="p-3 rounded-xl tb-sub space-y-1">
-          <div class="rd-body font-bold"><ruby>旬<rt>しゅん</rt></ruby>の<ruby>桃<rt>もも</rt></ruby>はみずみずしくて<ruby>最高<rt>さいこう</rt></ruby>！</div>
-          <div class="rd-ko">제철 복숭아는 싱그러워서 최고예요! (해석 크기도 함께 조절됩니다)</div>
+          <div class="rd-body font-bold lang-ja"><ruby>食<rt>た</rt></ruby>べる<ruby>直前<rt>ちょくぜん</rt></ruby>にさっと<ruby>冷<rt>ひ</rt></ruby>やすのがコツです。</div>
+          <div class="rd-ex font-semibold lang-en">Warm street food really hits the spot on a cold evening!</div>
+          <div class="rd-ko lang-ko">먹기 직전에 살짝 식히다 · 한·일·영 서체와 행간이 각각 바로 적용됩니다.</div>
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button onclick="app.resetTypo()" class="tb-btn text-xs">기본값 복원</button>
@@ -1497,7 +1532,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
         <div id="sync-modal-room" class="text-[11.5px] font-extrabold text-[var(--ink)]">연결 방: 로컬 미리보기</div>
         <div id="sync-modal-direct" class="hidden text-[11px] font-bold text-[var(--acc)]"></div>
-        <div id="sync-modal-meta" class="text-[11px] text-[var(--muted)] font-medium">최근 동기화 오전 12:52:24 · 5강 · 필기 0강 · 단어장 0개 · API키 미등록</div>
+        <div id="sync-modal-meta" class="text-[11px] text-[var(--muted)] font-medium">최근 동기화 오전 2:06:49 · 5강 · 필기 0강 · 단어장 0개 · API키 미등록</div>
       </div>
 
       <div class="space-y-2 text-xs font-bold">
@@ -2010,10 +2045,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       { w: 'slide', r: 'noun', m: '(발표용) 슬라이드' },
       { w: 'hour', r: 'noun', m: '시간' },
       { w: 'straight', r: 'adv/adj', m: '연속으로, 내리 (three hours straight: 세 시간 내내)' },
-      { w: 'hold', r: 'verb', m: '잡다, 버티다 (hold up: 잘 견디다)' },
+      { w: 'hold', r: 'verb', m: '잡다, 유지하다, 버티다' },
       { w: 'okay', r: 'adj/adv', m: '괜찮은, 잘' },
       { w: 'honestly', r: 'adv', m: '솔직히 말해서' },
-      { w: 'swamp', r: 'verb/noun', m: '(일 등으로) 쇄도하게 하다, 늪' },
+      { w: 'swamp', r: 'verb/noun', m: '(일·물 등으로) 파묻히게 하다, 쇄도하다; 늪, 습지' },
       { w: 'deadline', r: 'noun', m: '마감 기한' },
       { w: 'week', r: 'noun', m: '주, 일주일 (all week: 일주일 내내)' },
       { w: 'eye', r: 'noun', m: '눈, 시선' },
@@ -2133,6 +2168,179 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         });
       });
     })();
+
+    /* =========================================================================
+       2-C. DAUM ENGLISH DICTIONARY PHONETIC NOTATION ENGINE ([ǽ], [ɑ́], [ə́ːr]...)
+    ========================================================================= */
+    const EN_PHON_PACK = `
+i:ai|you:juː|he:hiː|she:ʃiː|it:it|we:wiː|they:ðei|me:miː|him:him|her:həːr|us:ʌs|them:ðem|my:mai|your:juər|his:hiz|its:its|our:áuər|their:ðɛər|mine:main|yours:juərz|ours:áuərz|theirs:ðɛərz|myself:maisélf|yourself:juərsélf|himself:himsélf|herself:həːrsélf|itself:itsélf|ourselves:àuərsélvz|themselves:ðəmsélvz|this:ðis|these:ðiːz|that:ðæt|those:ðouz|who:huː|whom:huːm|whose:huːz|what:wɑt|which:witʃ|where:wɛər|when:wen|why:wai|how:hau|someone:sʌ́mwʌn|somebody:sʌ́mbɑ̀di|anyone:éniwʌ̀n|anybody:énibɑ̀di|everyone:évriwʌ̀n|everybody:évribɑ̀di|nobody:nóubɑ̀di|something:sʌ́mθiŋ|anything:éniθiŋ|everything:évriθiŋ|somewhere:sʌ́mwɛ̀ər|anywhere:éniwɛ̀ər|everywhere:évriwɛ̀ər|nowhere:nóuwɛ̀ər|one:wʌn|ones:wʌnz|one's:wʌnz|the:ðə|a:ə|an:ən|some:sʌm|any:éni|many:méni|much:mʌtʃ|more:mɔːr|most:moust|few:fjuː|little:lítl|less:les|least:liːst|each:iːtʃ|every:évri|both:bouθ|either:íːðər|neither:níːðər|other:ʌ́ðər|another:ənʌ́ðər|such:sʌtʃ|own:oun|enough:inʌ́f|several:sévrəl|can:kæn|could:kud|will:wil|would:wud|shall:ʃæl|should:ʃud|may:mei|might:mait|must:mʌst|do:duː|does:dʌz|did:did|done:dʌn|am:æm|is:iz|are:ɑːr|was:wɑz|were:wəːr|be:biː|been:bin|being:bíːiŋ|have:hæv|has:hæz|had:hæd|having:hǽviŋ|not:nɑt|in:in|on:ɑn|at:æt|to:tuː|for:fɔːr|from:frɑm|with:wið|without:wiðáut|by:bai|about:əbáut|into:íntuː|out:aut|off:ɔːf|up:ʌp|down:daun|under:ʌ́ndər|below:bilóu|above:əbʌ́v|across:əkrɔ́ːs|through:θruː|between:bitwíːn|among:əmʌ́ŋ|around:əráund|behind:biháind|beside:bisáid|near:niər|toward:tɔːrd|towards:tɔːrdz|during:djúəriŋ|since:sins|until:əntíl|till:til|before:bifɔ́ːr|after:ǽftər|within:wiðín|beyond:bijɑ́nd|despite:dispáit|except:iksépt|instead:instéd|and:ænd|but:bʌt|or:ɔːr|so:sou|because:bikɔ́ːz|cause:kɔːz|although:ɔːlðóu|though:ðou|while:wail|if:if|unless:ənlés|whether:wéðər|as:æz|than:ðæn|once:wʌns|however:hauévər|therefore:ðɛ́ərfɔ̀ːr|otherwise:ʌ́ðərwàiz|meanwhile:míːnwàil|yes:jes|yeah:jɛə|no:nou|nope:noup|please:pliːz|hello:helóu|hi:hai|hey:hei|oh:ou|wow:wau|well:wel|let's:lets|we've:wiːv|i've:aiv|i'm:aim|you're:juər|we're:wiər|they're:ðɛər|he's:hiːz|she's:ʃiːz|it's:its|that's:ðæts|there's:ðɛərz|what's:wɑts|don't:dount|doesn't:dʌ́znt|didn't:dídnt|can't:kænt|cannot:kǽnɑt|won't:wount|wouldn't:wúdnt|couldn't:kúdnt|shouldn't:ʃúdnt|isn't:íznt|aren't:ɑːrnt|wasn't:wɑ́znt|weren't:wəːrnt|haven't:hǽvnt|hasn't:hǽznt|hadn't:hǽdnt|
+warm:wɔːrm|street:striːt|food:fuːd|hit:hit|spot:spɑt|brr:bəːr|walk:wɔːk|against:əgénst|chilly:tʃíli|wind:wind|really:ríːəli|work:wəːrk|appetite:ǽpətàit|look:luk|stall:stɔːl|over:óuvər|there:ðɛər|sell:sel|soup:suːp|nothing:nʌ́θiŋ|beat:biːt|hot:hɑt|savory:séivəri|broth:brɔːθ|freezing:fríːziŋ|evening:íːvniŋ|totally:tóutəli|sip:sip|swim:swim|always:ɔ́ːlweiz|help:help|iced:aist|coffee:kɔ́ːfi|park:pɑːrk|review:rivjúː|slide:slaid|hour:áuər|straight:streit|hold:hould|okay:oukéi|honestly:ɑ́nistli|swamp:swɑmp|deadline:dédlàin|week:wiːk|eye:ai|get:get|blurry:blə́ːri|call:kɔːl|night:nait|fresh:freʃ|tomorrow:təmɑ́rou|morning:mɔ́ːrniŋ|sound:saund|plan:plæn|thanks:θæŋks|past:pæst|midnight:mídnàit|email:íːmèil|vacation:veikéiʃən|rest:rest|back:bæk|like:laik|all:ɔːl|count:kaunt|fish:fiʃ|cake:keik|same:seim|here:hiər|cameron:kǽmərən|kristen:krístən|
+went:went|gone:gɔːn|came:keim|saw:sɔː|seen:siːn|took:tuk|taken:téikən|gave:geiv|given:gívn|made:meid|got:gɑt|gotten:gɑ́tn|knew:njuː|known:noun|thought:θɔːt|told:tould|said:sed|found:faund|left:left|felt:felt|put:put|brought:brɔːt|began:bigǽn|begun:bigʌ́n|kept:kept|held:held|wrote:rout|written:rítn|stood:stud|heard:həːrd|meant:ment|met:met|ran:ræn|paid:peid|sat:sæt|spoke:spouk|spoken:spóukən|lay:lei|lain:lein|led:led|grew:gruː|grown:groun|lost:lɔːst|fell:fel|fallen:fɔ́ːlən|sent:sent|built:bilt|understood:ʌ̀ndərstúd|drew:druː|drawn:drɔːn|broke:brouk|broken:bróukən|spent:spent|cut:kʌt|rose:rouz|risen:rízn|drove:drouv|driven:drívn|bought:bɔːt|wore:wɔːr|worn:wɔːrn|chose:tʃouz|chosen:tʃóuzn|ate:eit|eaten:íːtn|drank:dræŋk|drunk:drʌŋk|sang:sæŋ|sung:sʌŋ|rang:ræŋ|rung:rʌŋ|swam:swæm|swum:swʌm|flew:fluː|flown:floun|threw:θruː|thrown:θroun|blew:bluː|blown:bloun|caught:kɔːt|taught:tɔːt|fought:fɔːt|sold:sould|shot:ʃɑt|slept:slept|swept:swept|froze:frouz|frozen:fróuzn|stole:stoul|stolen:stóulən|woke:wouk|woken:wóukən|forgot:fərgɑ́t|forgotten:fərgɑ́tn|hid:hid|hidden:hídn|bit:bit|bitten:bítn|rode:roud|ridden:rídn|shook:ʃuk|shaken:ʃéikən|shone:ʃoun|tore:tɔːr|torn:tɔːrn|hung:hʌŋ|struck:strʌk|stuck:stʌk|dug:dʌg|won:wʌn|lent:lent|laid:leid|dealt:delt|sank:sæŋk|sunk:sʌŋk|men:men|women:wímin|children:tʃíldrən|teeth:tiːθ|feet:fiːt|people:píːpl|mice:mais|leaves:liːvz|lives:laivz|wives:waivz|halves:hævz|
+accept:əksépt|achieve:ətʃíːv|act:ækt|add:æd|admit:ədmít|advise:ədváiz|afford:əfɔ́ːrd|agree:əgríː|allow:əláu|announce:ənáuns|annoy:ənɔ́i|answer:ǽnsər|reply:riplái|apologize:əpɑ́lədʒàiz|appear:əpíər|apply:əplái|appreciate:əpríːʃièit|approach:əpróutʃ|argue:ɑ́ːrgjuː|arrange:əréindʒ|arrive:əráiv|ask:æsk|assume:əsúːm|attach:ətǽtʃ|attend:əténd|avoid:əvɔ́id|bake:beik|bear:bɛər|become:bikʌ́m|begin:bigín|start:stɑːrt|behave:bihéiv|believe:bilíːv|belong:bilɔ́ːŋ|bet:bet|bite:bait|blame:bleim|blow:blou|boil:bɔil|book:buk|reserve:rizə́ːrv|borrow:bɑ́rou|bother:bɑ́ðər|break:breik|breathe:briːð|bring:briŋ|build:bild|burn:bəːrn|buy:bai|purchase:pə́ːrtʃəs|cancel:kǽnsəl|care:kɛər|carry:kǽri|catch:kætʃ|celebrate:séləbrèit|change:tʃeindʒ|charge:tʃɑːrdʒ|check:tʃek|choose:tʃuːz|select:silékt|clean:kliːn|climb:klaim|close:klouz|shut:ʃʌt|collect:kəlékt|gather:gǽðər|combine:kəmbáin|come:kʌm|comfort:kʌ́mfərt|compare:kəmpɛ́ər|complain:kəmpléin|complete:kəmplíːt|concentrate:kɑ́nsəntrèit|focus:fóukəs|concern:kənsə́ːrn|confirm:kənfə́ːrm|connect:kənékt|consider:kənsídər|contain:kəntéin|continue:kəntínjuː|control:kəntróul|convince:kənvíns|cook:kuk|cool:kuːl|copy:kɑ́pi|cost:kɔːst|cough:kɔːf|cover:kʌ́vər|create:kriéit|cross:krɔːs|cry:krai|damage:dǽmidʒ|dance:dæns|decide:disáid|delay:diléi|deliver:dilívər|demand:dimǽnd|deny:dinái|depend:dipénd|describe:diskráib|deserve:dizə́ːrv|design:dizáin|destroy:distrɔ́i|develop:divéləp|die:dai|dig:dig|direct:dirékt|disappear:dìsəpíər|disappoint:dìsəpɔ́int|discover:diskʌ́vər|discuss:diskʌ́s|divide:diváid|doubt:daut|draw:drɔː|dream:driːm|dress:dres|drink:driŋk|drive:draiv|drop:drɑp|dry:drai|earn:əːrn|eat:iːt|encourage:inkə́ːridʒ|enjoy:indʒɔ́i|enter:éntər|escape:iskéip|examine:igzǽmin|excite:iksáit|excuse:ikskjúːz|exercise:éksərsàiz|expect:ikspékt|experience:ikspíəriəns|explain:ikspléin|express:iksprés|fail:feil|fall:fɔːl|feed:fiːd|feel:fiːl|fight:fait|fill:fil|find:faind|finish:fíniʃ|end:end|fit:fit|fix:fiks|repair:ripɛ́ər|fly:flai|fold:fould|follow:fɑ́lou|force:fɔːrs|forget:fərgét|forgive:fərgív|freeze:friːz|fry:frai|gain:gein|give:giv|go:gou|grab:græb|greet:griːt|grow:grou|guess:ges|guide:gaid|handle:hǽndl|hang:hæŋ|happen:hǽpən|occur:əkə́ːr|hate:heit|hear:hiər|heat:hiːt|hide:haid|hire:háiər|hope:houp|hug:hʌg|hurt:həːrt|imagine:imǽdʒin|improve:imprúːv|include:inklúːd|increase:inkríːs|inform:infɔ́ːrm|injure:índʒər|insist:insíst|install:instɔ́ːl|intend:inténd|introduce:ìntrədjúːs|invite:inváit|involve:invɑ́lv|join:dʒɔin|joke:dʒouk|kid:kid|jump:dʒʌmp|keep:kiːp|kick:kik|kill:kil|knock:nɑk|know:nou|lack:læk|land:lænd|last:læst|laugh:læf|lead:liːd|lean:liːn|learn:ləːrn|leave:liːv|lend:lend|let:let|lie:lai|lift:lift|light:lait|limit:límit|listen:lísn|live:liv|load:loud|lock:lɑk|lose:luːz|love:lʌv|lower:lóuər|maintain:meintéin|make:meik|manage:mǽnidʒ|mark:mɑːrk|marry:mǽri|match:mætʃ|matter:mǽtər|mean:miːn|measure:méʒər|meet:miːt|melt:melt|mention:ménʃən|mind:maind|miss:mis|mix:miks|move:muːv|need:niːd|notice:nóutis|offer:ɔ́ːfər|open:óupən|operate:ɑ́pərèit|order:ɔ́ːrdər|organize:ɔ́ːrgənàiz|owe:ou|pack:pæk|paint:peint|pass:pæs|pay:pei|perform:pərfɔ́ːrm|permit:pərmít|persuade:pərswéid|pick:pik|place:pleis|play:plei|point:pɔint|pour:pɔːr|practice:prǽktis|prefer:prifə́ːr|prepare:pripɛ́ər|present:préznt|press:pres|prevent:privént|print:print|produce:prədjúːs|promise:prɑ́mis|promote:prəmóut|protect:prətékt|prove:pruːv|provide:prəváid|supply:səplái|pull:pul|push:puʃ|quit:kwit|raise:reiz|reach:riːtʃ|read:riːd|realize:ríːəlàiz|receive:risíːv|recognize:rékəgnàiz|recommend:rèkəménd|record:rikɔ́ːrd|recover:rikʌ́vər|reduce:ridjúːs|refer:rifə́ːr|reflect:riflékt|refresh:rifréʃ|refuse:rifjúːz|reject:ridʒékt|regret:rigrét|relax:rilǽks|release:rilíːs|remain:riméin|remember:rimémbər|remind:rimáind|remove:rimúːv|rent:rent|repeat:ripíːt|replace:ripléis|report:ripɔ́ːrt|represent:rèprizént|require:rikwáiər|rescue:réskjuː|save:seiv|respect:rispékt|respond:rispɑ́nd|return:ritə́ːrn|ride:raid|ring:riŋ|rise:raiz|roll:roul|ruin:rúːin|run:rʌn|rush:rʌʃ|satisfy:sǽtisfài|say:sei|scare:skɛər|search:səːrtʃ|see:siː|seem:siːm|send:send|separate:sépərèit|serve:səːrv|set:set|settle:sétl|shake:ʃeik|share:ʃɛər|shine:ʃain|shoot:ʃuːt|shop:ʃɑp|shout:ʃaut|yell:jel|show:ʃou|sign:sain|sing:siŋ|sink:siŋk|sit:sit|skip:skip|sleep:sliːp|slip:slip|smell:smel|smile:smail|smoke:smouk|solve:sɑlv|sort:sɔːrt|speak:spiːk|talk:tɔːk|spend:spend|spill:spil|spoil:spɔil|spread:spred|squeeze:skwiːz|stand:stænd|stare:stɛər|stay:stei|steal:stiːl|stick:stik|stir:stəːr|stop:stɑp|store:stɔːr|stretch:stretʃ|strike:straik|struggle:strʌ́gl|study:stʌ́di|succeed:səksíːd|suffer:sʌ́fər|suggest:səgdʒést|suit:suːt|support:səpɔ́ːrt|suppose:səpóuz|surprise:sərpráiz|survive:sərváiv|suspect:səspékt|sweat:swet|sweep:swiːp|switch:switʃ|take:teik|taste:teist|teach:tiːtʃ|tear:tɛər|tell:tel|tend:tend|test:test|thank:θæŋk|think:θiŋk|throw:θrou|tie:tai|touch:tʌtʃ|train:trein|transfer:trænsfə́ːr|translate:trænsléit|travel:trǽvəl|treat:triːt|trust:trʌst|try:trai|turn:təːrn|type:taip|understand:ʌ̀ndərstǽnd|update:ʌpdéit|use:juːz|visit:vízit|wait:weit|wake:weik|warn:wɔːrn|wash:wɑʃ|waste:weist|watch:wɑtʃ|wave:weiv|wear:wɛər|weigh:wei|welcome:wélkəm|whisper:wíspər|win:win|wish:wiʃ|wonder:wʌ́ndər|worry:wə́ːri|wrap:ræp|write:rait|
+ability:əbíləti|accident:ǽksidənt|account:əkáunt|action:ǽkʃən|activity:æktívəti|ad:æd|advertisement:æ̀dvərtáizmənt|address:ədrés|adult:ədʌ́lt|advance:ədvǽns|advantage:ədvǽntidʒ|advice:ədváis|affair:əfɛ́ər|afternoon:æ̀ftərnúːn|age:eidʒ|agency:éidʒənsi|air:ɛər|airline:ɛ́ərlàin|airport:ɛ́ərpɔ̀ːrt|alarm:əlɑ́ːrm|amount:əmáunt|animal:ǽnəməl|anniversary:æ̀nəvə́ːrsəri|apartment:əpɑ́ːrtmənt|apology:əpɑ́lədʒi|app:æp|application:æ̀plikéiʃən|appearance:əpíərəns|appointment:əpɔ́intmənt|area:ɛ́əriə|arm:ɑːrm|article:ɑ́ːrtikl|artist:ɑ́ːrtist|assistant:əsístənt|attention:əténʃən|attitude:ǽtitjùːd|audience:ɔ́ːdiəns|author:ɔ́ːθər|writer:ráitər|autumn:ɔ́ːtəm|average:ǽvəridʒ|baby:béibi|background:bǽkgràund|bag:bæg|bakery:béikəri|balance:bǽləns|ball:bɔːl|bank:bæŋk|bar:bɑːr|base:beis|bath:bæθ|bathroom:bǽθruːm|restroom:réstruːm|battery:bǽtəri|beach:biːtʃ|beauty:bjúːti|bed:bed|bedroom:bédruːm|beef:biːf|beer:biər|beginning:bigíniŋ|behavior:bihéivjər|benefit:bénəfit|beverage:bévəridʒ|bike:baik|bicycle:báisikl|bill:bil|bird:bəːrd|birth:bəːrθ|birthday:bə́ːrθdèi|blanket:blǽŋkit|block:blɑk|blood:blʌd|board:bɔːrd|boat:bout|ship:ʃip|body:bɑ́di|bone:boun|bonus:bóunəs|boss:bɔːs|bottle:bɑ́tl|bottom:bɑ́təm|bowl:boul|box:bɑks|boy:bɔi|brain:brein|branch:bræntʃ|brand:brænd|bread:bred|breakfast:brékfəst|breath:breθ|bridge:bridʒ|brother:brʌ́ðər|budget:bʌ́dʒit|building:bíldiŋ|bus:bʌs|business:bíznis|button:bʌ́tn|cab:kæb|taxi:tǽksi|cafe:kæféi|calendar:kǽləndər|camera:kǽmərə|camp:kæmp|campaign:kæmpéin|cancer:kǽnsər|candidate:kǽndidèit|cap:kæp|hat:hæt|capital:kǽpitl|car:kɑːr|vehicle:víːikl|card:kɑːrd|career:kəríər|case:keis|cash:kæʃ|cat:kæt|category:kǽtəgɔ̀ːri|ceiling:síːliŋ|cell:sel|center:séntər|century:séntʃəri|ceremony:sérəmòuni|chair:tʃɛər|seat:siːt|challenge:tʃǽlindʒ|chance:tʃæns|opportunity:ɑ̀pərtjúːnəti|channel:tʃǽnl|chapter:tʃǽptər|character:kǽriktər|chart:tʃɑːrt|chat:tʃæt|cheek:tʃiːk|cheese:tʃiːz|chef:ʃef|chest:tʃest|chicken:tʃíkin|child:tʃaild|choice:tʃɔis|option:ɑ́pʃən|church:tʃəːrtʃ|city:síti|town:taun|class:klæs|client:kláiənt|customer:kʌ́stəmər|climate:kláimit|clinic:klínik|clock:klɑk|closet:klɑ́zit|clothes:klouðz|clothing:klóuðiŋ|cloud:klaud|club:klʌb|coach:koutʃ|coat:kout|jacket:dʒǽkit|code:koud|coin:kɔin|cold:kould|colleague:kɑ́liːg|coworker:kóuwə̀ːrkər|college:kɑ́lidʒ|university:jùːnəvə́ːrsəti|color:kʌ́lər|comment:kɑ́ment|committee:kəmíti|communication:kəmjùːnikéiʃən|community:kəmjúːnəti|company:kʌ́mpəni|firm:fəːrm|competition:kɑ̀mpətíʃən|complaint:kəmpléint|computer:kəmpjúːtər|concert:kɑ́nsərt|condition:kəndíʃən|conference:kɑ́nfərəns|confidence:kɑ́nfidəns|connection:kənékʃən|contact:kɑ́ntækt|content:kɑ́ntent|contest:kɑ́ntest|context:kɑ́ntekst|contract:kɑ́ntrækt|conversation:kɑ̀nvərséiʃən|cookie:kúki|corner:kɔ́ːrnər|couch:kautʃ|sofa:sóufə|country:kʌ́ntri|nation:néiʃən|couple:kʌ́pl|course:kɔːrs|court:kɔːrt|cousin:kʌ́zn|cream:kriːm|credit:krédit|crime:kraim|crowd:kraud|culture:kʌ́ltʃər|cup:kʌp|glass:glæs|custom:kʌ́stəm|dad:dæd|father:fɑ́ːðər|daily:déili|danger:déindʒər|data:déitə|date:deit|daughter:dɔ́ːtər|day:dei|deal:diːl|death:deθ|debt:det|decision:disíʒən|degree:digríː|delivery:dilívəri|dentist:déntist|department:dipɑ́ːrtmənt|departure:dipɑ́ːrtʃər|deposit:dipɑ́zit|desk:desk|dessert:dizə́ːrt|detail:díːteil|device:diváis|dialog:dáiəlɔ̀ːg|dialogue:dáiəlɔ̀ːg|diary:dáiəri|journal:dʒə́ːrnl|diet:dáiət|difference:dífərəns|difficulty:dífikʌ̀lti|dinner:dínər|direction:dirékʃən|director:diréktər|discomfort:diskʌ́mfərt|discount:dískaunt|disease:dizíːz|illness:ílnis|dish:diʃ|plate:pleit|distance:dístəns|district:dístrikt|doctor:dɑ́ktər|physician:fizíʃən|document:dɑ́kjumənt|dog:dɔːg|dollar:dɑ́lər|door:dɔːr|gate:geit|downtown:dáuntáun|drama:drɑ́ːmə|drawer:drɔːər|driver:dráivər|drug:drʌg|medicine:médisn|duty:djúːti|ear:iər|earth:əːrθ|east:iːst|economy:ikɑ́nəmi|edge:edʒ|education:èdʒukéiʃən|effect:ifékt|effort:éfərt|egg:eg|election:ilékʃən|electricity:ilèktrísəti|elevator:éləvèitər|emergency:imə́ːrdʒənsi|emotion:imóuʃən|employee:implɔ́iiː|staff:stæf|employer:implɔ́iər|energy:énərdʒi|engine:éndʒin|engineer:èndʒiníər|entrance:éntrəns|environment:inváiərənmənt|equipment:ikwípmənt|gear:giər|error:érər|mistake:mistéik|event:ivént|exam:igzǽm|examination:igzæ̀mənéiʃən|example:igzǽmpl|exchange:ikstʃéindʒ|exit:égzit|expense:ikspéns|expert:ékspəːrt|explanation:èksplənéiʃən|expression:ikspréʃən|fact:fækt|factory:fǽktəri|family:fǽməli|fan:fæn|farm:fɑːrm|fashion:fǽʃən|fault:fɔːlt|favor:féivər|fear:fiər|feature:fíːtʃər|fee:fiː|fare:fɛər|feeling:fíːliŋ|festival:féstəvəl|fever:fíːvər|field:fiːld|file:fail|film:film|movie:múːvi|finger:fíŋgər|fire:fáiər|flight:flait|floor:flɔːr|flower:fláuər|flu:fluː|fog:fɑg|folder:fóuldər|foot:fut|foreigner:fɔ́ːrinər|forest:fɔ́ːrist|form:fɔːrm|fortune:fɔ́ːrtʃən|frame:freim|freedom:fríːdəm|fridge:fridʒ|refrigerator:rifrídʒərèitər|friend:frend|pal:pæl|buddy:bʌ́di|front:frʌnt|fruit:fruːt|fuel:fjúːəl|gas:gæs|fun:fʌn|function:fʌ́ŋkʃən|furniture:fə́ːrnitʃər|future:fjúːtʃər|game:geim|garage:gərɑ́ːʒ|garden:gɑ́ːrdn|garbage:gɑ́ːrbidʒ|trash:træʃ|generation:dʒènəréiʃən|gift:gift|girl:gəːrl|goal:goul|aim:eim|goggles:gɑ́glz|gold:gould|government:gʌ́vərnmənt|grade:greid|grandfather:grǽndfɑ̀ːðər|grandpa:grǽnpɑ̀ː|grandmother:grǽndmʌ̀ðər|grandma:grǽnmɑ̀ː|grass:græs|grocery:gróusəri|ground:graund|group:gruːp|guest:gest|guitar:gitɑ́ːr|gym:dʒim|habit:hǽbit|hair:hɛər|half:hæf|hall:hɔːl|hand:hænd|hardware:hɑ́ːrdwɛ̀ər|head:hed|headache:hédeik|health:helθ|heart:hɑːrt|height:hait|hell:hel|highway:háiwèi|hill:hil|history:hístəri|hobby:hɑ́bi|holiday:hɑ́lədèi|home:houm|house:haus|homework:hóumwə̀ːrk|honey:hʌ́ni|hospital:hɑ́spitl|host:houst|hotel:houtél|husband:hʌ́zbənd|ice:ais|idea:aidíːə|image:ímidʒ|impact:ímpækt|income:ínkʌm|industry:índəstri|information:ìnfərméiʃən|info:ínfou|ingredient:ingríːdiənt|injury:índʒəri|insect:ínsekt|bug:bʌg|inside:insáid|instruction:instrʌ́kʃən|insurance:inʃúərəns|interest:íntərist|internet:íntərnèt|interview:íntərvjùː|issue:íʃuː|item:áitəm|job:dʒɑb|journey:dʒə́ːrni|trip:trip|joy:dʒɔi|judge:dʒʌdʒ|juice:dʒuːs|key:kiː|keyboard:kíːbɔ̀ːrd|kitchen:kítʃin|knee:niː|knife:naif|knowledge:nɑ́lidʒ|lab:læb|lady:léidi|lake:leik|lamp:læmp|language:lǽŋgwidʒ|laptop:lǽptɑ̀p|laundry:lɔ́ːndri|law:lɔː|lawyer:lɔ́ːjər|leader:líːdər|leaf:liːf|lecture:léktʃər|leg:leg|lesson:lésn|letter:létər|level:lévəl|library:láibrèri|license:láisns|life:laif|line:lain|lip:lip|list:list|loan:loun|location:loukéiʃən|lobby:lɑ́bi|luck:lʌk|luggage:lʌ́gidʒ|baggage:bǽgidʒ|lunch:lʌntʃ|machine:məʃíːn|magazine:mæ̀gəzíːn|mail:meil|mall:mɔːl|man:mæn|manager:mǽnidʒər|manner:mǽnər|map:mæp|market:mɑ́ːrkit|marriage:mǽridʒ|material:mətíəriəl|meal:miːl|meaning:míːniŋ|meat:miːt|media:míːdiə|meeting:míːtiŋ|member:mémbər|memory:méməri|menu:ménjuː|message:mésidʒ|metal:métl|method:méθəd|way:wei|middle:mídl|milk:milk|minute:mínit|mirror:mírər|model:mɑ́dl|moment:móumənt|mom:mɑm|mother:mʌ́ðər|money:mʌ́ni|month:mʌnθ|mood:muːd|moon:muːn|mountain:máuntn|mouse:maus|mouth:mauθ|movement:múːvmənt|muscle:mʌ́sl|museum:mjuːzíːəm|music:mjúːzik|nail:neil|name:neim|nature:néitʃər|neck:nek|neighbor:néibər|neighborhood:néibərhùd|nephew:néfjuː|nerve:nəːrv|network:nétwə̀ːrk|news:njuːz|newspaper:njúːzpèipər|niece:niːs|noise:nɔiz|noon:nuːn|north:nɔːrθ|nose:nouz|note:nout|novel:nɑ́vəl|number:nʌ́mbər|nurse:nəːrs|object:ɑ́bdʒikt|occasion:əkéiʒən|ocean:óuʃən|sea:siː|office:ɔ́ːfis|officer:ɔ́ːfisər|oil:ɔil|opinion:əpínjən|orange:ɔ́ːrindʒ|organization:ɔ̀ːrgənizéiʃən|outside:àutsáid|oven:ʌ́vn|owner:óunər|package:pǽkidʒ|parcel:pɑ́ːrsl|page:peidʒ|pain:pein|pair:pɛər|pants:pænts|trousers:tráuzərz|paper:péipər|parent:pɛ́ərənt|parking:pɑ́ːrkiŋ|part:pɑːrt|partner:pɑ́ːrtnər|party:pɑ́ːrti|passenger:pǽsndʒər|passport:pǽspɔ̀ːrt|password:pǽswə̀ːrd|patient:péiʃənt|pattern:pǽtərn|peace:piːs|pen:pen|pencil:pénsl|person:pə́ːrsn|percent:pərsént|performance:pərfɔ́ːrməns|period:píəriəd|permission:pərmíʃən|pet:pet|pharmacy:fɑ́ːrməsi|phone:foun|telephone:téləfòun|photo:fóutou|photograph:fóutəgræ̀f|picture:píktʃər|piece:piːs|pill:pil|pillow:pílou|pilot:páilət|pizza:píːtsə|plane:plein|airplane:ɛ́ərplèin|planet:plǽnit|plant:plænt|plastic:plǽstik|platform:plǽtfɔ̀ːrm|pleasure:pléʒər|pocket:pɑ́kit|poem:póuim|police:pəlíːs|policy:pɑ́ləsi|pool:puːl|population:pɑ̀pjuléiʃən|pork:pɔːrk|port:pɔːrt|position:pəzíʃən|possibility:pɑ̀səbíləti|post:poust|pot:pɑt|potato:pətéitou|power:páuər|president:prézidənt|pressure:préʃər|price:prais|principle:prínsəpl|prize:praiz|award:əwɔ́ːrd|problem:prɑ́bləm|trouble:trʌ́bl|process:prɑ́ses|product:prɑ́dʌkt|professor:prəfésər|profit:prɑ́fit|program:próugræm|progress:prɑ́gres|project:prɑ́dʒekt|promotion:prəmóuʃən|proof:pruːf|property:prɑ́pərti|public:pʌ́blik|purpose:pə́ːrpəs|quality:kwɑ́ləti|quarter:kwɔ́ːrtər|queen:kwiːn|question:kwéstʃən|queue:kjuː|quiz:kwiz|rain:rein|range:reindʒ|rate:reit|reaction:riǽkʃən|reader:ríːdər|reason:ríːzn|receipt:risíːt|recipe:résəpi|refund:ríːfʌnd|region:ríːdʒən|relationship:riléiʃənʃìp|relative:rélətiv|relief:rilíːf|replacement:ripléismənt|research:risə́ːrtʃ|reservation:rèzərvéiʃən|resident:rézidənt|resource:ríːsɔːrs|responsibility:rispɑ̀nsəbíləti|restaurant:réstərənt|result:rizʌ́lt|retirement:ritáiərmənt|rice:rais|river:rívər|road:roud|rock:rɑk|stone:stoun|role:roul|roof:ruːf|room:ruːm|root:ruːt|rope:roup|route:ruːt|row:rou|rule:ruːl|safety:séifti|salad:sǽləd|salary:sǽləri|wage:weidʒ|sale:seil|salt:sɔːlt|sample:sǽmpl|sand:sænd|sandwich:sǽndwitʃ|sauce:sɔːs|scale:skeil|scene:siːn|schedule:skédʒuːl|school:skuːl|science:sáiəns|screen:skriːn|season:síːzn|second:sékənd|secret:síːkrit|section:sékʃən|security:sikjúəriti|seed:siːd|self:self|sense:sens|sentence:séntəns|series:síəriːz|service:sə́ːrvis|session:séʃən|setting:sétiŋ|shadow:ʃǽdou|shade:ʃeid|shape:ʃeip|sheet:ʃiːt|shelf:ʃelf|shirt:ʃəːrt|shoe:ʃuː|shoulder:ʃóuldər|shower:ʃáuər|side:said|sight:sait|view:vjuː|signal:sígnəl|silence:sáiləns|silver:sílvər|singer:síŋər|sister:sístər|site:sait|situation:sìtʃuéiʃən|size:saiz|skill:skil|skin:skin|skirt:skəːrt|sky:skai|snack:snæk|snow:snou|society:səsáiəti|sock:sɑk|software:sɔ́ːftwɛ̀ər|soil:sɔil|soldier:sóuldʒər|solution:səlúːʃən|son:sʌn|song:sɔːŋ|south:sauθ|space:speis|speaker:spíːkər|speed:spiːd|spirit:spírit|sport:spɔːrt|spring:spriŋ|square:skwɛər|stage:steidʒ|stair:stɛər|stamp:stæmp|standard:stǽndərd|star:stɑːr|state:steit|statement:stéitmənt|station:stéiʃən|status:stéitəs|steak:steik|step:step|stomach:stʌ́mək|storm:stɔːrm|story:stɔ́ːri|stranger:stréindʒər|strategy:strǽtədʒi|strength:streŋθ|stress:stres|structure:strʌ́ktʃər|student:stjúːdnt|studio:stjúːdiòu|stuff:stʌf|style:stail|stylist:stáilist|subject:sʌ́bdʒikt|subway:sʌ́bwèi|success:səksés|sugar:ʃúgər|summer:sʌ́mər|sun:sʌn|supermarket:súːpərmɑ̀ːrkit|surface:sə́ːrfis|surgery:sə́ːrdʒəri|swimming:swímiŋ|symptom:símptəm|system:sístəm|table:téibl|tablet:tǽblit|tail:teil|talent:tǽlənt|target:tɑ́ːrgit|task:tæsk|tax:tæks|tea:tiː|team:tiːm|technology:teknɑ́lədʒi|tech:tek|temperature:témpərətʃər|term:təːrm|text:tekst|textbook:tékstbùk|theater:θíːətər|theme:θiːm|thing:θiŋ|throat:θrout|ticket:tíkit|time:taim|tip:tip|title:táitl|today:tədéi|toe:tou|toilet:tɔ́ilit|tomato:təméitou|tonight:tənáit|tool:tuːl|tooth:tuːθ|top:tɑp|topic:tɑ́pik|total:tóutl|tour:tuər|tourist:túərist|towel:táuəl|tower:táuər|toy:tɔi|track:træk|trade:treid|tradition:trədíʃən|traffic:trǽfik|transmission:trænsmíʃən|transport:trǽnspɔːrt|transportation:træ̀nspərtéiʃən|tree:triː|trend:trend|trick:trik|truth:truːθ|umbrella:ʌmbrélə|uncle:ʌ́ŋkl|unit:júːnit|user:júːzər|value:vǽljuː|variety:vəráiəti|vegetable:védʒtəbl|version:və́ːrʒən|video:vídiòu|village:vílidʒ|voice:vɔis|volume:vɑ́ljuːm|wall:wɔːl|wallet:wɑ́lit|war:wɔːr|water:wɔ́ːtər|weather:wéðər|web:web|website:wébsàit|wedding:wédiŋ|weekend:wíːkènd|weight:weit|west:west|wheel:wiːl|wife:waif|window:wíndou|wine:wain|wing:wiŋ|winner:wínər|winter:wíntər|wire:wáiər|wood:wud|word:wəːrd|worker:wə́ːrkər|world:wəːrld|yard:jɑːrd|year:jiər|yesterday:jéstərdèi|youth:juːθ|zone:zoun|
+able:éibl|absent:ǽbsənt|active:ǽktiv|actual:ǽktʃuəl|afraid:əfréid|alive:əláiv|alone:əlóun|amazed:əméizd|amazing:əméiziŋ|angry:ǽŋgri|mad:mæd|annoyed:ənɔ́id|annoying:ənɔ́iiŋ|anxious:ǽŋkʃəs|asleep:əslíːp|available:əvéiləbl|awake:əwéik|aware:əwɛ́ər|awful:ɔ́ːfəl|terrible:térəbl|bad:bæd|bare:bɛər|basic:béisik|beautiful:bjúːtəfəl|pretty:príti|best:best|better:bétər|big:big|large:lɑːrdʒ|bitter:bítər|black:blæk|blank:blæŋk|blind:blaind|blue:bluː|bored:bɔːrd|boring:bɔ́ːriŋ|brave:breiv|brief:briːf|bright:brait|brisk:brisk|broad:brɔːd|wide:waid|brown:braun|busy:bízi|calm:kɑːm|careful:kɛ́ərfəl|careless:kɛ́ərlis|central:séntrəl|certain:sə́ːrtn|sure:ʃuər|cheap:tʃiːp|cheerful:tʃíərfəl|chief:tʃiːf|main:mein|clear:kliər|clever:klévər|smart:smɑːrt|closed:klouzd|cloudy:kláudi|comfortable:kʌ́mfərtəbl|comfy:kʌ́mfi|common:kɑ́mən|complex:kəmpléks|complicated:kɑ́mplikèitid|confident:kɑ́nfidənt|confused:kənfjúːzd|confusing:kənfjúːziŋ|convenient:kənvíːnjənt|correct:kərékt|right:rait|crazy:kréizi|creative:kriéitiv|crowded:kráudid|curious:kjúəriəs|current:kə́ːrənt|cute:kjuːt|damaged:dǽmidʒd|dangerous:déindʒərəs|dark:dɑːrk|dead:ded|deaf:def|dear:diər|deep:diːp|delicious:dilíʃəs|tasty:téisti|different:dífərənt|difficult:dífikʌ̀lt|hard:hɑːrd|dirty:də́ːrti|disappointed:dìsəpɔ́intid|double:dʌ́bl|due:djuː|dull:dʌl|eager:íːgər|early:ə́ːrli|easy:íːzi|simple:símpl|effective:iféktiv|efficient:ifíʃənt|electric:iléktrik|empty:émpti|entire:intáiər|whole:houl|equal:íːkwəl|essential:isénʃəl|exact:igzǽkt|excellent:éksələnt|excited:iksáitid|exciting:iksáitiŋ|expensive:ikspénsiv|extra:ékstrə|extreme:ikstríːm|fair:fɛər|false:fɔːls|familiar:fəmíljər|famous:féiməs|far:fɑːr|fast:fæst|quick:kwik|fat:fæt|favorite:féivərit|female:fíːmeil|final:fáinl|fine:fain|flat:flæt|flexible:fléksəbl|fluent:flúːənt|foreign:fɔ́ːrin|formal:fɔ́ːrməl|fortunate:fɔ́ːrtʃənət|lucky:lʌ́ki|free:friː|frequent:fríːkwənt|friendly:fréndli|frightened:fráitnd|scared:skɛərd|full:ful|funny:fʌ́ni|further:fə́ːrðər|general:dʒénərəl|gentle:dʒéntl|glad:glæd|happy:hǽpi|global:glóubəl|good:gud|gradual:grǽdʒuəl|grateful:gréitfəl|thankful:θǽŋkfəl|gray:grei|great:greit|wonderful:wʌ́ndərfəl|awesome:ɔ́ːsəm|green:griːn|guilty:gílti|handsome:hǽnsəm|healthy:hélθi|heavy:hévi|helpful:hélpfəl|high:hai|honest:ɑ́nist|horrible:hɔ́ːrəbl|huge:hjuːdʒ|enormous:inɔ́ːrməs|humorous:hjúːmərəs|hungry:hʌ́ŋgri|ill:il|sick:sik|illegal:ilíːgəl|immediate:imíːdiət|important:impɔ́ːrtnt|impossible:impɑ́səbl|impressive:imprésiv|independent:ìndipéndənt|individual:ìndəvídʒuəl|indoor:índɔ̀ːr|informal:infɔ́ːrməl|initial:iníʃəl|inner:ínər|interested:íntəristid|interesting:íntəristiŋ|international:ìntərnǽʃənəl|jealous:dʒéləs|junior:dʒúːnjər|keen:kiːn|kind:kaind|late:leit|lazy:léizi|legal:líːgəl|likely:láikli|local:lóukəl|lonely:lóunli|long:lɔːŋ|loose:luːs|loud:laud|lovely:lʌ́vli|low:lou|major:méidʒər|male:meil|married:mǽrid|medical:médikəl|mental:méntl|messy:mési|mild:maild|minor:máinər|modern:mɑ́dərn|narrow:nǽrou|national:nǽʃənəl|natural:nǽtʃərəl|neat:niːt|necessary:nésəsèri|negative:négətiv|nervous:nə́ːrvəs|new:njuː|next:nekst|nice:nais|noisy:nɔ́izi|normal:nɔ́ːrməl|regular:régjulər|obvious:ɑ́bviəs|odd:ɑd|strange:streindʒ|weird:wiərd|official:əfíʃəl|old:ould|only:óunli|opposite:ɑ́pəzit|ordinary:ɔ́ːrdənèri|original:ərídʒənəl|outdoor:áutdɔ̀ːr|pale:peil|particular:pərtíkjulər|peaceful:píːsfəl|perfect:pə́ːrfikt|personal:pə́ːrsənəl|physical:fízikəl|pink:piŋk|plain:plein|pleasant:pléznt|polite:pəláit|poor:puər|popular:pɑ́pjələr|positive:pɑ́zətiv|possible:pɑ́səbl|powerful:páuərfəl|practical:prǽktikəl|precious:préʃəs|pregnant:prégnənt|previous:príːviəs|primary:práimèri|private:práivit|probable:prɑ́bəbl|professional:prəféʃənəl|proper:prɑ́pər|proud:praud|pure:pjuər|purple:pə́ːrpl|quiet:kwáiət|silent:sáilənt|rare:rɛər|raw:rɔː|ready:rédi|real:ríːəl|reasonable:ríːznəbl|recent:ríːsnt|red:red|relaxed:rilǽkst|reliable:riláiəbl|remote:rimóut|responsible:rispɑ́nsəbl|rich:ritʃ|ripe:raip|rough:rʌf|round:raund|rude:ruːd|sad:sæd|safe:seif|salty:sɔ́ːlti|satisfied:sǽtisfàid|senior:síːnjər|serious:síəriəs|sharp:ʃɑːrp|short:ʃɔːrt|shy:ʃai|similar:símələr|single:síŋgl|sleepy:slíːpi|slim:slim|thin:θin|slow:slou|small:smɔːl|tiny:táini|smooth:smuːð|soft:sɔːft|solid:sɑ́lid|sore:sɔːr|sorry:sɑ́ri|sour:sáuər|spare:spɛər|special:spéʃəl|specific:spisífik|spicy:spáisi|stable:stéibl|steep:stiːp|strict:strikt|strong:strɔːŋ|stupid:stjúːpid|silly:síli|sudden:sʌ́dn|suitable:súːtəbl|sunny:sʌ́ni|sweet:swiːt|tall:tɔːl|tense:tens|thick:θik|thirsty:θə́ːrsti|thorough:θə́ːrou|tight:tait|tired:táiərd|exhausted:igzɔ́ːstid|tough:tʌf|traditional:trədíʃənəl|true:truː|typical:típikəl|ugly:ʌ́gli|unbearable:ʌnbɛ́ərəbl|uncomfortable:ʌnkʌ́mfərtəbl|unfortunate:ʌnfɔ́ːrtʃənət|unique:juːníːk|unusual:ʌnjúːʒuəl|upset:ʌpsét|urgent:ə́ːrdʒənt|useful:júːsfəl|usual:júːʒuəl|valuable:vǽljuəbl|various:vɛ́əriəs|weak:wiːk|wet:wet|white:wait|wild:waild|willing:wíliŋ|wise:waiz|worried:wə́ːrid|worse:wəːrs|worst:wəːrst|worth:wəːrθ|wrong:rɔːŋ|yellow:jélou|young:jʌŋ|
+abroad:əbrɔ́ːd|overseas:òuvərsíːz|actually:ǽktʃuəli|again:əgén|ago:əgóu|ahead:əhéd|almost:ɔ́ːlmoust|nearly:níərli|already:ɔːlrédi|also:ɔ́ːlsou|too:tuː|altogether:ɔ̀ːltəgéðər|anymore:ènimɔ́ːr|anyway:éniwèi|apart:əpɑ́ːrt|apparently:əpǽrəntli|aside:əsáid|away:əwéi|badly:bǽdli|barely:bɛ́ərli|hardly:hɑ́ːrdli|scarcely:skɛ́ərsli|besides:bisáidz|completely:kəmplíːtli|entirely:intáiərli|constantly:kɑ́nstəntli|currently:kə́ːrəntli|definitely:défənitli|certainly:sə́ːrtnli|directly:diréktli|easily:íːzəli|else:els|especially:ispéʃəli|particularly:pərtíkjulərli|even:íːvn|eventually:ivéntʃuəli|ever:évər|exactly:igzǽktli|extremely:ikstríːmli|fairly:fɛ́ərli|quite:kwait|forever:fərévər|fortunately:fɔ́ːrtʃənətli|frankly:frǽŋkli|frequently:fríːkwəntli|often:ɔ́ːfn|fully:fúli|generally:dʒénərəli|usually:júːʒuəli|gently:dʒéntli|gradually:grǽdʒuəli|greatly:gréitli|happily:hǽpəli|highly:háili|hopefully:hóupfəli|humorously:hjúːmərəsli|immediately:imíːdiətli|instantly:ínstəntli|indoors:índɔ́ːrz|lately:léitli|recently:ríːsntli|later:léitər|loudly:láudli|luckily:lʌ́kəli|mainly:méinli|mostly:móustli|maybe:méibi|perhaps:pərhǽps|possibly:pɑ́səbli|merely:míərli|simply:símpli|naturally:nǽtʃərəli|never:névər|now:nau|nowadays:náuədèiz|obviously:ɑ́bviəsli|clearly:klíərli|occasionally:əkéiʒənəli|sometimes:sʌ́mtàimz|online:ɑ́nlàin|outdoors:àutdɔ́ːrz|politely:pəláitli|probably:prɑ́bəbli|properly:prɑ́pərli|quickly:kwíkli|quietly:kwáiətli|rarely:rɛ́ərli|seldom:séldəm|rather:rǽðər|readily:rédəli|regularly:régjulərli|roughly:rʌ́fli|sadly:sǽdli|unfortunately:ʌnfɔ́ːrtʃənətli|safely:séifli|seriously:síəriəsli|shortly:ʃɔ́ːrtli|soon:suːn|slightly:sláitli|slowly:slóuli|smoothly:smúːðli|somehow:sʌ́mhàu|somewhat:sʌ́mwɑt|still:stil|suddenly:sʌ́dnli|together:təgéðər|twice:twais|upstairs:ʌ́pstɛ́ərz|downstairs:dáunstɛ́ərz|very:véri|yet:jet
+`;
+
+    const EN_PHON_MAP = new Map();
+    (function unpackEnPhons() {
+      EN_PHON_PACK.trim().split(/[\n|]+/).forEach(pair => {
+        const idx = pair.indexOf(':');
+        if (idx === -1) return;
+        const w = pair.slice(0, idx).trim().toLowerCase();
+        const p = pair.slice(idx + 1).trim();
+        if (w && p && !EN_PHON_MAP.has(w)) EN_PHON_MAP.set(w, p);
+      });
+    })();
+
+    /* Adds primary acute stress to a single-syllable DAUM stem when a suffix creates 2+ syllables */
+    function stressMonoDaumStem(phon) {
+      if (!phon || /[ǽáàéèíìóòúù\u0300\u0301]/.test(phon)) return phon;
+      const rep = [
+        ['æ', 'ǽ'], ['ɑː', 'ɑ́ː'], ['ɔː', 'ɔ́ː'], ['əː', 'ə́ː'], ['iː', 'íː'], ['uː', 'úː'],
+        ['ei', 'éi'], ['ai', 'ái'], ['ɔi', 'ɔ́i'], ['ou', 'óu'], ['au', 'áu'],
+        ['ɛə', 'ɛ́ə'], ['iə', 'íə'], ['uə', 'úə'],
+        ['ɑ', 'ɑ́'], ['ʌ', 'ʌ́'], ['e', 'é'], ['i', 'í'], ['u', 'ú'], ['ɔ', 'ɔ́']
+      ];
+      for (const [from, to] of rep) {
+        const pos = phon.indexOf(from);
+        if (pos !== -1) return phon.slice(0, pos) + to + phon.slice(pos + from.length);
+      }
+      return phon;
+    }
+
+    function synthInflectedDaumPhon(word, base, basePhon) {
+      if (!basePhon) return '';
+      const w = word.toLowerCase();
+      const b = base.toLowerCase();
+      if (w === b) return basePhon;
+
+      // Possessive 's
+      if (w === b + "'s") {
+        if (/(?:s|z|ʃ|ʒ|tʃ|dʒ)$/.test(basePhon)) return stressMonoDaumStem(basePhon) + 'iz';
+        if (/(?:p|t|k|f|θ)$/.test(basePhon)) return basePhon + 's';
+        return basePhon + 'z';
+      }
+      // Plural / 3rd-person singular -s / -es / -ies
+      if (w === b + 's' || w === b + 'es' || (b.endsWith('y') && w === b.slice(0, -1) + 'ies') || ((b.endsWith('f') || b.endsWith('fe')) && w.endsWith('ves'))) {
+        if (w.endsWith('ves') && /(?:f)$/.test(basePhon)) return basePhon.slice(0, -1) + 'vz';
+        if (/(?:s|z|ʃ|ʒ|tʃ|dʒ)$/.test(basePhon)) return stressMonoDaumStem(basePhon) + 'iz';
+        if (/(?:p|t|k|f|θ)$/.test(basePhon)) return basePhon + 's';
+        return basePhon + 'z';
+      }
+      // Past / Participle -ed / -ied
+      if (w.endsWith('ed') && (w === b + 'ed' || w === b + 'd' || (b.endsWith('y') && w === b.slice(0, -1) + 'ied') || w === b + b.slice(-1) + 'ed')) {
+        if (/(?:t|d)$/.test(basePhon)) return stressMonoDaumStem(basePhon) + 'id';
+        if (/(?:p|k|f|s|ʃ|tʃ|θ)$/.test(basePhon)) return basePhon + 't';
+        return basePhon + 'd';
+      }
+      // Progressive -ing
+      if (w.endsWith('ing') && (w === b + 'ing' || (b.endsWith('e') && w === b.slice(0, -1) + 'ing') || (b.endsWith('ie') && w === b.slice(0, -2) + 'ying') || w === b + b.slice(-1) + 'ing')) {
+        return stressMonoDaumStem(basePhon) + 'iŋ';
+      }
+      // Comparative -er / Superlative -est
+      if (w.endsWith('er') && (w === b + 'er' || w === b + 'r' || (b.endsWith('y') && w === b.slice(0, -1) + 'ier') || w === b + b.slice(-1) + 'er')) {
+        const stem = basePhon.replace(/i$/, 'i');
+        return stressMonoDaumStem(stem) + 'ər';
+      }
+      if (w.endsWith('est') && (w === b + 'est' || w === b + 'st' || (b.endsWith('y') && w === b.slice(0, -1) + 'iest') || w === b + b.slice(-1) + 'est')) {
+        return stressMonoDaumStem(basePhon) + 'ist';
+      }
+      return '';
+    }
+
+    /* Rule-based G2P fallback in DAUM phonetic format for rare/new English words */
+    function fallbackDaumG2P(rawWord) {
+      let s = String(rawWord || '').toLowerCase().replace(/[^a-z]/g, '');
+      if (!s) return '';
+      s = s
+        .replace(/tion$/g, 'ʃən').replace(/sion$/g, 'ʒən')
+        .replace(/ture$/g, 'tʃər').replace(/sure$/g, 'ʒər')
+        .replace(/ious$/g, 'iəs').replace(/ous$/g, 'əs')
+        .replace(/ment$/g, 'mənt').replace(/ness$/g, 'nis')
+        .replace(/able$/g, 'əbl').replace(/ible$/g, 'əbl')
+        .replace(/igh/g, 'ai').replace(/ph/g, 'f').replace(/sh/g, 'ʃ')
+        .replace(/tch/g, 'tʃ').replace(/ch/g, 'tʃ').replace(/th/g, 'θ')
+        .replace(/ng/g, 'ŋ').replace(/qu/g, 'kw').replace(/ck/g, 'k')
+        .replace(/ee/g, 'iː').replace(/ea/g, 'iː').replace(/oo/g, 'uː')
+        .replace(/ai/g, 'ei').replace(/ay/g, 'ei').replace(/oa/g, 'ou')
+        .replace(/ow/g, 'au').replace(/ou/g, 'au').replace(/oi/g, 'ɔi').replace(/oy/g, 'ɔi')
+        .replace(/ar/g, 'ɑːr').replace(/or/g, 'ɔːr').replace(/er/g, 'ər').replace(/ir/g, 'əːr').replace(/ur/g, 'əːr')
+        .replace(/au/g, 'ɔː').replace(/aw/g, 'ɔː')
+        .replace(/^kn/, 'n').replace(/^wr/, 'r')
+        .replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k')
+        .replace(/j/g, 'dʒ').replace(/x/g, 'ks').replace(/y$/g, 'i').replace(/y/g, 'j')
+        .replace(/e$/g, '');
+      return s;
+    }
+
+    function getDaumPhonetic(rawWord, customPhon) {
+      if (customPhon) {
+        const cleanC = String(customPhon).trim().replace(/^\[|\]$/g, '');
+        if (cleanC) return `[${cleanC}]`;
+      }
+      const norm = String(rawWord || '').trim().toLowerCase().replace(/’/g, "'").replace(/^[^a-z']+|[^a-z']+$/g, '');
+      if (!norm) return '';
+      if (EN_PHON_MAP.has(norm)) return `[${EN_PHON_MAP.get(norm)}]`;
+
+      // Possessive or contraction check
+      const noPoss = norm.replace(/'s$/, '');
+      if (noPoss !== norm && EN_PHON_MAP.has(noPoss)) {
+        const syn = synthInflectedDaumPhon(norm, noPoss, EN_PHON_MAP.get(noPoss));
+        if (syn) return `[${syn}]`;
+      }
+
+      // Regular inflection synthesis from known base words
+      const cands = enCandidates(norm);
+      for (const c of cands) {
+        if (EN_PHON_MAP.has(c)) {
+          const baseP = EN_PHON_MAP.get(c);
+          const syn = synthInflectedDaumPhon(norm, c, baseP);
+          return `[${syn || baseP}]`;
+        }
+      }
+
+      // Common derivational suffixes & prefixes
+      const sufRules = [
+        [/ily$/, 'y', 'əli'], [/ly$/, '', 'li'], [/ly$/, 'e', 'li'],
+        [/iness$/, 'y', 'inis'], [/ness$/, '', 'nis'],
+        [/ment$/, '', 'mənt'], [/able$/, '', 'əbl'], [/able$/, 'e', 'əbl'],
+        [/ful$/, '', 'fəl'], [/less$/, '', 'lis']
+      ];
+      for (const [re, rep, tail] of sufRules) {
+        if (re.test(norm) && norm.length > 4) {
+          const stem = norm.replace(re, rep);
+          if (EN_PHON_MAP.has(stem)) return `[${stressMonoDaumStem(EN_PHON_MAP.get(stem))}${tail}]`;
+        }
+      }
+      for (const [pre, preP] of [['un', 'ʌn'], ['dis', 'dis'], ['re', 'riː'], ['in', 'in'], ['im', 'im']]) {
+        if (norm.startsWith(pre) && norm.length > pre.length + 3) {
+          const stem = norm.slice(pre.length);
+          if (EN_PHON_MAP.has(stem)) return `[${preP}${EN_PHON_MAP.get(stem)}]`;
+        }
+      }
+
+      if (norm.includes('-')) {
+        const parts = norm.split('-').map(p => getDaumPhonetic(p).replace(/^\[|\]$/g, '')).filter(Boolean);
+        if (parts.length) return `[${parts.join('-')}]`;
+      }
+      const g2p = fallbackDaumG2P(norm);
+      return g2p ? `[${g2p}]` : '';
+    }
+
+    function getDaumPhrasePhonetic(phrase, customPhon) {
+      if (customPhon) return getDaumPhonetic('', customPhon);
+      const clean = String(phrase || '').trim();
+      if (!clean || !/[A-Za-z]/.test(clean)) return '';
+      if (!/\s/.test(clean)) return getDaumPhonetic(clean);
+      const tokens = clean.split(/\s+/).map(tok => {
+        const t = tok.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, '');
+        if (!t) return '';
+        if (/^someone'?s$/i.test(t) || /^one'?s$/i.test(t)) return '';
+        return getDaumPhonetic(t).replace(/^\[|\]$/g, '');
+      }).filter(Boolean);
+      return tokens.length ? `[${tokens.join(' ')}]` : '';
+    }
 
     /* =========================================================================
        3. FURIGANA ALIGNER, INTERACTIVE TOKENIZER & DE-INFLECTION ENGINE
@@ -2505,6 +2713,32 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
        4. MAIN APPLICATION CONTROLLER
     ========================================================================= */
     const app = {
+      FONT_STACKS: {
+        ko: {
+          system: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
+          pretendard: "'Pretendard Variable', Pretendard, -apple-system, sans-serif",
+          notosans: "'Noto Sans KR', sans-serif",
+          ibmplex: "'IBM Plex Sans KR', sans-serif",
+          gowun: "'Gowun Dodum', sans-serif",
+          notoserif: "'Noto Serif KR', Georgia, serif"
+        },
+        ja: {
+          system: "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', system-ui, sans-serif",
+          notosansjp: "'Noto Sans JP', sans-serif",
+          bizud: "'BIZ UDPGothic', sans-serif",
+          ibmplexjp: "'IBM Plex Sans JP', sans-serif",
+          maru: "'M PLUS Rounded 1c', sans-serif",
+          notoserifjp: "'Noto Serif JP', serif"
+        },
+        en: {
+          system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          inter: "'Inter', sans-serif",
+          ibmplexen: "'IBM Plex Sans', sans-serif",
+          lexend: "'Lexend', sans-serif",
+          nunito: "'Nunito', sans-serif",
+          lora: "'Lora', Georgia, serif"
+        }
+      },
       state: {
         tab: 'home',
         view: 'home', // 'home' | 'course' | 'lesson' | 'vocab' | 'dict'
@@ -2512,7 +2746,9 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         lessonId: 'ja_01',
         dark: false,
         furi: true,
-        font: 'sans',
+        fontKo: 'notosans',
+        fontJa: 'notosansjp',
+        fontEn: 'inter',
         fs: 20,
         lh: 1.85,
         ls: 0,
@@ -2593,12 +2829,25 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         try {
           const saved = safeLS.get('ebs_study_state_v3');
           if (saved && typeof saved === 'object') {
+            // Migrate legacy single font key into independent Korean / Japanese / English font settings
+            const legacyMap = {
+              pretendard: { ko: 'pretendard', ja: 'notosansjp', en: 'inter' },
+              sans: { ko: 'notosans', ja: 'notosansjp', en: 'inter' },
+              plex: { ko: 'ibmplex', ja: 'ibmplexjp', en: 'ibmplexen' },
+              square: { ko: 'pretendard', ja: 'bizud', en: 'lexend' },
+              round: { ko: 'gowun', ja: 'maru', en: 'nunito' },
+              serif: { ko: 'notoserif', ja: 'notoserifjp', en: 'lora' }
+            };
+            const mig = legacyMap[saved.font] || legacyMap.sans;
             // Preserve legacy v3 auto-generated blob ID once so any chapters previously uploaded there can also be merged
             const hadSyncMode = Boolean(saved.syncMode);
             const legacyId = (!hadSyncMode && saved.syncCode && this.isDirectBlobId(saved.syncCode)) ? saved.syncCode : (saved.legacyBlobId || '');
             this.state = {
               ...this.state,
               ...saved,
+              fontKo: (saved.fontKo && this.FONT_STACKS.ko[saved.fontKo]) ? saved.fontKo : mig.ko,
+              fontJa: (saved.fontJa && this.FONT_STACKS.ja[saved.fontJa]) ? saved.fontJa : mig.ja,
+              fontEn: (saved.fontEn && this.FONT_STACKS.en[saved.fontEn]) ? saved.fontEn : mig.en,
               syncMode: hadSyncMode ? saved.syncMode : 'auto',
               syncCode: hadSyncMode ? (saved.syncCode || '') : '',
               syncBlobId: hadSyncMode ? (saved.syncBlobId || '') : '',
@@ -2851,14 +3100,18 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
 
       applyTypo() {
         const r = document.documentElement.style;
-        const ffMap = {
-          sans: "'Inter', 'Noto Sans KR', 'Noto Sans JP', -apple-system, sans-serif",
-          serif: "'Noto Serif KR', 'Noto Serif JP', Georgia, serif",
-          round: "'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans JP', sans-serif"
-        };
-        r.setProperty('--ff-body', ffMap[this.state.font] || ffMap.sans);
+        const koStack = this.FONT_STACKS.ko[this.state.fontKo] || this.FONT_STACKS.ko.notosans;
+        const jaStack = this.FONT_STACKS.ja[this.state.fontJa] || this.FONT_STACKS.ja.notosansjp;
+        const enStack = this.FONT_STACKS.en[this.state.fontEn] || this.FONT_STACKS.en.inter;
+        const lhVal = Math.min(2.4, Math.max(1.1, Number(this.state.lh) || 1.85));
+        this.state.lh = lhVal;
+
+        r.setProperty('--ff-ko', koStack);
+        r.setProperty('--ff-ja', jaStack);
+        r.setProperty('--ff-en', enStack);
+        r.setProperty('--ff-body', koStack);
         r.setProperty('--fs-base', `${this.state.fs || 20}px`);
-        r.setProperty('--lh-base', String(this.state.lh || 1.85));
+        r.setProperty('--lh-base', String(lhVal));
         r.setProperty('--ls-base', `${this.state.ls || 0}em`);
         document.body.classList.toggle('hide-furi', !this.state.furi);
         const lbl = document.getElementById('lbl-fs');
@@ -2872,6 +3125,12 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         this.refreshInkHeight();
       },
 
+      stepLh(delta) {
+        const cur = Number(this.state.lh) || 1.85;
+        const next = Number(Math.min(2.4, Math.max(1.1, cur + delta)).toFixed(2));
+        this.setTypo('lh', next);
+      },
+
       openTypoModal() {
         const modal = document.getElementById('modal-typo');
         if (!modal) return;
@@ -2880,8 +3139,14 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       },
 
       syncTypoControls() {
-        ['sans', 'serif', 'round'].forEach(k => {
-          document.getElementById('ff-' + k)?.classList.toggle('tb-btn-acc', this.state.font === k);
+        Object.keys(this.FONT_STACKS.ko).forEach(k => {
+          document.getElementById('ff-ko-' + k)?.classList.toggle('tb-btn-acc', this.state.fontKo === k);
+        });
+        Object.keys(this.FONT_STACKS.ja).forEach(k => {
+          document.getElementById('ff-ja-' + k)?.classList.toggle('tb-btn-acc', this.state.fontJa === k);
+        });
+        Object.keys(this.FONT_STACKS.en).forEach(k => {
+          document.getElementById('ff-en-' + k)?.classList.toggle('tb-btn-acc', this.state.fontEn === k);
         });
         const fsR = document.getElementById('typo-fs-r');
         const lhR = document.getElementById('typo-lh-r');
@@ -2906,7 +3171,9 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
       },
 
       resetTypo() {
-        this.state.font = 'sans';
+        this.state.fontKo = 'notosans';
+        this.state.fontJa = 'notosansjp';
+        this.state.fontEn = 'inter';
         this.state.fs = 20;
         this.state.lh = 1.85;
         this.state.ls = 0;
@@ -3173,8 +3440,8 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
               <div class="flex items-center gap-2">
                 <span class="tb-unit-badge text-[11px] py-0.5 px-2.5">${escH(l.badge || `CH ${l._chronoNum || 1}`)}</span>
               </div>
-              <div class="font-extrabold text-base truncate">${escH(stripRubyMarkup(l.title))}</div>
-              <div class="text-xs text-[var(--muted)] truncate">${escH(l.sub || '')}</div>
+              <div class="font-extrabold text-base truncate ${(l.lang || c.lang) === 'ja' ? 'lang-ja' : 'lang-en'}">${escH(stripRubyMarkup(l.title))}</div>
+              <div class="text-xs text-[var(--muted)] truncate lang-ko">${escH(l.sub || '')}</div>
             </div>
             <span class="text-sm font-black text-[var(--acc)] shrink-0">학습 →</span>
           </button>
@@ -3272,10 +3539,10 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
 
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               ${prevL
-                ? `<button onclick="app.openLesson('${escH(prevL.id)}')" class="tb-card p-3 text-left"><div class="text-[11px] font-bold text-[var(--muted)]">← 이전 회차</div><div class="text-xs font-extrabold truncate mt-0.5">${escH(stripRubyMarkup(prevL.title))}</div></button>`
+                ? `<button onclick="app.openLesson('${escH(prevL.id)}')" class="tb-card p-3 text-left"><div class="text-[11px] font-bold text-[var(--muted)]">← 이전 회차</div><div class="text-xs font-extrabold truncate mt-0.5 ${prevL.lang === 'ja' ? 'lang-ja' : 'lang-en'}">${escH(stripRubyMarkup(prevL.title))}</div></button>`
                 : `<div class="tb-card p-3 opacity-80"><div class="text-[11px] font-bold text-[var(--muted)]">첫 회차입니다</div></div>`}
               ${nextL
-                ? `<button onclick="app.openLesson('${escH(nextL.id)}')" class="tb-card p-3 text-left"><div class="text-[11px] font-bold text-[var(--muted)]">다음 회차 →</div><div class="text-xs font-extrabold truncate mt-0.5">${escH(stripRubyMarkup(nextL.title))}</div></button>`
+                ? `<button onclick="app.openLesson('${escH(nextL.id)}')" class="tb-card p-3 text-left"><div class="text-[11px] font-bold text-[var(--muted)]">다음 회차 →</div><div class="text-xs font-extrabold truncate mt-0.5 ${nextL.lang === 'ja' ? 'lang-ja' : 'lang-en'}">${escH(stripRubyMarkup(nextL.title))}</div></button>`
                 : `<button onclick="app.openPhotoConvert('new')" class="tb-card p-3 text-left border-dashed border-[var(--acc)]"><div class="text-[11px] font-bold text-[var(--acc)]">+ 다음 회차 추가</div><div class="text-xs font-extrabold truncate mt-0.5">교재 사진 AI 변환</div></button>`}
             </div>
           </div>
@@ -3329,7 +3596,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
             const koTxt = this.cleanKoText(ln.ko, ln.text);
             return `
               <div class="dlg-row">
-                ${ln.spk ? `<div class="dlg-spk">${spkHtml}</div>` : ''}
+                ${ln.spk ? `<div class="dlg-spk"><span class="min-w-0 ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">${spkHtml}</span></div>` : ''}
                 <div class="flex-1 min-w-0 space-y-1">
                   <div class="rd-body font-semibold">${renderInteractiveSentence(ln.text || '', lang, extraFuri)}</div>
                   ${koTxt ? (isOpen
@@ -3353,7 +3620,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
             const koTxt = this.cleanKoText(p.ko, p.text);
             return `
               <div class="art-row space-y-1.5">
-                ${p.heading ? `<div class="rd-expr text-[var(--acc)]">${escH(p.heading)}</div>` : ''}
+                ${p.heading ? `<div class="rd-expr text-[var(--acc)] ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">${escH(p.heading)}</div>` : ''}
                 <div class="rd-body font-medium">${renderInteractiveSentence(p.text || '', lang, extraFuri)}</div>
                 ${koTxt ? (isOpen
                   ? `<div ${isWarmup ? '' : `onclick="app.toggleDlgLine('${key}')"`} class="rd-ko pt-0.5 ${isWarmup ? '' : 'cursor-pointer'}">${escH(koTxt)}</div>`
@@ -3410,8 +3677,8 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
                     <div class="qs-ans space-y-2">
                       ${answers.map(a => `
                         <div class="space-y-0.5">
-                          <div class="rd-expr text-[var(--acc)]">• ${escH(a.expr)}${a.letter ? ` → (${escH(a.letter)})` : ''}</div>
-                          ${a.def ? `<div class="rd-def">${escH(a.def)}</div>` : ''}
+                          <div class="rd-expr text-[var(--acc)] ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">• ${escH(a.expr)}${a.letter ? ` → (${escH(a.letter)})` : ''}</div>
+                          ${a.def ? `<div class="rd-def ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">${escH(a.def)}</div>` : ''}
                           ${a.ko ? `<div class="rd-ko font-bold">${escH(a.ko)}</div>` : ''}
                         </div>
                       `).join('')}
@@ -3452,6 +3719,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
             const headHtml = (lang === 'ja' && it.reading && hasKanji(headStr))
               ? renderRubyWord(headStr, it.reading)
               : renderInteractiveSentence(headStr, lang, extraFuri);
+            const headPhon = (lang === 'en' && headStr) ? getDaumPhrasePhonetic(headStr, it.phon) : '';
             const showReadTag = it.reading && !(lang === 'ja' && kataToHira(headStr) === kataToHira(it.reading));
 
             // Partition examples into true A/B dialogue pairs vs standalone bullet sentences
@@ -3485,7 +3753,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
                         const koClean = this.cleanKoText(t.ko, t.text);
                         return `
                           <div class="space-y-0.5">
-                            <div class="rd-ex font-semibold"><span class="font-extrabold text-[var(--acc)]">${escH(t.spk.replace(/:$/, ''))}:</span> ${renderInteractiveSentence(t.text, lang, extraFuri)}</div>
+                            <div class="rd-ex font-semibold"><span class="font-extrabold text-[var(--acc)] ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">${escH(t.spk.replace(/:$/, ''))}:</span> ${renderInteractiveSentence(t.text, lang, extraFuri)}</div>
                             ${koClean ? `<div class="rd-ko">${escH(koClean)}</div>` : ''}
                           </div>
                         `;
@@ -3512,8 +3780,9 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
                 <div class="space-y-1.5">
                   ${headStr ? `
                     <div class="flex flex-wrap items-baseline gap-2">
-                      <span class="tb-pent rd-expr">${headHtml}</span>
-                      ${showReadTag ? `<span class="text-xs font-bold text-[var(--muted)]">[${escH(it.reading)}]</span>` : ''}
+                      <span class="tb-pent rd-expr ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">${headHtml}</span>
+                      ${headPhon ? `<span class="daum-phon text-xs">${escH(headPhon)}</span>` : ''}
+                      ${showReadTag ? `<span class="text-xs font-bold text-[var(--muted)] ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">[${escH(it.reading)}]</span>` : ''}
                     </div>
                   ` : ''}
                   ${it.enDef ? `<div class="rd-def">${renderInteractiveSentence(it.enDef, lang, extraFuri)}</div>` : ''}
@@ -3551,7 +3820,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
               promptHtml = parts.map(pt => {
                 if (pt.startsWith('[') && pt.endsWith(']')) {
                   const ans = pt.slice(1, -1);
-                  return `<span class="quiz-blank" onclick="app.revealQuiz(this)">${escH(stripRubyMarkup(ans))}</span>`;
+                  return `<span class="quiz-blank ${lang === 'ja' ? 'lang-ja' : 'lang-en'}" onclick="app.revealQuiz(this)">${escH(stripRubyMarkup(ans))}</span>`;
                 }
                 return /[가-힣]/.test(pt) ? escH(pt) : renderInteractiveSentence(pt, lang, extraFuri);
               }).join('');
@@ -3569,7 +3838,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
                 ${ansSent ? `
                   <div class="quiz-sent-blank" onclick="app.revealQuiz(this)">
                     <div class="qs-hint">✎ 정답 터치하여 보기</div>
-                    <div class="qs-ans">${escH(stripRubyMarkup(ansSent))}</div>
+                    <div class="qs-ans ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">${escH(stripRubyMarkup(ansSent))}</div>
                   </div>
                 ` : ''}
               </div>
@@ -3590,6 +3859,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           const wHtml = w
             ? ((lang === 'ja' && it.reading && hasKanji(w)) ? renderRubyWord(w, it.reading) : renderInteractiveSentence(w, lang, extraFuri))
             : '';
+          const wPhon = (lang === 'en' && w) ? getDaumPhrasePhonetic(w, it.phon) : '';
           const showRead = it.reading && !(lang === 'ja' && kataToHira(w) === kataToHira(it.reading));
 
           return `
@@ -3599,8 +3869,9 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
                 <div class="flex-1 min-w-0 space-y-1">
                   ${wHtml ? `
                     <div class="flex flex-wrap items-baseline gap-2">
-                      <span class="rd-expr">${wHtml}</span>
-                      ${showRead ? `<span class="text-xs font-bold text-[var(--muted)]">[${escH(it.reading)}]</span>` : ''}
+                      <span class="rd-expr ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">${wHtml}</span>
+                      ${wPhon ? `<span class="daum-phon text-xs">${escH(wPhon)}</span>` : ''}
+                      ${showRead ? `<span class="text-xs font-bold text-[var(--muted)] ${lang === 'ja' ? 'lang-ja' : 'lang-en'}">[${escH(it.reading)}]</span>` : ''}
                     </div>
                   ` : ''}
                   ${bodyTxt ? `<div class="rd-body font-medium">${renderInteractiveSentence(bodyTxt, lang, extraFuri)}</div>` : ''}
@@ -3627,12 +3898,15 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const list = this.state.vocab;
         const rows = list.map(v => {
           const hideMean = this.vocabBlind && !this.vocabRevealed[v.id];
+          const isEn = v.lang === 'en' || (!v.lang && /^[A-Za-z]/.test(v.w || ''));
+          const phonTxt = isEn ? (v.phon || getDaumPhrasePhonetic(v.w)) : '';
           return `
             <div class="tb-card p-3.5 flex items-start justify-between gap-3">
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex flex-wrap items-baseline gap-2">
-                  <span class="font-black text-base">${v.lang === 'ja' && v.r ? renderRubyWord(v.w, v.r) : escH(v.w)}</span>
-                  ${v.r ? `<span class="text-xs font-bold text-[var(--muted)]">[${escH(v.r)}]</span>` : ''}
+                  <span class="font-black text-base ${!isEn ? 'lang-ja' : 'lang-en'}">${v.lang === 'ja' && v.r ? renderRubyWord(v.w, v.r) : escH(v.w)}</span>
+                  ${phonTxt ? `<span class="daum-phon text-xs">${escH(phonTxt)}</span>` : ''}
+                  ${v.r ? `<span class="text-xs font-bold text-[var(--muted)] ${!isEn ? 'lang-ja' : 'lang-en'}">[${escH(v.r)}]</span>` : ''}
                 </div>
                 <div onclick="app.toggleVocabCard('${escH(v.id)}')" class="text-sm font-medium cursor-pointer ${hideMean ? 'px-2.5 py-1 rounded-lg tb-sub text-[var(--acc)] font-bold inline-block' : 'text-[var(--ko-ink)]'}">
                   ${hideMean ? '터치하여 뜻 보기' : escH(v.m)}
@@ -3708,18 +3982,40 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
 
       renderDictListHtml(list) {
         if (!list.length) return `<div class="tb-card p-6 text-center text-xs text-[var(--muted)]">일치하는 단어가 없습니다.</div>`;
-        return list.map(d => `
-          <div class="tb-card p-3.5 flex items-start justify-between gap-2">
-            <div class="space-y-0.5">
-              <div class="flex flex-wrap items-baseline gap-2">
-                <span class="font-black text-base">${hasKanji(d.w) && d.r ? renderRubyWord(d.w, d.r) : escH(d.w)}</span>
-                ${d.r ? `<span class="text-xs font-bold text-[var(--muted)]">[${escH(d.r)}]</span>` : ''}
-                ${d.tag ? `<span class="px-2 py-0.5 rounded-full tb-sub text-[10px] font-extrabold text-[var(--acc)]">${escH(d.tag)}</span>` : ''}
+        const enPoolMap = this.buildEnPoolMap(this.getAllDict('en'));
+        return list.map(d => {
+          const isEn = d.lang === 'en' || (!d.lang && /^[A-Za-z]/.test(d.w || ''));
+          const phon = isEn ? (d.phon || getDaumPhrasePhonetic(d.w)) : '';
+          const subWords = (isEn && /\s/.test(d.w || '')) ? this.getEnPhraseBreakdown(d.w, '', enPoolMap) : [];
+          return `
+            <div class="tb-card p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-0.5 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <span class="font-black text-base ${!isEn ? 'lang-ja' : 'lang-en'}">${hasKanji(d.w) && d.r ? renderRubyWord(d.w, d.r) : escH(d.w)}</span>
+                    ${phon ? `<span class="daum-phon text-xs">${escH(phon)}</span>` : ''}
+                    ${d.r ? `<span class="text-xs font-bold text-[var(--muted)] ${!isEn ? 'lang-ja' : 'lang-en'}">[${escH(d.r)}]</span>` : ''}
+                    ${d.tag ? `<span class="px-2 py-0.5 rounded-full tb-sub text-[10px] font-extrabold text-[var(--acc)]">${escH(d.tag)}</span>` : ''}
+                  </div>
+                  <div class="text-sm text-[var(--ko-ink)] font-medium">${escH(d.m)}</div>
+                </div>
               </div>
-              <div class="text-sm text-[var(--ko-ink)] font-medium">${escH(d.m)}</div>
+              ${subWords.length ? `
+                <div class="pt-2 border-t border-dashed border-[var(--line)] space-y-1">
+                  <div class="text-[11px] font-extrabold text-[var(--muted)]">구성 기본 단어 뜻 · DAUM 발음</div>
+                  ${subWords.map(sw => `
+                    <div class="text-xs flex flex-wrap items-baseline gap-1.5">
+                      <span class="font-extrabold text-[var(--ink)] lang-en">• ${escH(sw.w)}</span>
+                      ${sw.phon ? `<span class="daum-phon text-[11.5px]">${escH(sw.phon)}</span>` : ''}
+                      ${sw.r ? `<span class="text-[10.5px] font-bold text-[var(--muted)] lang-en">[${escH(sw.r)}]</span>` : ''}
+                      <span class="text-[var(--ko-ink)]">${escH(sw.m)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       },
 
       /* =====================================================================
@@ -3733,12 +4029,128 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
           (l.sections || []).forEach(s => {
             (s.items || []).forEach(it => {
               const w = stripRubyMarkup(it.word || it.head || '');
-              if (w && it.mean) lessonTerms.push({ w, r: it.reading || '', m: it.mean, lang: l.lang });
+              if (w && it.mean) lessonTerms.push({ w, r: it.reading || '', m: it.mean, phon: it.phon || '', lang: l.lang });
             });
           });
         });
         const base = lang === 'en' ? EN_DICT : (lang === 'ja' ? JA_DICT : [...JA_DICT, ...EN_DICT]);
         return [...custom, ...lessonTerms, ...base];
+      },
+
+      buildEnPoolMap(pool) {
+        const map = new Map();
+        const src = pool || this.getAllDict('en');
+        for (let i = src.length - 1; i >= 0; i--) {
+          const item = src[i];
+          if (item && item.w) map.set(item.w.toLowerCase(), item);
+        }
+        return map;
+      },
+
+      /* Resolves a single English surface token to its dictionary base entry + DAUM phonetic notation */
+      lookupEnSingleWord(rawWord, poolMap) {
+        const map = poolMap || this.buildEnPoolMap();
+        const cleanWord = String(rawWord || '').replace(/’/g, "'").replace(/^[^A-Za-z'-]+|[^A-Za-z'-]+$/g, '');
+        if (!cleanWord) return null;
+        const low = cleanWord.toLowerCase();
+        const surfacePhon = getDaumPhonetic(cleanWord);
+
+        const cands = enCandidates(cleanWord);
+        for (const c of cands) {
+          const hit = map.get(c);
+          if (hit) {
+            const basePhon = getDaumPhonetic(hit.w, hit.phon);
+            return {
+              ...hit,
+              lang: 'en',
+              phon: basePhon,
+              surface: cleanWord,
+              surfacePhon,
+              badge: c !== low ? `${cleanWord} → 원형` : '오프라인 사전'
+            };
+          }
+        }
+
+        const derivRules = [
+          [/ily$/, 'y', 'adv (부사 파생)'], [/ly$/, '', 'adv (부사 파생)'], [/ly$/, 'e', 'adv (부사 파생)'],
+          [/iness$/, 'y', 'noun (명사 파생)'], [/ness$/, '', 'noun (명사 파생)'],
+          [/ment$/, '', 'noun (명사 파생)'], [/able$/, '', 'adj (~할 수 있는)'], [/able$/, 'e', 'adj (~할 수 있는)'],
+          [/ful$/, '', 'adj (~이 가득한)'], [/less$/, '', 'adj (~이 없는)']
+        ];
+        for (const [re, rep, posHint] of derivRules) {
+          if (re.test(low) && low.length > 4) {
+            const baseHit = map.get(low.replace(re, rep));
+            if (baseHit) {
+              return {
+                w: cleanWord,
+                r: posHint,
+                m: `${baseHit.m} (원형: ${baseHit.w})`,
+                lang: 'en',
+                phon: surfacePhon,
+                surface: cleanWord,
+                surfacePhon,
+                badge: '파생어 자동 분석'
+              };
+            }
+          }
+        }
+        for (const [pre, preMean] of [['un', '반대·부정: '], ['in', '반대·부정: '], ['im', '반대·부정: '], ['dis', '반대·부정: '], ['re', '다시: ']]) {
+          if (low.startsWith(pre) && low.length > pre.length + 3) {
+            const stem = low.slice(pre.length);
+            const baseHit = map.get(stem) || enCandidates(stem).map(c => map.get(c)).find(Boolean);
+            if (baseHit) {
+              return {
+                w: cleanWord,
+                r: baseHit.r,
+                m: `${preMean}${baseHit.m} (원형: ${baseHit.w})`,
+                lang: 'en',
+                phon: surfacePhon,
+                surface: cleanWord,
+                surfacePhon,
+                badge: '접두어 자동 분석'
+              };
+            }
+          }
+        }
+        return null;
+      },
+
+      /* Breaks down an English idiom/phrasal verb into constituent basic words + clicked surface word */
+      getEnPhraseBreakdown(phrase, clickedWord, poolMap) {
+        const map = poolMap || this.buildEnPoolMap();
+        const items = [];
+        const seen = new Set();
+
+        const clickedHit = clickedWord ? this.lookupEnSingleWord(clickedWord, map) : null;
+        if (clickedHit) {
+          seen.add(clickedHit.w.toLowerCase());
+          items.push({ ...clickedHit, isClicked: true });
+        }
+
+        const tokens = String(phrase || '').replace(/’/g, "'").split(/[\s/]+/);
+        for (const rawTok of tokens) {
+          let tok = rawTok.replace(/^[^A-Za-z'-]+|[^A-Za-z'-]+$/g, '');
+          if (!tok) continue;
+          if (/^one's$/i.test(tok)) {
+            if (!seen.has("one's")) {
+              seen.add("one's");
+              items.push({ w: "one's", r: 'pron', m: '자신의, 누군가의', phon: '[wʌnz]', surface: tok, surfacePhon: '[wʌnz]', isClicked: false });
+            }
+            continue;
+          }
+          if (/^someone's$/i.test(tok)) tok = 'someone';
+          const hit = this.lookupEnSingleWord(tok, map);
+          if (hit && !seen.has(hit.w.toLowerCase())) {
+            seen.add(hit.w.toLowerCase());
+            const isSameClicked = clickedWord && (
+              tok.toLowerCase() === String(clickedWord).toLowerCase() ||
+              enCandidates(clickedWord).includes(hit.w.toLowerCase())
+            );
+            items.push({ ...hit, isClicked: Boolean(isSameClicked) });
+          }
+        }
+        items.sort((a, b) => (b.isClicked ? 1 : 0) - (a.isClicked ? 1 : 0));
+        return items;
       },
 
       searchDictionary(query) {
@@ -3770,6 +4182,7 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const off = Math.max(0, Number(offset || 0));
 
         if (lang === 'en') {
+          const poolMap = this.buildEnPoolMap(pool);
           // 1. Exact span regex matching for English multi-word idioms & phrasal expressions
           const idioms = pool.filter(d => d.w.includes(' ')).sort((a, b) => b.w.length - a.w.length);
           const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -3806,45 +4219,37 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
               const sStart = m.index;
               const sEnd = m.index + m[0].length;
               if (off >= sStart && off < sEnd) {
-                return { ...idm, lang: 'en', badge: '문맥 숙어·관용구' };
+                return {
+                  ...idm,
+                  lang: 'en',
+                  phon: getDaumPhrasePhonetic(idm.w, idm.phon),
+                  badge: '문맥 숙어·관용구',
+                  clickedWord: word,
+                  wordBreakdown: this.getEnPhraseBreakdown(idm.w, word, poolMap)
+                };
               }
             }
           }
 
-          // 2. Fast O(1) map lookup + de-inflected candidates
-          const poolMap = new Map();
-          for (let i = pool.length - 1; i >= 0; i--) poolMap.set(pool[i].w.toLowerCase(), pool[i]);
-
-          const cleanWord = String(word || '').replace(/’/g, "'");
-          const cands = enCandidates(cleanWord);
-          for (const c of cands) {
-            const hit = poolMap.get(c);
-            if (hit) return { ...hit, lang: 'en', badge: c !== cleanWord.toLowerCase() ? `${word} → 원형` : '오프라인 사전' };
-          }
-
-          // 3. Smart derivational suffix/prefix analyzer (-ly, -ness, -ment, -able, un-, re-, dis-)
-          const low = cleanWord.toLowerCase();
-          const derivRules = [
-            [/ily$/, 'y', 'adv (부사 파생)'], [/ly$/, '', 'adv (부사 파생)'], [/ly$/, 'e', 'adv (부사 파생)'],
-            [/iness$/, 'y', 'noun (명사 파생)'], [/ness$/, '', 'noun (명사 파생)'],
-            [/ment$/, '', 'noun (명사 파생)'], [/able$/, '', 'adj (~할 수 있는)'], [/able$/, 'e', 'adj (~할 수 있는)'],
-            [/ful$/, '', 'adj (~이 가득한)'], [/less$/, '', 'adj (~이 없는)']
-          ];
-          for (const [re, rep, posHint] of derivRules) {
-            if (re.test(low) && low.length > 4) {
-              const baseHit = poolMap.get(low.replace(re, rep));
-              if (baseHit) return { w: cleanWord, r: posHint, m: `${baseHit.m} (원형: ${baseHit.w})`, lang: 'en', badge: '파생어 자동 분석' };
+          // 2. Single-word base form + DAUM phonetic lookup
+          const singleHit = this.lookupEnSingleWord(word, poolMap);
+          if (singleHit) {
+            if (singleHit.w.includes('-')) {
+              singleHit.wordBreakdown = this.getEnPhraseBreakdown(singleHit.w.replace(/-/g, ' '), '', poolMap);
             }
-          }
-          for (const [pre, preMean] of [['un', '반대·부정: '], ['in', '반대·부정: '], ['im', '반대·부정: '], ['dis', '반대·부정: '], ['re', '다시: ']]) {
-            if (low.startsWith(pre) && low.length > pre.length + 3) {
-              const stem = low.slice(pre.length);
-              const baseHit = poolMap.get(stem) || enCandidates(stem).map(c => poolMap.get(c)).find(Boolean);
-              if (baseHit) return { w: cleanWord, r: baseHit.r, m: `${preMean}${baseHit.m} (원형: ${baseHit.w})`, lang: 'en', badge: '접두어 자동 분석' };
-            }
+            return singleHit;
           }
 
-          return { w: word, r: '', m: '사전에 등록되지 않은 단어입니다. [✨ AI 뜻 채우기] 또는 [뜻 편집]으로 저장할 수 있습니다.', lang: 'en', badge: '미등록 단어', unregistered: true, sent: cleanSent };
+          return {
+            w: word,
+            r: '',
+            phon: getDaumPhonetic(word),
+            m: '사전에 등록되지 않은 단어입니다. [✨ AI 뜻 채우기] 또는 [뜻 편집]으로 저장할 수 있습니다.',
+            lang: 'en',
+            badge: '미등록 단어',
+            unregistered: true,
+            sent: cleanSent
+          };
         }
 
         // Japanese Context Lookup:
@@ -3910,27 +4315,74 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const modal = document.getElementById('modal-dict');
         if (!box || !modal) return;
 
+        const isEn = lang === 'en';
+        const phonTxt = isEn ? (hit.phon || getDaumPhrasePhonetic(hit.w)) : '';
+        const showSurface = isEn && hit.surface && hit.surface.toLowerCase() !== hit.w.toLowerCase();
+        const breakdown = Array.isArray(hit.wordBreakdown) ? hit.wordBreakdown : [];
+
         box.innerHTML = `
           <div class="space-y-3.5">
             <div class="flex items-start justify-between gap-2">
-              <div class="space-y-1">
+              <div class="space-y-1 min-w-0 flex-1">
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-[var(--acc-soft)] text-[var(--acc)] text-[11px] font-extrabold">${escH(hit.badge || '사전')}</span>
                 <div class="flex flex-wrap items-baseline gap-2 pt-0.5">
-                  <span id="dict-head-view" class="text-2xl font-black">${lang === 'ja' && hit.r ? renderRubyWord(hit.w, hit.r) : escH(hit.w)}</span>
-                  <span id="dict-read-view" class="text-sm font-bold text-[var(--acc)]">${hit.r ? `[${escH(hit.r)}]` : ''}</span>
+                  <span id="dict-head-view" class="text-2xl font-black ${!isEn ? 'lang-ja' : 'lang-en'}">${lang === 'ja' && hit.r ? renderRubyWord(hit.w, hit.r) : escH(hit.w)}</span>
+                  <span id="dict-phon-view" class="daum-phon text-base">${phonTxt ? escH(phonTxt) : ''}</span>
+                  <span id="dict-read-view" class="text-xs font-bold text-[var(--muted)] ${!isEn ? 'lang-ja' : 'lang-en'}">${hit.r ? `[${escH(hit.r)}]` : ''}</span>
                 </div>
+                ${showSurface ? `
+                  <div class="text-xs font-bold text-[var(--muted)]">
+                    본문 형태: <span class="text-[var(--ink)] lang-en">${escH(hit.surface)}</span>
+                    ${hit.surfacePhon ? `<span class="daum-phon">${escH(hit.surfacePhon)}</span>` : ''}
+                  </div>
+                ` : ''}
               </div>
-              <button onclick="app.closeModal('modal-dict')" class="w-8 h-8 rounded-full tb-sub text-xs font-bold">✕</button>
+              <button onclick="app.closeModal('modal-dict')" class="w-8 h-8 rounded-full tb-sub text-xs font-bold shrink-0">✕</button>
             </div>
 
             <div id="dict-mean-view" class="text-base font-semibold text-[var(--ko-ink)] leading-relaxed">${escH(hit.m)}</div>
 
+            ${breakdown.length ? `
+              <div class="p-3 rounded-xl tb-sub space-y-2 border border-[var(--line)]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11.5px] font-extrabold text-[var(--acc)]">기본 단어별 뜻 · DAUM 발음</span>
+                  <span class="text-[10.5px] font-bold text-[var(--muted)]">개별 단어장 저장 가능</span>
+                </div>
+                <div class="space-y-2">
+                  ${breakdown.map((bw, idx) => {
+                    const diffSurf = bw.surface && bw.surface.toLowerCase() !== bw.w.toLowerCase();
+                    return `
+                      <div class="p-2.5 rounded-xl bg-[var(--card)] border ${bw.isClicked ? 'border-[var(--acc)]' : 'border-[var(--line)]'} flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1 space-y-0.5">
+                          <div class="flex flex-wrap items-baseline gap-1.5">
+                            ${bw.isClicked ? `<span class="px-1.5 py-0.5 rounded bg-[var(--acc-soft)] text-[var(--acc)] text-[10px] font-extrabold">선택 단어</span>` : ''}
+                            <span class="font-black text-sm text-[var(--ink)] lang-en">${escH(bw.w)}</span>
+                            ${bw.phon ? `<span class="daum-phon text-xs">${escH(bw.phon)}</span>` : ''}
+                            ${bw.r ? `<span class="text-[11px] font-bold text-[var(--muted)] lang-en">[${escH(bw.r)}]</span>` : ''}
+                          </div>
+                          ${diffSurf ? `
+                            <div class="text-[11px] font-bold text-[var(--muted)]">
+                              본문 활용형: <span class="text-[var(--ink)] lang-en">${escH(bw.surface)}</span>
+                              ${bw.surfacePhon ? `<span class="daum-phon">${escH(bw.surfacePhon)}</span>` : ''}
+                            </div>
+                          ` : ''}
+                          <div class="text-xs font-semibold text-[var(--ko-ink)] leading-snug">${escH(bw.m)}</div>
+                        </div>
+                        <button type="button" onclick="app.addBreakdownToVocab(${idx}, this)" class="tb-btn px-2 py-1 text-[11px] shrink-0">+ 단어장</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
             ${hit.unregistered ? `
-              <button id="btn-ai-dict" onclick="app.fetchAiWordMeaning()" class="tb-btn w-full py-2 text-xs font-extrabold text-[var(--acc)] border border-dashed border-[var(--acc)]">✨ AI 문맥 뜻 자동 채우기 (오프라인 사전에 영구 저장)</button>
+              <button id="btn-ai-dict" onclick="app.fetchAiWordMeaning()" class="tb-btn w-full py-2 text-xs font-extrabold text-[var(--acc)] border border-dashed border-[var(--acc)]">✨ AI 문맥 뜻 · DAUM 발음 자동 채우기</button>
             ` : ''}
 
             <div id="dict-edit-box" class="hidden space-y-2 pt-1">
               <input id="de-w" value="${escH(hit.w)}" placeholder="표제어 (기본형)" class="w-full px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold" />
+              ${isEn ? `<input id="de-phon" value="${escH(phonTxt)}" placeholder="DAUM 발음기호 (예: [swɑmp])" class="w-full px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold" />` : ''}
               <input id="de-r" value="${escH(hit.r || '')}" placeholder="독음 / 품사" class="w-full px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold" />
               <input id="de-m" value="${escH(hit.unregistered ? '' : hit.m)}" placeholder="우리말 뜻" class="w-full px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold" />
               <button onclick="app.saveDictEdit()" class="tb-btn tb-btn-acc w-full py-2 text-xs">사전 뜻 저장</button>
@@ -3938,11 +4390,41 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
 
             <div class="flex items-center gap-2 pt-1">
               <button onclick="app.toggleDictEdit()" class="tb-btn text-xs px-3 py-2.5">뜻 편집</button>
-              <button onclick="app.addCurrentToVocab()" class="tb-btn tb-btn-acc flex-1 py-2.5 text-xs font-extrabold">+ 단어장에 추가</button>
+              <button onclick="app.addCurrentToVocab()" class="tb-btn tb-btn-acc flex-1 py-2.5 text-xs font-extrabold">+ ${breakdown.length ? '숙어 단어장에 추가' : '단어장에 추가'}</button>
             </div>
           </div>
         `;
         modal.classList.remove('hidden');
+      },
+
+      addBreakdownToVocab(idx, btnEl) {
+        const bw = this.curDictHit?.wordBreakdown?.[idx];
+        if (!bw || !bw.w) return;
+        if (this.state.deletedVocab) delete this.state.deletedVocab[bw.w];
+        const phon = bw.phon || getDaumPhrasePhonetic(bw.w);
+        const exists = this.state.vocab.find(v => v.w.toLowerCase() === bw.w.toLowerCase());
+        if (exists) {
+          exists.m = bw.m;
+          exists.r = bw.r || '';
+          exists.phon = phon;
+          exists._updatedAt = Date.now();
+        } else {
+          this.state.vocab.unshift({
+            id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            w: bw.w,
+            r: bw.r || '',
+            phon,
+            m: bw.m,
+            lang: 'en',
+            _updatedAt: Date.now()
+          });
+        }
+        this.save(true);
+        if (btnEl) {
+          btnEl.textContent = '✓ 저장됨';
+          btnEl.classList.add('tb-btn-acc');
+        }
+        this.toast(`'${bw.w}' 단어를 단어장에 추가했습니다.`);
       },
 
       toggleDictEdit() {
@@ -3953,19 +4435,26 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const w = document.getElementById('de-w')?.value.trim();
         const r = document.getElementById('de-r')?.value.trim();
         const m = document.getElementById('de-m')?.value.trim();
+        const rawPhon = document.getElementById('de-phon')?.value.trim() || '';
         if (!w || !m) {
           this.toast('표제어와 우리말 뜻을 입력해 주세요.');
           return;
         }
         const lang = this.curDictHit?.lang || 'ja';
+        const phon = lang === 'en' ? getDaumPhrasePhonetic(w, rawPhon) : '';
+        if (lang === 'en' && phon && !/\s/.test(w)) {
+          EN_PHON_MAP.set(w.toLowerCase(), phon.replace(/^\[|\]$/g, ''));
+        }
         this.state.customDict = this.state.customDict.filter(d => !(d.w.toLowerCase() === w.toLowerCase() && d.lang === lang));
-        this.state.customDict.unshift({ w, r, m, lang, _updatedAt: Date.now() });
-        this.curDictHit = { w, r, m, lang, badge: '사용자 사전' };
+        this.state.customDict.unshift({ w, r, phon, m, lang, _updatedAt: Date.now() });
+        this.curDictHit = { ...this.curDictHit, w, r, phon, m, lang, badge: '사용자 사전' };
         this.save(true);
         const hv = document.getElementById('dict-head-view');
+        const pv = document.getElementById('dict-phon-view');
         const rv = document.getElementById('dict-read-view');
         const mv = document.getElementById('dict-mean-view');
         if (hv) hv.innerHTML = lang === 'ja' && r ? renderRubyWord(w, r) : escH(w);
+        if (pv) pv.textContent = phon;
         if (rv) rv.textContent = r ? `[${r}]` : '';
         if (mv) mv.textContent = m;
         document.getElementById('btn-ai-dict')?.remove();
@@ -3979,17 +4468,22 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const editOpen = !document.getElementById('dict-edit-box')?.classList.contains('hidden');
         const mean = (editOpen ? document.getElementById('de-m')?.value.trim() : '') || h.m;
         const read = (editOpen ? document.getElementById('de-r')?.value.trim() : '') || h.r || '';
+        const phon = h.lang === 'en'
+          ? getDaumPhrasePhonetic(h.w, (editOpen ? document.getElementById('de-phon')?.value.trim() : '') || h.phon)
+          : '';
         if (this.state.deletedVocab) delete this.state.deletedVocab[h.w];
         const exists = this.state.vocab.find(v => v.w.toLowerCase() === h.w.toLowerCase());
         if (exists) {
           exists.m = mean;
           exists.r = read;
+          if (phon) exists.phon = phon;
           exists._updatedAt = Date.now();
         } else {
           this.state.vocab.unshift({
             id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             w: h.w,
             r: read,
+            phon,
             m: mean,
             lang: h.lang || 'ja',
             _updatedAt: Date.now()
@@ -4004,9 +4498,11 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         const h = this.curDictHit;
         if (!h) return;
         const btn = document.getElementById('btn-ai-dict');
-        if (btn) { btn.disabled = true; btn.textContent = '문맥 뜻 조회 중...'; }
+        if (btn) { btn.disabled = true; btn.textContent = '문맥 뜻 · 발음기호 조회 중...'; }
         try {
-          const prompt = `Return pure JSON {"w":"dictionary base form","r":"${h.lang === 'ja' ? 'hiragana reading' : 'POS e.g. noun/verb/adj/idiom'}","m":"concise Korean meaning in this sentence"} for the word "${h.w}" in the sentence: "${h.sent || h.w}"`;
+          const prompt = h.lang === 'en'
+            ? `Return pure JSON {"w":"dictionary base form","r":"POS e.g. noun/verb/adj/idiom","phon":"DAUM English dictionary phonetic transcription in brackets with vowel-top acute stress e.g. [swɑmp] or [ǽpətàit]","m":"concise Korean meaning in this sentence"} for the word "${h.w}" in the sentence: "${h.sent || h.w}"`
+            : `Return pure JSON {"w":"dictionary base form","r":"hiragana reading","m":"concise Korean meaning in this sentence"} for the word "${h.w}" in the sentence: "${h.sent || h.w}"`;
           const payload = {
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
             generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 2048 }
@@ -4022,21 +4518,27 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
             const w = (res.w || h.w).trim();
             const r = (res.r || '').trim();
             const m = res.m.trim();
+            const phon = h.lang === 'en' ? getDaumPhrasePhonetic(w, res.phon || '') : '';
+            if (h.lang === 'en' && phon && !/\s/.test(w)) {
+              EN_PHON_MAP.set(w.toLowerCase(), phon.replace(/^\[|\]$/g, ''));
+            }
             this.state.customDict = this.state.customDict.filter(d => !(d.w.toLowerCase() === w.toLowerCase() && d.lang === h.lang));
-            this.state.customDict.unshift({ w, r, m, lang: h.lang, _updatedAt: Date.now() });
-            this.curDictHit = { w, r, m, lang: h.lang, badge: '오프라인 사전 저장됨' };
+            this.state.customDict.unshift({ w, r, phon, m, lang: h.lang, _updatedAt: Date.now() });
+            this.curDictHit = { w, r, phon, m, lang: h.lang, badge: '오프라인 사전 저장됨' };
             this.save(true);
             const hv = document.getElementById('dict-head-view');
+            const pv = document.getElementById('dict-phon-view');
             const rv = document.getElementById('dict-read-view');
             const mv = document.getElementById('dict-mean-view');
             if (hv) hv.innerHTML = h.lang === 'ja' && r ? renderRubyWord(w, r) : escH(w);
+            if (pv) pv.textContent = phon;
             if (rv) rv.textContent = r ? `[${r}]` : '';
             if (mv) mv.textContent = m;
             btn?.remove();
-            this.toast(`'${w}' 뜻이 오프라인 사전에 저장되었습니다.`);
+            this.toast(`'${w}' 뜻과 발음기호가 사전에 저장되었습니다.`);
           }
         } catch (_) {
-          if (btn) { btn.disabled = false; btn.textContent = '✨ AI 문맥 뜻 자동 채우기 (설정에서 API 키 확인 또는 뜻 편집)'; }
+          if (btn) { btn.disabled = false; btn.textContent = '✨ AI 문맥 뜻 · DAUM 발음 자동 채우기 (API 키 확인 또는 뜻 편집)'; }
         }
       },
 
@@ -5829,20 +6331,30 @@ d~abroad/overseas:해외에,해외로|actually:실제로,사실은|again:다시|
         });
 
         rawDict.forEach(entry => {
-          let w = '', r = '', m = '';
+          let w = '', r = '', m = '', phon = '';
           if (typeof entry === 'string') {
             const parts = entry.split('|');
             w = stripRubyMarkup(parts[0] || '').trim();
             r = (parts[1] || '').trim();
-            m = parts.slice(2).join('|').trim();
+            if (lang === 'en' && parts.length >= 4) {
+              phon = (parts[2] || '').trim();
+              m = parts.slice(3).join('|').trim();
+            } else {
+              m = parts.slice(2).join('|').trim();
+            }
           } else if (entry && typeof entry === 'object') {
             w = stripRubyMarkup(entry.w || entry.word || '').trim();
             r = String(entry.r || entry.reading || entry.pos || '').trim();
+            phon = String(entry.phon || '').trim();
             m = String(entry.m || entry.mean || '').trim();
           }
           if (!w || !m) return;
+          if (lang === 'en') {
+            phon = getDaumPhrasePhonetic(w, phon);
+            if (phon && !/\s/.test(w)) EN_PHON_MAP.set(w.toLowerCase(), phon.replace(/^\[|\]$/g, ''));
+          }
           const key = `${lang}|${w.toLowerCase()}`;
-          const item = { w, r, m, lang, _updatedAt: now };
+          const item = { w, r, phon, m, lang, _updatedAt: now };
           if (existingMap.has(key)) {
             this.state.customDict[existingMap.get(key)] = item;
           } else {
@@ -5963,7 +6475,7 @@ CRITICAL RULES:
      * For fill-in-the-blank drills: wrap blanks in [brackets] inside "q" and put Korean in "ko", leaving "ansSent": "".
    - Word list ("Vocabulary", "한자 · 생활 어휘 노트"): {"type":"notes","label":"exact corner title","sub":"","items":[{"word":"headword","reading":"hiragana or POS","mean":"Korean/English meaning"}]}
 5. OFFLINE DICTIONARY EXTRACTION ("dict"):
-   - Extract 40 to 70 important words, phrasal verbs, and idioms appearing anywhere in these photographed pages in dictionary base form as compact strings: "word|${lang === 'ja' ? 'hiragana_reading' : 'pos(noun/verb/adj/adv/phr.v/idiom)'}|Korean meaning".
+   - Extract 45 to 75 important single words (in base form) AND phrasal verbs/idioms appearing anywhere in these photographed pages as compact strings: "${lang === 'ja' ? 'word|hiragana_reading|Korean meaning' : 'word|pos(noun/verb/adj/adv/phr.v/idiom)|[DAUM phonetic e.g. swɑmp or ǽpətàit]|Korean meaning'}". Always include the individual base words of idioms too!
 6. Plain text only (NO <ruby> HTML tags; furigana is rendered automatically from reading/dict).
 
 Return pure JSON matching:
