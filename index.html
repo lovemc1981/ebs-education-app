@@ -913,7 +913,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .tb-btn.w-full { display: flex; white-space: normal; flex-shrink: 1; text-align: center; }
     .tb-btn:active { transform: scale(0.97); }
     .tb-btn-acc { background: var(--acc); color: var(--acc-ink); }
-    .home-hero-title { font-size: clamp(14.5px, 4vw, 18.5px); line-height: 1.3; letter-spacing: -0.03em; word-break: keep-all; }
+    .home-hero-title { font-size: clamp(13.5px, 3.6vw, 18.5px); line-height: 1.3; letter-spacing: -0.03em; word-break: keep-all; white-space: nowrap; }
+    @media (max-width: 335px) { .home-hero-title { white-space: normal; } }
+    .file-drop-zone {
+      position: relative; border: 2px dashed var(--acc); border-radius: 14px;
+      background: var(--acc-soft); padding: 14px 12px; text-align: center; overflow: hidden;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .file-drop-zone:active { transform: scale(0.99); }
+    .file-drop-zone input[type="file"] {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer; z-index: 5; font-size: 16px;
+    }
+    .photo-thumb {
+      position: relative; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--line); background: var(--sub); aspect-ratio: 3 / 4;
+    }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* Daum Dictionary Quick Badge */
     .daum-btn {
@@ -1040,7 +1056,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .sync-dot.warn { background: #EA580C; }
     .daum-phon { font-family: 'Inter', -apple-system, sans-serif; font-weight: 600; color: var(--acc); }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.left-1\/2{left:50%}.top-full{top:100%}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-\[92vw\]{max-width:92vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-2xl{border-radius:1rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.border-transparent{border-color:transparent}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.p-0\.5{padding:0.125rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-24{padding-bottom:6rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ko-ink\)\]{color:var(--ko-ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[\#8E5B34\]{accent-color:#8E5B34}.opacity-80{opacity:0.8}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (min-width: 640px){.sm\:p-5{padding:1.25rem}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.left-1\/2{left:50%}.top-full{top:100%}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-\[92vw\]{max-width:92vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3\.5{gap:0.875rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.border-transparent{border-color:transparent}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.p-0\.5{padding:0.125rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-24{padding-bottom:6rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ko-ink\)\]{color:var(--ko-ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[\#8E5B34\]{accent-color:#8E5B34}.opacity-80{opacity:0.8}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (min-width: 640px){.sm\:p-5{padding:1.25rem}}</style></head>
 <body>
   <!-- Top App Navigation Header -->
   <header id="top-header" class="border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur">
@@ -1207,7 +1223,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <h3 id="photo-modal-title" class="font-extrabold text-base">교재 사진 AI 변환 추가</h3>
         <button onclick="app.closeModal('modal-photo')" class="w-7 h-7 rounded-full tb-sub text-xs font-bold">✕</button>
       </div>
-      <p class="text-xs text-[var(--muted)] leading-relaxed">교재 사진의 <strong>단원 배지·제목·모든 코너(대화, 오늘의 한자 소개, 표현, 빈칸 연습, 단어 목록)</strong>를 동일 사진 반복 시에도 항상 똑같은 결과로 정확하게 변환합니다.</p>
+      <p class="text-xs text-[var(--muted)] leading-relaxed">교재 사진의 <strong>단원 배지·제목·오늘의 한자·입에 익히기 강조·밑줄 문제·페이지별 단어</strong>를 원문 구성 그대로 변환합니다.</p>
+      <div id="photo-course-wrap" class="space-y-1">
+        <div class="text-xs font-bold text-[var(--muted)]">추가할 교재 선택</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="photo-cid-en" onclick="app.setPhotoCourse('en')" class="tb-btn py-2 text-xs">🎙️ POWER ENGLISH</button>
+          <button type="button" id="photo-cid-ja" onclick="app.setPhotoCourse('ja')" class="tb-btn py-2 text-xs">あ 타노시이 일본어</button>
+        </div>
+      </div>
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
           <label class="block text-xs font-bold text-[var(--muted)]">Gemini API 키 (동기화 기기 자동 공유)</label>
@@ -1219,11 +1242,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       </div>
       <div>
-        <label for="inp-photo-files" class="tb-btn w-full py-3 border border-dashed border-[var(--acc)] text-xs font-extrabold cursor-pointer">
-          📷 교재 사진 선택 (페이지 순서대로 여러 장 가능)
-        </label>
-        <input id="inp-photo-files" type="file" accept="image/*" multiple="" class="hidden" onchange="app.handlePhotoFiles(this)">
-        <div id="photo-file-info" class="text-xs text-[var(--muted)] mt-1.5 text-center">선택된 사진 없음</div>
+        <div id="photo-drop-zone" class="file-drop-zone">
+          <input id="inp-photo-files" type="file" accept="image/*,.heic,.heif" multiple="" onchange="app.handlePhotoFiles(this)">
+          <div class="space-y-1 select-none" style="pointer-events:none">
+            <div class="text-xs font-extrabold text-[var(--acc)]">📷 여기를 터치하여 교재 사진 업로드</div>
+            <div class="text-[11px] font-semibold text-[var(--muted)]">페이지 순서대로 여러 장 선택 · 추가 선택 가능</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between mt-1.5 px-0.5">
+          <div id="photo-file-info" class="text-xs font-bold text-[var(--muted)]">선택된 사진 없음</div>
+          <button type="button" id="btn-clear-photos" onclick="app.clearPhotoFiles()" class="hidden text-[11px] font-extrabold text-red-600">전체 비우기</button>
+        </div>
+        <div id="photo-preview-list" class="hidden grid grid-cols-3 gap-2 mt-2"></div>
       </div>
       <div id="photo-mode-wrap" class="hidden space-y-1.5">
         <div class="text-xs font-bold text-[var(--muted)]">반영 방식</div>
@@ -1286,12 +1316,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <button onclick="app.saveSettings()" class="tb-btn tb-btn-acc w-full py-2.5">설정 저장</button>
       </div>
       <div class="border-t border-[var(--line)] pt-3 space-y-2">
-        <button onclick="app.applyAllLessonsUpgrade(true)" class="tb-btn w-full py-2.5 font-extrabold text-[var(--acc)]">✨ 저장된 모든 회차에 새 교재 레이아웃 일괄 적용</button>
-        <button onclick="app.closeModal('modal-settings');app.openSyncModal()" class="tb-btn w-full py-2.5 font-extrabold">🔥 아이폰·아이패드·갤럭시 Firebase 동기화 설정</button>
-        <button onclick="app.downloadHtmlFile()" class="tb-btn tb-btn-acc w-full py-2.5 font-extrabold">⬇ index.html 단일 파일 다운로드 (동기화 주소 내장)</button>
+        <button onclick="app.applyAllLessonsUpgrade(true)" class="tb-btn w-full py-2.5 font-extrabold text-[var(--acc)]">✨ 전 회차 새 교재 레이아웃 일괄 적용</button>
+        <button onclick="app.downloadHtmlFile()" class="tb-btn tb-btn-acc w-full py-2.5 font-extrabold">⬇ 동기화 내장 index.html 다운로드</button>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button onclick="app.exportBackup()" class="tb-btn w-full py-2 text-xs">📤 JSON 백업 저장</button>
-          <label class="tb-btn w-full py-2 text-xs cursor-pointer">📥 JSON 백업 복원<input type="file" accept=".json,application/json" class="hidden" onchange="app.importBackup(this)"></label>
+          <button onclick="app.exportBackup()" class="tb-btn w-full py-2 text-xs">📤 JSON 백업</button>
+          <label class="tb-btn w-full py-2 text-xs cursor-pointer relative overflow-hidden">📥 JSON 복원<input type="file" accept=".json,application/json" onchange="app.importBackup(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
         </div>
         <button onclick="app.resetAllData()" class="tb-btn w-full py-2 text-xs text-red-600">초기 샘플 데이터로 리셋</button>
       </div>
@@ -1536,55 +1565,759 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       '薄': { ko: '엷을 박', on: 'ハク', kun: 'うす(い)・うす(める)・うす(まる)' },
       '濃': { ko: '짙을 농', on: 'ノウ', kun: 'こ(い)' },
       '柔': { ko: '부드러울 유', on: 'ジュウ・ニュウ', kun: 'やわ(らかい)・やわ(らか)' },
-      '鋭': { ko: '날카로울 예', on: 'エイ', kun: 'するど(い)' }
+      '鋭': { ko: '날카로울 예', on: 'エイ', kun: 'するど(い)' },
+      '暮': { ko: '저물 모 · 살 모', on: 'ボ', kun: 'く(れる)・く(らす)' },
+      '育': { ko: '기를 육', on: 'イク', kun: 'そだ(つ)・そだ(てる)・はぐく(む)' },
+      '招': { ko: '부를 초 · 초대할 초', on: 'ショウ', kun: 'まね(く)' },
+      '責': { ko: '꾸짖을 책 · 책임 책', on: 'セキ', kun: 'せ(める)' },
+      '任': { ko: '맡길 임', on: 'ニン', kun: 'まか(せる)・まか(す)' },
+      '備': { ko: '갖출 비', on: 'ビ', kun: 'そな(える)・そな(わる)' },
+      '整': { ko: '가지런할 정', on: 'セイ', kun: 'ととの(える)・ととの(う)' },
+      '調': { ko: '고를 조 · 조사할 조', on: 'チョウ', kun: 'しら(べる)・ととの(う)・ととの(える)' },
+      '試': { ko: '시험할 시', on: 'シ', kun: 'こころ(みる)・ため(す)' },
+      '験': { ko: '시험 험', on: 'ケン・ゲン', kun: 'ため(す)' },
+      '確': { ko: '굳을 확 · 확실할 확', on: 'カク', kun: 'たし(か)・たし(かめる)' },
+      '伝': { ko: '전할 전', on: 'デン', kun: 'つた(わる)・つた(える)・つた(う)' },
+      '達': { ko: '통달할 달', on: 'タツ・ダ', kun: 'たち' },
+      '報': { ko: '알릴 보 · 갚을 보', on: 'ホウ', kun: 'むく(いる)' },
+      '告': { ko: '알릴 고', on: 'コク', kun: 'つ(げる)' },
+      '連': { ko: '잇닿을 련(연)', on: 'レン', kun: 'つら(なる)・つ(れる)' },
+      '絡': { ko: '얽힐 락(낙)', on: 'ラク', kun: 'から(む)・から(まる)' },
+      '相': { ko: '서로 상', on: 'ソウ・ショウ', kun: 'あい' },
+      '談': { ko: '말씀 담', on: 'ダン', kun: '' },
+      '約': { ko: '맺을 약', on: 'ヤク', kun: '' },
+      '束': { ko: '묶을 속', on: 'ソク', kun: 'たば・たば(ねる)' },
+      '予': { ko: '미리 예', on: 'ヨ', kun: 'あらかじ(め)' },
+      '定': { ko: '정할 정', on: 'テイ・ジョウ', kun: 'さだ(める)・さだ(まる)' },
+      '延': { ko: '늘일 연 · 미룰 연', on: 'エン', kun: 'の(びる)・の(べる)・の(ばす)' },
+      '期': { ko: '기약할 기', on: 'キ・ゴ', kun: '' },
+      '更': { ko: '고칠 경 · 더욱 갱', on: 'コウ', kun: 'さら・ふ(ける)・ふ(かす)' },
+      '申': { ko: '아뢸 신', on: 'シン', kun: 'もう(す)' },
+      '込': { ko: '담을 입(일제 한자)', on: '', kun: 'こ(む)・こ(める)' },
+      '受': { ko: '받을 수', on: 'ジュ', kun: 'う(ける)・う(かる)' },
+      '付': { ko: '붙일 부', on: 'フ', kun: 'つ(ける)・つ(く)' },
+      '案': { ko: '책상 안 · 안건 안', on: 'アン', kun: '' },
+      '内': { ko: '안 내', on: 'ナイ・ダイ', kun: 'うち' },
+      '紹': { ko: '이을 소', on: 'ショウ', kun: '' },
+      '介': { ko: '끼일 개', on: 'カイ', kun: '' },
+      '説': { ko: '말씀 설', on: 'セツ・ゼイ', kun: 'と(く)' },
+      '明': { ko: '밝을 명', on: 'メイ・ミョウ', kun: 'あ(かり)・あか(るい)・あき(らか)' },
+      '注': { ko: '부을 주', on: 'チュウ', kun: 'そそ(ぐ)' },
+      '意': { ko: '뜻 의', on: 'イ', kun: '' },
+      '気': { ko: '기운 기', on: 'キ・ケ', kun: '' },
+      '配': { ko: '나눌 배', on: 'ハイ', kun: 'くば(る)' },
+      '安': { ko: '편안 안 · 값쌀 안', on: 'アン', kun: 'やす(い)' },
+      '緊': { ko: '긴할 긴', on: 'キン', kun: '' },
+      '張': { ko: '베풀 장 · 당길 장', on: 'チョウ', kun: 'は(る)' },
+      '努': { ko: '힘쓸 노', on: 'ド', kun: 'つと(める)' },
+      '成': { ko: '이룰 성', on: 'セイ・ジョウ', kun: 'な(る)・な(す)' },
+      '功': { ko: '공 공', on: 'コウ・ク', kun: '' },
+      '失': { ko: '잃을 실', on: 'シツ', kun: 'うしな(う)' },
+      '敗': { ko: '패할 패', on: 'ハイ', kun: 'やぶ(れる)' },
+      '経': { ko: '지날 경', on: 'ケイ・キョウ', kun: 'へ(る)・た(つ)' },
+      '習': { ko: '익힐 습', on: 'シュウ', kun: 'なら(う)' },
+      '健': { ko: '굳셀 건', on: 'ケン', kun: 'すこ(やか)' },
+      '康': { ko: '편안 강', on: 'コウ', kun: '' },
+      '運': { ko: '옮길 운', on: 'ウン', kun: 'はこ(ぶ)' },
+      '動': { ko: '움직일 동', on: 'ドウ', kun: 'うご(く)・うご(かす)' },
+      '睡': { ko: '졸 수', on: 'スイ', kun: '' },
+      '栄': { ko: '영화 영', on: 'エイ', kun: 'さか(える)・は(える)' },
+      '養': { ko: '기를 양', on: 'ヨウ', kun: 'やしな(う)' },
+      '季': { ko: '계절 계', on: 'キ', kun: '' },
+      '節': { ko: '마디 절', on: 'セツ・セチ', kun: 'ふし' },
+      '候': { ko: '기후 후', on: 'コウ', kun: 'そうろう' },
+      '度': { ko: '법도 도', on: 'ド・ト・タク', kun: 'たび' },
+      '晴': { ko: '갤 청', on: 'セイ', kun: 'は(れる)・は(らす)' },
+      '曇': { ko: '흐릴 담', on: 'ドン', kun: 'くも(る)' },
+      '香': { ko: '향기 향', on: 'コウ・キョウ', kun: 'か・かお(り)・かお(る)' },
+      '匂': { ko: '냄새 구(일제 한자)', on: '', kun: 'にお(う)・にお(い)' },
+      '辛': { ko: '매울 신 · 괴로울 신', on: 'シン', kun: 'から(い)・つら(い)' },
+      '苦': { ko: '쓸 고 · 괴로울 고', on: 'ク', kun: 'くる(しい)・くる(しむ)・にが(い)' },
+      '酸': { ko: '실 산', on: 'サン', kun: 'す(い)' },
+      '渋': { ko: '떫을 삽', on: 'ジュウ', kun: 'しぶ・しぶ(い)・しぶ(る)' },
+      '鮮': { ko: '고울 선 · 신선할 선', on: 'セン', kun: 'あざ(やか)' },
+      '熟': { ko: '익을 숙', on: 'ジュク', kun: 'う(れる)' },
+      '腐': { ko: '썩을 부', on: 'フ', kun: 'くさ(る)・くさ(れる)' },
+      '凍': { ko: '얼 동', on: 'トウ', kun: 'こお(る)・こご(える)' },
+      '冷': { ko: '찰 랭(냉)', on: 'レイ', kun: 'つめ(たい)・ひ(える)・ひ(やす)・さ(ます)' },
+      '極': { ko: '다할 극', on: 'キョク・ゴク', kun: 'きわ(める)・きわ(まる)' },
+      '積': { ko: '쌓을 적', on: 'セキ', kun: 'つ(む)・つ(もる)' },
+      '企': { ko: '꾀할 기', on: 'キ', kun: 'くわだ(てる)' },
+      '業': { ko: '업 업', on: 'ギョウ・ゴウ', kun: 'わざ' },
+      '昆': { ko: '벌레 곤', on: 'コン', kun: '' },
+      '虫': { ko: '벌레 충', on: 'チュウ', kun: 'むし' },
+      '雑': { ko: '섞일 잡', on: 'ザツ・ゾウ', kun: '' },
+      '草': { ko: '풀 초', on: 'ソウ', kun: 'くさ' },
+      '同': { ko: '같을 동', on: 'ドウ', kun: 'おな(じ)' },
+      '士': { ko: '선비 사', on: 'シ', kun: '' },
+      '氷': { ko: '얼음 빙', on: 'ヒョウ', kun: 'こおり・ひ' }
     };
 
     const CORE_DICT = {
-      'give out': { lang: 'en', phon: '[ɡɪv aʊt]', pos: '숙어', ko: '(기계·힘 등이) 멈추다, 고장 나다; 다 떨어지다', parts: [{ w: 'give', ko: '주다, 내다' }, { w: 'out', ko: '밖으로, 다하여' }] },
-      'hit the spot': { lang: 'en', phon: '[hɪt ðə spɑːt]', pos: '숙어', ko: '(음식·음료가) 딱 원하던 맛이다, 갈증·허기를 딱 채워 주다', parts: [{ w: 'hit', ko: '치다, 적중하다' }, { w: 'spot', ko: '지점, 정곡' }] },
+      'give out': { lang: 'en', phon: '[ɡɪv aʊt]', pos: '숙어', ko: '(기계·힘 등이) 멈추다, 고장 나다; 다 떨어지다, 배부하다', parts: [{ w: 'give', ko: '주다, 내다' }, { w: 'out', ko: '밖으로, 다하여' }] },
+      'hit the spot': { lang: 'en', phon: '[hɪt ðə spɑːt]', pos: '숙어', ko: '(음식·음료가) 딱 원하던 맛이다, 갈증·허기를 제대로 채워 주다', parts: [{ w: 'hit', ko: '치다, 적중하다' }, { w: 'spot', ko: '지점, 정곡' }] },
+      'be on it': { lang: 'en', phon: '[bi ɑːn ɪt]', pos: '숙어', ko: '바로 처리 중이다, 즉시 맡아서 진행하다', parts: [{ w: 'on', ko: '~에 착수하여' }] },
       'sweltering': { lang: 'en', phon: '[swéltəriŋ]', pos: '형용사', ko: '푹푹 찌는 듯이 무더운' },
-      'technician': { lang: 'en', phon: '[tekníʃən]', pos: '명사', ko: '수리 기사, 기술자' },
+      'technician': { lang: 'en', phon: '[tekníʃən]', pos: '명사', ko: '수리 기사, 기술자, 전문가' },
       'portable': { lang: 'en', phon: '[pɔ́ːrtəbl]', pos: '형용사', ko: '휴대용의, 이동식의' },
-      'lifesaver': { lang: 'en', phon: '[láifsèivər]', pos: '명사', ko: '구세주, 큰 도움을 주는 것' },
-      'みずみずしい': { lang: 'ja', pos: '형용사', ko: '싱그럽다, 수분·과즙이 풍부하다' },
+      'lifesaver': { lang: 'en', phon: '[láifsèivər]', pos: '명사', ko: '구세주, 곤경에서 큰 도움을 주는 것' },
+      'みずみずしい': { lang: 'ja', pos: '형용사', ko: '싱그럽다, 수분·과즙이 풍부하다, 생기 넘치다' },
       'さっと': { lang: 'ja', pos: '부사', ko: '재빨리, 살짝, 가볍고 신속하게' },
       '丸ごと': { lang: 'ja', ruby: '丸[まる]ごと', pos: '명사·부사', ko: '통째로, 껍질·전체 그대로' },
-      '皮ごと': { lang: 'ja', ruby: '皮[かわ]ごと', pos: '표현', ko: '껍질째' },
-      '袋ごと': { lang: 'ja', ruby: '袋[ふくろ]ごと', pos: '표현', ko: '봉지째' },
-      '根っこごと': { lang: 'ja', ruby: '根[ね]っこごと', pos: '표현', ko: '뿌리째' },
-      '丸かじり': { lang: 'ja', ruby: '丸[まる]かじり', pos: '명사', ko: '통째로 베어 먹음' },
+      '皮ごと': { lang: 'ja', ruby: '皮[かわ]ごと', pos: '표현', ko: '껍질째', parts: [{ w: '皮', ko: '껍질, 가죽' }, { w: '〜ごと', ko: '~째, 통째로' }] },
+      '袋ごと': { lang: 'ja', ruby: '袋[ふくろ]ごと', pos: '표현', ko: '봉지째', parts: [{ w: '袋', ko: '봉지, 자루' }, { w: '〜ごと', ko: '~째, 통째로' }] },
+      '根っこごと': { lang: 'ja', ruby: '根[ね]っこごと', pos: '표현', ko: '뿌리째', parts: [{ w: '根っこ', ko: '뿌리' }, { w: '〜ごと', ko: '~째, 통째로' }] },
+      '骨ごと': { lang: 'ja', ruby: '骨[ほね]ごと', pos: '표현', ko: '뼈째', parts: [{ w: '骨', ko: '뼈' }, { w: '〜ごと', ko: '~째, 통째로' }] },
+      '種ごと': { lang: 'ja', ruby: '種[たね]ごと', pos: '표현', ko: '씨째, 씨까지 통째로', parts: [{ w: '種', ko: '씨, 씨앗' }, { w: '〜ごと', ko: '~째, 통째로' }] },
+      '丸かじり': { lang: 'ja', ruby: '丸[まる]かじり', pos: '명사·동사', ko: '통째로 베어 먹음' },
       '煮込む': { lang: 'ja', ruby: '煮込[にこ]む', pos: '동사', ko: '푹 삶다, 푹 끓이다' },
       '冷凍': { lang: 'ja', ruby: '冷凍[れいとう]', pos: '명사·동사', ko: '냉동, 얼림' },
-      'くっつく': { lang: 'ja', pos: '동사', ko: '달라붙다, 들러붙다' },
-      'くっついてしまう': { lang: 'ja', pos: '표현', ko: '달라붙어 버리다', parts: [{ w: 'くっつく', ko: '달라붙다' }, { w: '〜てしまう', ko: '~해 버리다' }] },
+      'くっつく': { lang: 'ja', pos: '동사', ko: '달라붙다, 들러붙다, 밀착하다' },
+      'くっついてしまう': { lang: 'ja', pos: '표현', ko: '달라붙어 버리다', parts: [{ w: 'くっつく', ko: '달라붙다' }, { w: '〜てしまう', ko: '~해 버리다 (완료·유감)' }] },
       '雑草': { lang: 'ja', ruby: '雑草[ざっそう]', pos: '명사', ko: '잡초' },
       '採用': { lang: 'ja', ruby: '採用[さいよう]', pos: '명사·동사', ko: '채용, 채택' },
       '採集': { lang: 'ja', ruby: '採集[さいしゅう]', pos: '명사·동사', ko: '채집' },
       '採れる': { lang: 'ja', ruby: '採[と]れる', pos: '동사', ko: '수확되다, 나다, 채취되다' },
+      '採る': { lang: 'ja', ruby: '採[と]る', pos: '동사', ko: '채취하다, 수확하다, 채택하다, 채용하다' },
       '採点': { lang: 'ja', ruby: '採点[さいてん]', pos: '명사·동사', ko: '채점' },
-      '採光': { lang: 'ja', ruby: '採光[さいこう]', pos: '명사', ko: '채광' },
-      '採れたて': { lang: 'ja', ruby: '採[と]れたて', pos: '명사', ko: '갓 수확함, 갓 딴 것' },
+      '採光': { lang: 'ja', ruby: '採光[さいこう]', pos: '명사', ko: '채광 (빛을 받아들임)' },
+      '採れたて': { lang: 'ja', ruby: '採[と]れたて', pos: '명사', ko: '갓 수확함, 갓 딴 것', parts: [{ w: '採れる', ko: '수확되다' }, { w: '〜たて', ko: '갓 ~한' }] },
       '二の足を踏む': { lang: 'ja', ruby: '二[に]の足[あし]を踏[ふ]む', pos: '관용구', ko: '주저하다, 망설이다', parts: [{ w: '足', ko: '발' }, { w: '踏む', ko: '밟다' }] }
     };
+
+    // High-Frequency Built-in Offline Dictionary Pack (EBS Power English & Tanoshii Intermediate Japanese)
+    const RAW_EN_DICT = `
+give|동사|주다, 건네다, 내다
+give up|숙어|포기하다, 그만두다
+give in|숙어|굴복하다, 양보하다
+give back|숙어|돌려주다, 반환하다
+give away|숙어|무료로 주다, 비밀을 누설하다
+get|동사|얻다, 받다, 도착하다, ~해지다
+get over|숙어|극복하다, 회복하다
+get along|숙어|사이좋게 지내다
+get through|숙어|통과하다, 버텨 내다, 연락이 닿다
+get rid of|숙어|~을 없애다, 처리하다
+get used to|숙어|~에 익숙해지다
+take|동사|가져가다, 걸리다(시간), 타다, 받아들이다
+take off|숙어|이륙하다, 벗다, 급격히 인기를 얻다
+take over|숙어|인수하다, 인계받다
+take care of|숙어|~을 돌보다, 처리하다
+take advantage of|숙어|~을 활용하다, 이용하다
+make|동사|만들다, 해내다, ~하게 하다
+make up|숙어|화해하다, 구성하다, 보충하다
+make sense|숙어|말이 되다, 타당하다
+make sure|숙어|확실히 하다, 확인하다
+make it|숙어|해내다, 제시간에 도착하다, 참석하다
+put|동사|놓다, 두다
+put off|숙어|미루다, 연기하다
+put up with|숙어|~을 참다, 견디다
+put on|숙어|입다, 쓰다, 켜다
+come|동사|오다, 도착하다, 생기다
+come up with|숙어|(아이디어·해결책을) 떠올리다, 내놓다
+come across|숙어|우연히 마주치다, ~라는 인상을 주다
+come down with|숙어|(감기·병에) 걸리다
+look|동사|보다, ~처럼 보이다
+look forward to|숙어|~을 고대하다, 기대하다
+look into|숙어|조사하다, 알아보다
+look after|숙어|돌보다, 보살피다
+look up|숙어|(사전·정보를) 찾아보다, 호전되다
+turn|동사|돌다, 바꾸다, ~이 되다
+turn down|숙어|거절하다, (소리를) 줄이다
+turn out|숙어|~임이 밝혀지다, 결과가 ~이 되다
+turn up|숙어|나타나다, (소리를) 높이다
+run|동사|달리다, 운영하다, 작동하다
+run out of|숙어|~이 다 떨어지다, 바닥나다
+run into|숙어|우연히 만나다, (문제에) 부딪히다
+bring|동사|가져오다, 데려오다, 초래하다
+bring up|숙어|화제를 꺼내다, 양육하다
+call|동사|부르다, 전화하다
+call off|숙어|취소하다
+catch|동사|잡다, 타다, 알아듣다
+catch up|숙어|따라잡다, 밀린 이야기를 나누다
+check|동사·명사|확인하다, 점검하다; 수표, 계산서
+check out|숙어|확인해 보다, 퇴실하다, 대출하다
+figure|동사·명사|생각하다, 계산하다; 수치, 인물
+figure out|숙어|알아내다, 이해하다, 해결하다
+find|동사|찾다, 발견하다, 알게 되다
+find out|숙어|알아내다, 밝혀내다
+hold|동사|잡다, 개최하다, 유지하다
+hold on|숙어|잠시 기다리다, 꽉 잡다, 버티다
+keep|동사|유지하다, 계속하다, 보관하다
+keep up with|숙어|~에 뒤처지지 않고 따라가다
+keep in mind|숙어|명심하다, 염두에 두다
+let|동사|~하게 해 주다, 허락하다
+let down|숙어|실망시키다
+pick|동사|고르다, 따다
+pick up|숙어|집어 들다, 태우러 가다, 익히다, 회복되다
+point|명사·동사|요점, 점수, 지점; 가리키다
+point out|숙어|지적하다, 짚어 주다
+pull|동사|당기다, 끌다
+pull off|숙어|(어려운 일을) 훌륭히 해내다
+set|동사·명사|설정하다, 놓다; 세트
+set up|숙어|설치하다, 준비하다, 설립하다
+show|동사·명사|보여 주다; 공연, 방송
+show up|숙어|나타나다, 참석하다
+stand|동사|서다, 참다, 견디다
+stand out|숙어|두드러지다, 눈에 띄다
+work|동사·명사|일하다, 작동하다, 효과가 있다; 일
+work out|숙어|운동하다, 잘 풀리다, 해결책을 찾다
+wrap|동사|감싸다, 포장하다
+wrap up|숙어|마무리하다, 끝내다
+break|동사·명사|깨다, 고장 나다; 휴식
+break down|숙어|고장 나다, 무너지다, 분석하다
+pay|동사·명사|지불하다; 급여
+pay off|숙어|결실을 맺다, 보답을 받다, 다 갚다
+hang|동사|걸다, 매달다
+hang out|숙어|어울려 시간을 보내다
+drop|동사·명사|떨어뜨리다, 그만두다; 방울
+drop by|숙어|잠깐 들르다
+fill|동사|채우다
+fill out|숙어|(서류·양식을) 작성하다
+cut|동사|자르다, 줄이다
+cut back on|숙어|~을 줄이다, 절감하다
+deal|명사·동사|거래, 대우; 다루다
+deal with|숙어|~을 다루다, 처리하다
+count on|숙어|~을 믿다, 의지하다
+depend on|숙어|~에 달려 있다, 의지하다
+end up|숙어|결국 ~하게 되다
+feel like|숙어|~하고 싶다, ~인 것 같다
+for now|숙어|우선은, 당분간은
+right away|숙어|즉시, 곧바로
+in charge of|숙어|~을 담당하는, 책임지고 있는
+on the same page|숙어|생각이 같은, 이해를 공유하는
+under the weather|숙어|몸이 찌뿌둥한, 컨디션이 안 좋은
+up in the air|숙어|미정인, 아직 결정되지 않은
+out of the blue|숙어|갑자기, 느닷없이
+call it a day|숙어|오늘 일과를 마치다
+second thoughts|숙어|재고, 다시 생각해 봄
+make ends meet|숙어|수입과 지출을 맞추다, 겨우 먹고살다
+piece of cake|숙어|식은 죽 먹기, 아주 쉬운 일
+cost an arm and a leg|숙어|비용이 엄청나게 비싸다
+bite the bullet|숙어|이를 악물고 힘든 일을 감수하다
+break the ice|숙어|어색한 분위기를 깨다
+hit the books|숙어|열심히 공부하다
+hit the road|숙어|출발하다, 길을 나서다
+on the spot|숙어|그 자리에서 즉시, 곤란한 입장에 처해
+spot|명사·동사|장소, 지점, 얼룩; 발견하다
+hit|동사·명사|치다, 도달하다, 적중하다; 인기작
+office|명사|사무실, 직장
+facility|명사|시설, 설비
+management|명사|관리, 경영, 관리팀
+fan|명사|선풍기, 부채; 팬
+iced|형용사|얼음을 넣은, 차가운
+coffee|명사|커피
+warm|형용사·동사|따뜻한; 따뜻하게 하다
+street|명사|거리, 길거리
+evening|명사|저녁
+elevator|명사|엘리베이터, 승강기
+lunch|명사|점심 식사
+lemonade|명사|레모네이드
+battery|명사|배터리, 건전지
+laptop|명사|노트북 컴퓨터
+meeting|명사|회의, 모임
+finally|부사|마침내, 결국
+actually|부사|사실은, 실제로
+barely|부사|간신히, 거의 ~않다
+definitely|부사|분명히, 확실히
+especially|부사|특히, 유난히
+fortunately|부사|다행히도
+honestly|부사|솔직히
+lately|부사|최근에, 요즘
+obviously|부사|명백히, 누가 봐도
+probably|부사|아마도
+recently|부사|최근에
+seriously|부사|진지하게, 정말로
+suddenly|부사|갑자기
+usually|부사|보통, 대개
+available|형용사|이용 가능한, 시간이 비는
+convenient|형용사|편리한
+comfortable|형용사|편안한
+crowded|형용사|붐비는, 혼잡한
+delicious|형용사|매우 맛있는
+exhausted|형용사|기진맥진한, 완전히 지친
+familiar|형용사|익숙한, 친숙한
+flexible|형용사|유연한, 융통성 있는
+grateful|형용사|감사하는, 고마운
+humid|형용사|습한, 눅눅한
+chilly|형용사|쌀쌀한, 으스스한
+freezing|형용사|얼어붙을 듯이 추운
+breeze|명사|산들바람, 미풍; 식은 죽 먹기
+forecast|명사·동사|일기 예보, 예측; 예보하다
+schedule|명사·동사|일정, 스케줄; 일정을 잡다
+appointment|명사|약속, 예약(병원·업무)
+reservation|명사|예약(식당·숙소·좌석)
+deadline|명사|마감 기한
+budget|명사|예산
+discount|명사·동사|할인; 할인하다
+receipt|명사|영수증
+refund|명사·동사|환불; 환불하다
+delivery|명사|배달, 배송
+ingredient|명사|식재료, 성분
+recipe|명사|조리법, 레시피
+flavor|명사|맛, 풍미
+appetite|명사|식욕, 입맛
+leftover|명사·형용사|남은 음식; 남은
+refreshing|형용사|상쾌한, 갈증을 풀어 주는
+crispy|형용사|바삭바삭한
+chewy|형용사|쫄깃쫄깃한
+juicy|형용사|과즙·육즙이 풍부한
+spicy|형용사|매콤한, 양념 맛이 강한
+bland|형용사|싱거운, 자극이 없는
+savory|형용사|감칠맛 나는, 짭짤하고 고소한
+commute|동사·명사|통근하다; 통근(길)
+traffic|명사|교통(량), 정체
+neighborhood|명사|동네, 인근 지역
+workout|명사|운동, 트레이닝
+habit|명사|습관, 버릇
+routine|명사|일상적인 일과, 루틴
+symptom|명사|증상
+prescription|명사|처방전
+recovery|명사|회복
+colleague|명사|직장 동료
+coworker|명사|동료
+supervisor|명사|상사, 관리자
+client|명사|고객, 의뢰인
+feedback|명사|피드백, 의견
+proposal|명사|제안(서)
+promotion|명사|승진, 판촉 행사
+opportunity|명사|기회
+challenge|명사·동사|도전, 난관; 도전하다
+effort|명사|노력, 수고
+progress|명사·동사|진전, 진행; 진전되다
+issue|명사|문제, 쟁점
+solution|명사|해결책
+option|명사|선택지, 옵션
+priority|명사|우선순위
+advantage|명사|장점, 이점
+drawback|명사|단점, 결점
+recommend|동사|추천하다, 권하다
+suggest|동사|제안하다, 시사하다
+appreciate|동사|감사하다, 진가를 알아보다
+afford|동사|(금전·시간적) 여유가 되다
+avoid|동사|피하다, 막다
+bother|동사|신경 쓰이게 하다, 괴롭히다, 일부러 ~하다
+cancel|동사|취소하다
+complain|동사|불평하다, 항의하다
+confirm|동사|확인하다, 확정하다
+consider|동사|고려하다, 숙고하다
+delay|동사·명사|지연시키다, 미루다; 지연
+expect|동사|기대하다, 예상하다
+explain|동사|설명하다
+fix|동사|고치다, 수리하다, 해결하다
+handle|동사|다루다, 처리하다
+hesitate|동사|주저하다, 망설이다
+improve|동사|개선하다, 향상되다
+manage|동사|관리하다, 간신히 해내다
+mention|동사|언급하다, 말하다
+notice|동사·명사|알아차리다; 공지
+offer|동사·명사|제공하다, 제안하다; 제안
+prefer|동사|더 좋아하다, 선호하다
+prepare|동사|준비하다, 대비하다
+promise|동사·명사|약속하다; 약속
+realize|동사|깨닫다, 실감하다
+recognize|동사|알아보다, 인정하다
+remind|동사|상기시키다, 일깨우다
+replace|동사|교체하다, 대신하다
+require|동사|요구하다, 필요로 하다
+solve|동사|해결하다, 풀다
+struggle|동사·명사|애쓰다, 고군분투하다; 분투
+suppose|동사|추측하다, 가정하다
+wonder|동사|궁금해하다, 놀라다
+worry|동사·명사|걱정하다; 걱정
+`;
+
+    const RAW_JA_DICT = `
+食べる|食[た]べる|동사|먹다
+飲む|飲[の]む|동사|마시다
+見る|見[み]る|동사|보다
+聞く|聞[き]く|동사|듣다, 묻다
+話す|話[はな]す|동사|말하다, 이야기하다
+言う|言[い]う|동사|말하다
+行く|行[い]く|동사|가다
+来る|来[く]る|동사|오다
+帰る|帰[かえ]る|동사|돌아가다, 귀가하다
+出る|出[で]る|동사|나가다, 나오다, 출석하다
+入る|入[はい]る|동사|들어가다, 들어오다
+入れる|入[い]れる|동사|넣다, 들이다
+出す|出[だ]す|동사|내다, 꺼내다, 제출하다
+作る|作[つく]る|동사|만들다
+使う|使[つか]う|동사|쓰다, 사용하다
+買う|買[か]う|동사|사다
+売る|売[う]る|동사|팔다
+待つ|待[ま]つ|동사|기다리다
+持つ|持[も]つ|동사|들다, 가지다
+取る|取[と]る|동사|집다, 취하다, 빼다, 따다
+撮る|撮[と]る|동사|(사진·영상을) 찍다
+知る|知[し]る|동사|알다
+分かる|分[わ]かる|동사|알다, 이해하다
+思う|思[おも]う|동사|생각하다, 느끼다
+考える|考[かんが]える|동사|생각하다, 숙고하다
+覚える|覚[おぼ]える|동사|외우다, 기억하다, 익히다
+忘れる|忘[わす]れる|동사|잊다, 잊어버리다
+思い出す|思[おも]い出[だ]す|동사|떠올리다, 생각해 내다
+思い出|思[おも]い出[で]|명사|추억, 회상
+冷やす|冷[ひ]やす|동사|식히다, 차게 하다
+冷える|冷[ひ]える|동사|식다, 차가워지다
+冷たい|冷[つめ]たい|형용사|차갑다, 냉담하다
+冷ます|冷[さ]ます|동사|(열·더운 것을) 식히다
+冷める|冷[さ]める|동사|식다, 흥미가 식다
+洗う|洗[あら]う|동사|씻다, 세탁하다
+抜く|抜[ぬ]く|동사|뽑다, 빼다, 추월하다
+抜ける|抜[ぬ]ける|동사|빠지다, 벗어나다
+踏む|踏[ふ]む|동사|밟다, 절차를 밟다
+かじる||동사|베어 물다, 갉아먹다
+増える|増[ふ]える|동사|늘다, 증가하다
+増やす|増[ふ]やす|동사|늘리다, 증가시키다
+減る|減[へ]る|동사|줄다, 감소하다
+減らす|減[へ]らす|동사|줄이다
+悩む|悩[なや]む|동사|고민하다, 번뇌하다, 괴로워하다
+悩ます|悩[なや]ます|동사|괴롭히다, 고민하게 하다
+悩み|悩[なや]み|명사|고민, 걱정거리
+迷う|迷[まよ]う|동사|망설이다, 헤매다
+困る|困[こま]る|동사|곤란하다, 난처하다
+助かる|助[たす]かる|동사|도움이 되다, 살다, 구조되다
+助ける|助[たす]ける|동사|돕다, 구하다
+慣れる|慣[な]れる|동사|익숙해지다, 습관이 되다
+馴染む|馴染[なじ]む|동사|친숙해지다, 입·몸에 익다, 어우러지다
+味わう|味[あじ]わう|동사|맛보다, 음미하다, 경험하다
+味|味[あじ]|명사|맛, 멋
+甘い|甘[あま]い|형용사|달다, 달콤하다, 만만하다
+辛い|辛[から]い|형용사|맵다, 짜다
+苦い|苦[にが]い|형용사|쓰다
+酸っぱい|酸[す]っぱい|형용사|시다, 새콤하다
+渋い|渋[しぶ]い|형용사|떫다, 차분하고 멋스럽다
+おいしい||형용사|맛있다
+うまい||형용사|맛있다, 능숙하다
+難しい|難[むずか]しい|형용사|어렵다, 까다롭다
+易しい|易[やさ]しい|형용사|쉽다
+優しい|優[やさ]しい|형용사|상냥하다, 다정하다
+嬉しい|嬉[うれ]しい|형용사|기쁘다
+楽しい|楽[たの]しい|형용사|즐겁다
+寂しい|寂[さび]しい|형용사|쓸쓸하다, 외롭다
+羨ましい|羨[うらや]ましい|형용사|부럽다
+懐かしい|懐[なつ]かしい|형용사|그립다
+恥ずかしい|恥[は]ずかしい|형용사|부끄럽다, 창피하다
+もったいない||형용사|아깝다, 과분하다
+めんどくさい||형용사|귀찮다, 번거롭다
+すばらしい||형용사|훌륭하다, 멋지다
+すがすがしい||형용사|상쾌하다, 개운하다
+桃|桃[もも]|명사|복숭아
+梨|梨[なし]|명사|배(과일)
+野菜|野菜[やさい]|명사|채소, 야채
+果物|果物[くだもの]|명사|과일
+氷水|氷水[こおりみず]|명사|얼음물
+水|水[みず]|명사|물
+直前|直前[ちょくぜん]|명사|직전, 바로 전
+直後|直後[ちょくご]|명사|직후, 바로 뒤
+一口|一口[ひとくち]|명사|한 입, 한 모금
+コツ||명사|요령, 비결
+旬|旬[しゅん]|명사|제철, 한창때
+最高|最高[さいこう]|명사·형용동사|최고
+最近|最近[さいきん]|명사·부사|최근, 요즘
+外国人|外国人[がいこくじん]|명사|외국인
+積極的|積極的[せっきょくてき]|형용동사|적극적
+企業|企業[きぎょう]|명사|기업
+会社|会社[かいしゃ]|명사|회사
+仕事|仕事[しごと]|명사|일, 직업, 업무
+子ども|子[こ]ども|명사|아이, 어린이
+夏休み|夏休[なつやす]み|명사|여름 방학, 여름 휴가
+昆虫|昆虫[こんちゅう]|명사|곤충
+今年|今年[ことし]|명사|올해, 금년
+去年|去年[きょねん]|명사|작년
+来年|来年[らいねん]|명사|내년
+食パン|食[しょく]パン|명사|식빵
+同士|同士[どうし]|접미사|~끼리
+玉ねぎ|玉[たま]ねぎ|명사|양파
+マクワウリ||명사|참외
+シシャモ||명사|열빙어
+トウモロコシ||명사|옥수수
+カルシウム||명사|칼슘
+スタッフ||명사|스태프, 직원
+皮|皮[かわ]|명사|껍질, 가죽
+袋|袋[ふくろ]|명사|봉지, 자루
+根|根[ね]|명사|뿌리
+根っこ|根[ね]っこ|명사|뿌리
+種|種[たね]|명사|씨, 씨앗, 재료
+骨|骨[ほね]|명사|뼈
+丸|丸[まる]|명사|동그라미, 통째
+筆写|筆写[ひっしゃ]|명사·동사|필사, 베껴 씀
+対話|対話[たいわ]|명사|대화
+会話|会話[かいわ]|명사|회화, 대화
+表現|表現[ひょうげん]|명사·동사|표현
+練習|練習[れんしゅう]|명사·동사|연습
+漢字|漢字[かんじ]|명사|한자
+単語|単語[たんご]|명사|단어
+意味|意味[いみ]|명사|의미, 뜻
+準備|準備[じゅんび]|명사·동사|준비
+確認|確認[かくにん]|명사·동사|확인
+連絡|連絡[れんらく]|명사·동사|연락
+相談|相談[そうだん]|명사·동사|상담, 상의
+約束|約束[やくそく]|명사·동사|약속
+予定|予定[よてい]|명사·동사|예정
+予約|予約[よやく]|명사·동사|예약
+延期|延期[えんき]|명사·동사|연기, 미룸
+変更|変更[へんこう]|명사·동사|변경
+説明|説明[せつめい]|명사·동사|설명
+紹介|紹介[しょうかい]|명사·동사|소개
+案内|案内[あんない]|명사·동사|안내
+注意|注意[ちゅうい]|명사·동사|주의
+心配|心配[しんぱい]|명사·동사|걱정, 염려
+安心|安心[あんしん]|명사·동사|안심
+満足|満足[まんぞく]|명사·동사|만족
+緊張|緊張[きんちょう]|명사·동사|긴장
+努力|努力[どりょく]|명사·동사|노력
+経験|経験[けいけん]|명사·동사|경험
+習慣|習慣[しゅうかん]|명사|습관
+健康|健康[けんこう]|명사·형용동사|건강
+運動|運動[うんどう]|명사·동사|운동
+季節|季節[きせつ]|명사|계절
+天気|天気[てんき]|명사|날씨
+気温|気温[きおん]|명사|기온
+香り|香[かお]り|명사|향기, 향
+匂い|匂[にお]い|명사|냄새
+気持ち|気持[きも]ち|명사|기분, 마음
+気分|気分[きぶん]|명사|기분, 컨디션
+都合|都合[つごう]|명사|형편, 사정
+きっかけ||명사|계기, 단초
+おかげ||명사|덕분, 덕택
+せい||명사|탓, 때문
+やっぱり||부사|역시, 아무래도
+やはり||부사|역시, 예상대로
+なかなか||부사|꽤, 상당히; 좀처럼 (~않다)
+せっかく||부사|모처럼, 애써
+わざわざ||부사|일부러
+さすが||부사|과연, 명성답게
+たまたま||부사|우연히, 마침
+ついつい||부사|그만 무심코
+しみじみ||부사|절실히, 뼈저리게
+つくづく||부사|절실히, 곰곰이
+すっきり||부사·동사|개운하게, 산뜻하게
+しっかり||부사·동사|단단히, 확실히, 야무지게
+ぴったり||부사·형용동사|꼭 맞게, 딱
+こっそり||부사|몰래, 살짝
+うっかり||부사·동사|깜빡, 부주의하게
+ばったり||부사|딱 마주치게, 갑자기
+ぐっすり||부사|푹, 곤히 (잠든 모양)
+じっくり||부사|차분히, 곰곰이
+たっぷり||부사|듬뿍, 충분히
+はっきり||부사·동사|분명히, 똑똑히
+ほっと||부사·동사|안도하며 한숨 돌리는 모양
+ぎゅっと||부사|꽉, 힘껏
+ぱっと||부사|확, 단번에, 눈에 띄게
+ざっと||부사|대강, 얼추
+そっと||부사|살며시, 조용히
+きっと||부사|반드시, 틀림없이
+ずっと||부사|계속, 줄곧, 훨씬
+もっと||부사|더, 더욱
+やっと||부사|겨우, 마침내
+もちろん||부사|물론
+たとえば||부사|예를 들면
+ところで||접속사|그런데 (화제 전환)
+それとも||접속사|아니면, 또는
+つまり||부사·접속사|즉, 다시 말해
+とにかく||부사|어쨌든, 하여간
+なるべく||부사|되도록, 가능한 한
+なるべくなら||부사|할 수만 있다면
+気がつく|気[き]がつく|관용구|알아차리다, 정신이 들다
+気をつける|気[き]をつける|관용구|조심하다, 주의하다
+気になる|気[き]になる|관용구|신경 쓰이다, 궁금하다
+気に入る|気[き]に入[い]る|관용구|마음에 들다
+手に入る|手[て]に入[はい]る|관용구|손에 들어오다, 구해지다
+口に合う|口[くち]に合[あ]う|관용구|입맛에 맞다
+耳にする|耳[みみ]にする|관용구|듯다, 우연히 귀에 들어오다
+目に入る|目[め]に入[はい]る|관용구|눈에 띄다, 보이다
+腹が立つ|腹[はら]が立[た]つ|관용구|화가 나다, 부아가 치밀다
+頭に来る|頭[あたま]に来[く]る|관용구|화가 치밀다, 열받다
+足を運ぶ|足[あし]を運[はこ]ぶ|관용구|직접 찾아가다, 발걸음하다
+力を入れる|力[ちから]を入[い]れる|관용구|힘을 쏟다, 주력하다
+心を込める|心[こころ]を込[こ]める|관용구|정성을 담다
+〜ごと||접미사|~째, ~통째로 (껍질째·봉지째 등)
+〜たて||접미사|갓 ~한 (갓 구운·갓 수확한 등)
+〜やすい||접미사|~하기 쉽다, ~하기 편하다
+〜にくい||접미사|~하기 어렵다, 잘 안 ~되다
+〜すぎる||접미사|지나치게 ~하다, 너무 ~하다
+〜がち||접미사|~하기 일쑤이다, ~하는 경향이 있다
+〜っぱなし||접미사|~한 채로 방치함, 계속 ~함
+`;
+
+    // Unpack RAW_EN_DICT & RAW_JA_DICT into CORE_DICT at startup
+    (function initPackedCoreDict() {
+      RAW_EN_DICT.trim().split('\n').forEach(line => {
+        const [w, pos, ko] = line.split('|').map(s => (s || '').trim());
+        if (w && ko && !CORE_DICT[w.toLowerCase()]) {
+          CORE_DICT[w.toLowerCase()] = { lang: 'en', pos, ko };
+        }
+      });
+      RAW_JA_DICT.trim().split('\n').forEach(line => {
+        const [w, ruby, pos, ko] = line.split('|').map(s => (s || '').trim());
+        if (w && ko && !CORE_DICT[w]) {
+          const ent = { lang: 'ja', pos, ko };
+          if (ruby) ent.ruby = ruby;
+          CORE_DICT[w] = ent;
+        }
+      });
+      // Index single Kanji from KANJI_DB as dictionary entries too
+      for (const [ch, meta] of Object.entries(KANJI_DB)) {
+        if (!CORE_DICT[ch]) {
+          const reads = [meta.on ? `음독: ${meta.on}` : '', meta.kun ? `훈독: ${meta.kun}` : ''].filter(Boolean).join(' · ');
+          CORE_DICT[ch] = { lang: 'ja', pos: '한자', ko: reads ? `${meta.ko} (${reads})` : meta.ko };
+        }
+      }
+    })();
+
+    // Auto-Indexed Lesson Lexicon & Example Corpus (makes every saved/converted lesson word offline-searchable)
+    let LESSON_LEXICON = {};
+    let LESSON_EXAMPLES = [];
+
+    const EN_IRREGULAR = {
+      gave: 'give', given: 'give', went: 'go', gone: 'go', bought: 'buy', brought: 'bring',
+      thought: 'think', taught: 'teach', caught: 'catch', fought: 'fight', sought: 'seek',
+      took: 'take', taken: 'take', made: 'make', broke: 'break', broken: 'break',
+      spoke: 'speak', spoken: 'speak', wrote: 'write', written: 'write',
+      chose: 'choose', chosen: 'choose', drove: 'drive', driven: 'drive',
+      ate: 'eat', eaten: 'eat', fell: 'fall', fallen: 'fall', flew: 'fly', flown: 'fly',
+      forgot: 'forget', forgotten: 'forget', froze: 'freeze', frozen: 'freeze',
+      got: 'get', gotten: 'get', grew: 'grow', grown: 'grow', hid: 'hide', hidden: 'hide',
+      knew: 'know', known: 'know', rode: 'ride', ridden: 'ride', rose: 'rise', risen: 'rise',
+      saw: 'see', seen: 'see', shook: 'shake', shaken: 'shake', sang: 'sing', sung: 'sing',
+      sank: 'sink', sunk: 'sink', sat: 'sit', slept: 'sleep', stole: 'steal', stolen: 'steal',
+      swam: 'swim', swum: 'swim', threw: 'throw', thrown: 'throw', wore: 'wear', worn: 'wear',
+      woke: 'wake', woken: 'wake', won: 'win', kept: 'keep', left: 'leave', felt: 'feel',
+      meant: 'mean', met: 'meet', paid: 'pay', said: 'say', sold: 'sell', sent: 'send',
+      spent: 'spend', stood: 'stand', told: 'tell', understood: 'understand',
+      built: 'build', lent: 'lend', lost: 'lose', ran: 'run', came: 'come', become: 'become',
+      became: 'become', held: 'hold', led: 'lead', read: 'read', heard: 'hear', found: 'find',
+      had: 'have', has: 'have', did: 'do', does: 'do', done: 'do',
+      am: 'be', is: 'be', are: 'be', was: 'be', were: 'be', been: 'be',
+      children: 'child', men: 'man', women: 'woman', feet: 'foot', teeth: 'tooth',
+      lives: 'life', leaves: 'leaf', knives: 'knife', wives: 'wife',
+      better: 'good', best: 'good', worse: 'bad', worst: 'bad', farther: 'far', further: 'far'
+    };
+
+    function enStemCandidates(word) {
+      const w = String(word || '').trim().toLowerCase().replace(/[’']/g, "'");
+      const out = new Set([w]);
+      if (w.includes("'")) out.add(w.split("'")[0]);
+      const base = w.split("'")[0];
+      if (EN_IRREGULAR[base]) out.add(EN_IRREGULAR[base]);
+      if (base.endsWith('ies') && base.length > 4) out.add(base.slice(0, -3) + 'y');
+      if (base.endsWith('ves') && base.length > 4) { out.add(base.slice(0, -3) + 'f'); out.add(base.slice(0, -3) + 'fe'); }
+      if (base.endsWith('es') && base.length > 3) { out.add(base.slice(0, -2)); out.add(base.slice(0, -1)); }
+      if (base.endsWith('s') && !base.endsWith('ss') && base.length > 3) out.add(base.slice(0, -1));
+      if (base.endsWith('ied') && base.length > 4) out.add(base.slice(0, -3) + 'y');
+      if (base.endsWith('ed') && base.length > 3) {
+        const st = base.slice(0, -2);
+        out.add(st);
+        out.add(st + 'e');
+        if (st.length >= 3 && st[st.length - 1] === st[st.length - 2]) out.add(st.slice(0, -1));
+      }
+      if (base.endsWith('ing') && base.length > 4) {
+        const st = base.slice(0, -3);
+        out.add(st);
+        out.add(st + 'e');
+        if (st.length >= 3 && st[st.length - 1] === st[st.length - 2]) out.add(st.slice(0, -1));
+      }
+      if (base.endsWith('ier') && base.length > 4) out.add(base.slice(0, -3) + 'y');
+      if (base.endsWith('iest') && base.length > 5) out.add(base.slice(0, -4) + 'y');
+      if (base.endsWith('er') && base.length > 4) { out.add(base.slice(0, -2)); out.add(base.slice(0, -1)); }
+      if (base.endsWith('est') && base.length > 5) { out.add(base.slice(0, -3)); out.add(base.slice(0, -2)); }
+      if (base.endsWith('ily') && base.length > 4) out.add(base.slice(0, -3) + 'y');
+      if (base.endsWith('ly') && base.length > 4) out.add(base.slice(0, -2));
+      return Array.from(out).filter(Boolean);
+    }
+
+    function jaStemCandidates(word) {
+      const w = plainWord(word).replace(/^[〜~・\s]+|[〜~・。、！？!?\s]+$/g, '');
+      const out = new Set([w]);
+      if (!w) return [];
+      const addGodanFromI = (stem) => {
+        if (!stem) return;
+        const last = stem.slice(-1), pre = stem.slice(0, -1);
+        const map = { 'い': 'う', 'き': 'く', 'ぎ': 'ぐ', 'し': 'す', 'ち': 'つ', 'に': 'ぬ', 'び': 'ぶ', 'み': 'む', 'り': 'る' };
+        if (map[last]) out.add(pre + map[last]);
+        out.add(stem + 'る');
+      };
+      const addGodanFromA = (stem) => {
+        if (!stem) return;
+        const last = stem.slice(-1), pre = stem.slice(0, -1);
+        const map = { 'わ': 'う', 'か': 'く', 'が': 'ぐ', 'さ': 'す', 'た': 'つ', 'な': 'ぬ', 'ば': 'ぶ', 'ま': 'む', 'ら': 'る' };
+        if (map[last]) out.add(pre + map[last]);
+        out.add(stem + 'る');
+      };
+      const deTeTa = (s) => {
+        if (s === '行って' || s === '行った') { out.add('行く'); return; }
+        if (s === '来て' || s === '来た') { out.add('来る'); return; }
+        if (s === 'して' || s === 'した') { out.add('する'); return; }
+        if (/(って|った)$/.test(s)) { const b = s.slice(0, -2); out.add(b + 'う'); out.add(b + 'つ'); out.add(b + 'る'); }
+        if (/(んで|んだ)$/.test(s)) { const b = s.slice(0, -2); out.add(b + 'む'); out.add(b + 'ぶ'); out.add(b + 'ぬ'); }
+        if (/(いて|いた)$/.test(s)) { const b = s.slice(0, -2); out.add(b + 'く'); if (b.endsWith('行')) out.add(b + 'く'); }
+        if (/(いで|いだ)$/.test(s)) { out.add(s.slice(0, -2) + 'ぐ'); }
+        if (/(して|した)$/.test(s)) { const b = s.slice(0, -2); out.add(b + 'す'); if (b.length >= 2) out.add(b); }
+        if (/[てた]$/.test(s) && s.length >= 2) out.add(s.slice(0, -1) + 'る');
+      };
+
+      // Strip auxiliary chains (〜ています, 〜てしまう, 〜ている, 〜ておく, 〜てみる, etc.)
+      const auxStripped = w.replace(/(ています|ていました|ていません|ている|ていた|てる|てしまう|てしまった|てしまいます|ちゃう|ちゃった|ておく|ておいた|てみる|てみた|てくる|てきた|ていく|ていった|てください|ないで|なくて)$/, (m) => m.startsWith('な') ? 'ない' : 'て');
+      if (auxStripped !== w) { out.add(auxStripped); deTeTa(auxStripped); }
+      deTeTa(w);
+
+      // Polite endings
+      const masuM = w.match(/^(.+?)(ます|ました|ません|ませんでした|ましょう|まして)$/);
+      if (masuM) addGodanFromI(masuM[1]);
+
+      // Desire / easy / hard / excess
+      const istyM = w.match(/^(.+?)(たい|たかった|たくない|やすい|にくい|すぎる|すぎた|ながら|かた|方)$/);
+      if (istyM) addGodanFromI(istyM[1]);
+
+      // Negative
+      const naiM = w.match(/^(.+?)(ない|なかった|なければ|ず)$/);
+      if (naiM) {
+        if (naiM[1].endsWith('く') && naiM[1].length >= 2) out.add(naiM[1].slice(0, -1) + 'い');
+        addGodanFromA(naiM[1]);
+      }
+
+      // Passive / Potential / Causative
+      const passM = w.match(/^(.+?)(られる|られた|られます|れる|れた|れます|せる|させる)$/);
+      if (passM) {
+        out.add(passM[1] + 'る');
+        addGodanFromA(passM[1]);
+        const eMap = { 'え': 'う', 'け': 'く', 'げ': 'ぐ', 'せ': 'す', 'て': 'つ', 'ね': 'ぬ', 'べ': 'ぶ', 'め': 'む', 'れ': 'る' };
+        const last = passM[1].slice(-1);
+        if (eMap[last]) out.add(passM[1].slice(0, -1) + eMap[last]);
+      }
+
+      // I-adjective inflections
+      const adjM = w.match(/^(.+?)(くて|くない|くなかった|かった|ければ|さ|そう)$/);
+      if (adjM && adjM[1].length >= 1) out.add(adjM[1] + 'い');
+
+      // Suru verbal nouns & common prefixes/suffixes
+      const suruM = w.match(/^(.{2,}?)(する|した|して|します|しました|しない|できる|できた|できます)$/);
+      if (suruM) out.add(suruM[1]);
+      const sufM = w.match(/^(.+?)(ごと|たて|同士|っぽい|がち|っぱなし)$/);
+      if (sufM && sufM[1]) { out.add(sufM[1]); addGodanFromI(sufM[1]); }
+      if (/^[おご][\u4E00-\u9FFF\u3040-\u309F]{2,}$/.test(w)) out.add(w.slice(1));
+
+      return Array.from(out).filter(Boolean);
+    }
 
     const COURSES = [
       {
         id: 'en',
         lang: 'en',
         tag: 'EBS AUDIO · LEVEL 3',
-        icon: '🎙️',
-        iconBg: 'linear-gradient(135deg,#0B4F94,#0284C7)',
         title: 'POWER ENGLISH',
-        sub: '파워잉글리시 · 매일 입에 붙는 실전 영어회화'
+        sub: '파워잉글리시 · 매일 입에 붙는 실전 영어회화',
+        icon: '🎙️',
+        iconBg: 'linear-gradient(135deg,#094685,#0284C7)'
       },
       {
         id: 'ja',
         lang: 'ja',
         tag: 'EBS AUDIO LANGUAGE',
-        icon: 'あ',
-        iconBg: 'linear-gradient(135deg,#9A4D2E,#C97A42)',
         title: "'타노시이' 중급일본어",
-        sub: '楽しい中級日本語 · 생생한 현지 표현과 어감'
+        sub: '楽しい中級日本語 · 생생한 현지 표현과 어감',
+        icon: 'あ',
+        iconBg: 'linear-gradient(135deg,#8E5B34,#C27D48)'
       }
     ];
 
@@ -1801,16 +2534,227 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         .trim();
     }
 
-    // Render Japanese/English rich text with clickable .tb-w word spans (NO duplicate furigana, NO furigana on pure hiragana)
-    const jaSeg = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+    function extractRubyReading(rubyStr) {
+      if (!rubyStr) return '';
+      return cleanJaText(rubyStr).replace(/([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]+)\[([\u3040-\u30FFー]+)\]/g, '$2').replace(/[^\u3040-\u30FFー]/g, '');
+    }
+
+    function rebuildLessonLexicon() {
+      const lex = {};
+      const exList = [];
+      if (!S) return;
+      const addEntry = (rawW, ko, lang, pos = '', note = '') => {
+        const pw = plainWord(rawW).replace(/^[〜~]+/, '').trim();
+        const cleanKo = cleanDupWithinKo(ko || '');
+        if (!pw || !cleanKo) return;
+        const key = lang === 'en' ? pw.toLowerCase() : pw;
+        const ent = { lang, pos: pos || '교재 어휘', ko: cleanKo };
+        if (lang === 'ja' && hasKanji(rawW) && rawW.includes('[')) ent.ruby = cleanJaText(rawW);
+        if (note) ent.note = cleanDupWithinKo(note);
+        if (!lex[key]) lex[key] = ent;
+        if (plainWord(rawW) !== pw && !lex[plainWord(rawW)]) lex[plainWord(rawW)] = ent;
+      };
+      (S.lessons || []).forEach(les => {
+        if (S.deletedLessons && S.deletedLessons[les.id]) return;
+        const lang = les.lang || (les.courseId === 'ja' ? 'ja' : 'en');
+        (les.sections || []).forEach(sec => {
+          if (sec.kanjiIntro && sec.kanjiIntro.char && sec.kanjiIntro.ko) {
+            const ki = sec.kanjiIntro;
+            const reads = [ki.on ? `음독: ${ki.on}` : '', ki.kun ? `훈독: ${ki.kun}` : ''].filter(Boolean).join(' · ');
+            addEntry(ki.char, reads ? `${ki.ko} (${reads})` : ki.ko, 'ja', '오늘의 한자');
+          }
+          (sec.lines || []).forEach(ln => {
+            if (ln.text) exList.push({ lang, raw: ln.text, plain: plainWord(ln.text), ko: cleanDupWithinKo(ln.ko || '') });
+          });
+          (sec.items || []).forEach(it => {
+            if (it.word || it.head) addEntry(it.word || it.head, it.mean || it.ko || '', lang, sec.type === 'expr' ? '핵심 표현' : '교재 단어', it.note || '');
+            if (it.q && hasForeignScript(it.q)) exList.push({ lang, raw: it.q, plain: plainWord(it.q), ko: cleanDupWithinKo(it.ko || '') });
+            (it.ex || []).forEach(e => {
+              if (e.text) exList.push({ lang, raw: e.text, plain: plainWord(e.text), ko: cleanDupWithinKo(e.ko || '') });
+            });
+          });
+        });
+      });
+      (S.vocab || []).forEach(v => {
+        if (v && v.word && v.mean) addEntry(v.ruby || v.word, v.mean, v.lang || 'en', '내 단어장');
+      });
+      if (S.customKanji) {
+        for (const [ch, meta] of Object.entries(S.customKanji)) {
+          if (meta && meta.ko) {
+            const reads = [meta.on ? `음독: ${meta.on}` : '', meta.kun ? `훈독: ${meta.kun}` : ''].filter(Boolean).join(' · ');
+            addEntry(ch, reads ? `${meta.ko} (${reads})` : meta.ko, 'ja', '한자');
+          }
+        }
+      }
+      LESSON_LEXICON = lex;
+      LESSON_EXAMPLES = exList;
+    }
+
+    function getMergedDict() {
+      return { ...LESSON_LEXICON, ...CORE_DICT, ...(S.customDict || {}) };
+    }
+
+    function getOfflineDictCount() {
+      return Object.keys(getMergedDict()).length;
+    }
+
+    function lookupOfflineDict(word, lang = 'en', ctx = '', rubyHint = '') {
+      const cleanW = plainWord(word);
+      if (!cleanW) return null;
+      const dict = getMergedDict();
+      const getByKey = (k) => dict[k] || dict[k.toLowerCase()] || null;
+
+      let matched = null;
+      let matchedHead = cleanW;
+
+      // 1. Context Multi-Word Idiom / Phrasal Verb Detection (e.g. tapping "gave" in "AC finally gave out")
+      if (ctx) {
+        const ctxPlain = plainWord(ctx).toLowerCase();
+        const cands = lang === 'en' ? enStemCandidates(cleanW) : jaStemCandidates(cleanW);
+        let bestPhrase = null, bestLen = 0;
+        for (const [k, v] of Object.entries(dict)) {
+          if (v.lang !== lang) continue;
+          const isPhrase = lang === 'en' ? k.includes(' ') : (k.length > cleanW.length + 1 && v.pos && /관용구|표현|숙어/.test(v.pos));
+          if (!isPhrase) continue;
+          if (lang === 'en') {
+            const pWords = k.toLowerCase().split(/\s+/);
+            if (!pWords.some(pw => cands.includes(pw))) continue;
+            // Check if all other words of the idiom appear in ctx
+            const othersMatch = pWords.every(pw => cands.includes(pw) || ctxPlain.includes(pw));
+            if (othersMatch && k.length > bestLen) { bestPhrase = [k, v]; bestLen = k.length; }
+          } else {
+            const stem = k.slice(0, -1);
+            if (k.includes(cleanW) && (ctxPlain.includes(k) || (stem.length >= 3 && ctxPlain.includes(stem))) && k.length > bestLen) {
+              bestPhrase = [k, v]; bestLen = k.length;
+            }
+          }
+        }
+        if (bestPhrase) {
+          const [pKey, pVal] = bestPhrase;
+          const directBase = cands.map(c => getByKey(c)).find(Boolean);
+          const extraParts = [...(pVal.parts || [])];
+          if (directBase && pKey.toLowerCase() !== cleanW.toLowerCase() && !extraParts.some(p => plainWord(p.w).toLowerCase() === cleanW.toLowerCase())) {
+            extraParts.unshift({ w: cands.find(c => getByKey(c)) || cleanW, ko: directBase.ko });
+          }
+          matched = { ...pVal, lemma: pKey, parts: extraParts };
+          matchedHead = pKey;
+        }
+      }
+
+      // 2. Direct & Morphological Stem / De-inflection Lookup
+      if (!matched) {
+        const direct = getByKey(cleanW);
+        if (direct && (!direct.lang || direct.lang === lang)) {
+          matched = { ...direct, lemma: cleanW };
+        } else {
+          const cands = lang === 'en' ? enStemCandidates(cleanW) : jaStemCandidates(cleanW);
+          for (const c of cands) {
+            const hit = getByKey(c);
+            if (hit && (!hit.lang || hit.lang === lang)) {
+              matched = { ...hit, lemma: c };
+              matchedHead = c;
+              break;
+            }
+          }
+        }
+      }
+
+      // 3. Japanese Suffix Pattern Composition (e.g., 〜ごと, 〜たて, 〜やすい, 〜にくい, 〜すぎる)
+      if (!matched && lang === 'ja') {
+        const sufRules = [
+          { re: /^(.+)ごと$/, suf: '〜ごと', sufKo: '~째, ~통째로' },
+          { re: /^(.+)たて$/, suf: '〜たて', sufKo: '갓 ~한' },
+          { re: /^(.+)同士$/, suf: '〜同士', sufKo: '~끼리' },
+          { re: /^(.+)やすい$/, suf: '〜やすい', sufKo: '~하기 쉽다' },
+          { re: /^(.+)にくい$/, suf: '〜にくい', sufKo: '~하기 어렵다' },
+          { re: /^(.+)すぎる$/, suf: '〜すぎる', sufKo: '너무 ~하다' }
+        ];
+        for (const r of sufRules) {
+          const m = cleanW.match(r.re);
+          if (m && m[1]) {
+            const baseHit = jaStemCandidates(m[1]).map(c => ({ c, v: getByKey(c) })).find(x => x.v);
+            if (baseHit) {
+              const bKo = baseHit.v.ko.split(/[,;/]/)[0].trim();
+              matched = {
+                lang: 'ja',
+                lemma: cleanW,
+                ruby: rubyHint || '',
+                pos: '복합 표현',
+                ko: `${bKo} + ${r.sufKo}`,
+                parts: [{ w: baseHit.c, ko: baseHit.v.ko }, { w: r.suf, ko: r.sufKo }]
+              };
+              break;
+            }
+          }
+        }
+      }
+
+      // 4. Kanji Character Breakdown for ANY Japanese word containing Kanji
+      const kanjiChars = lang === 'ja' ? Array.from(new Set([...cleanW].filter(isKanji))) : [];
+      const kanjiParts = kanjiChars.map(ch => {
+        const km = getKanjiMeta(ch);
+        return km && km.ko ? { char: ch, ...km } : null;
+      }).filter(Boolean);
+
+      // 5. Find a matching example sentence from saved lessons
+      const searchTarget = (matchedHead || cleanW).toLowerCase();
+      const exHit = LESSON_EXAMPLES.find(ex => ex.lang === lang && ex.plain.toLowerCase().includes(searchTarget));
+
+      if (!matched && !kanjiParts.length) return null;
+      return {
+        ...(matched || { lang, lemma: cleanW, pos: '한자 구성어', ko: kanjiParts.map(k => `${k.char}(${k.ko.split('·')[0].trim()})`).join(' + ') }),
+        ruby: (matched && matched.ruby) || (hasKanji(rubyHint) ? cleanJaText(rubyHint) : ''),
+        kanjiParts,
+        example: exHit || null,
+        isExactFound: !!matched
+      };
+    }
+
+    function searchOfflineDict(query, langFilter = 'all') {
+      const q = (query || '').trim().toLowerCase();
+      const dict = getMergedDict();
+      const all = Object.entries(dict).filter(([, v]) => langFilter === 'all' || v.lang === langFilter);
+      if (!q) return all.slice(0, 80);
+
+      const qCands = new Set([q, ...enStemCandidates(q), ...jaStemCandidates(q).map(s => s.toLowerCase())]);
+      const scored = [];
+      for (const [k, v] of all) {
+        const kl = k.toLowerCase();
+        const ko = (v.ko || '').toLowerCase();
+        const furi = v.ruby ? extractRubyReading(v.ruby).toLowerCase() : '';
+        let score = 0;
+        if (kl === q || furi === q) score = 100;
+        else if (qCands.has(kl)) score = 92;
+        else if (kl.startsWith(q) || (furi && furi.startsWith(q))) score = 80;
+        else if (ko === q || ko.startsWith(q)) score = 75;
+        else if (kl.includes(q) || (furi && furi.includes(q))) score = 60;
+        else if (ko.includes(q)) score = 50;
+        if (score > 0) scored.push({ k, v, score });
+      }
+      scored.sort((a, b) => b.score - a.score || a.k.length - b.k.length);
+      return scored.slice(0, 80).map(x => [x.k, x.v]);
+    }
+
+    const jaSeg = (typeof Intl !== 'undefined' && Intl.Segmenter)
+      ? new Intl.Segmenter('ja', { granularity: 'word' })
+      : null;
 
     function renderRichWordsCore(rawText, lang, ctxSent = '') {
       if (!rawText) return '';
-      const ctxAttr = esc(plainWord(ctxSent || rawText).slice(0, 140));
-      if (lang === 'en') {
-        return String(rawText).replace(/([A-Za-z]+(?:['’][A-Za-z]+)?)/g, (w) =>
-          `<span class="tb-w" data-w="${esc(w)}" data-lang="en" data-ctx="${ctxAttr}">${esc(w)}</span>`
-        );
+      const ctxPlain = plainWord(ctxSent || rawText);
+      const ctxAttr = esc(ctxPlain);
+      if (lang !== 'ja') {
+        const str = String(rawText);
+        const re = /[A-Za-z]+(?:['’][A-Za-z]+)?/g;
+        let out = '', last = 0, m;
+        while ((m = re.exec(str)) !== null) {
+          if (m.index > last) out += esc(str.slice(last, m.index));
+          const w = m[0];
+          out += `<span class="tb-w" data-w="${esc(w)}" data-lang="en" data-ctx="${ctxAttr}">${esc(w)}</span>`;
+          last = re.lastIndex;
+        }
+        if (last < str.length) out += esc(str.slice(last));
+        return out;
       }
       const cleaned = cleanJaText(rawText);
       const tokenRe = /([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆][\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆\u3041-\u309F]{0,5})\[([\u3040-\u30FFー]+)\]/g;
@@ -2413,6 +3357,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       });
       await enrichMissingKanjiWithAI();
+      rebuildLessonLexicon();
       saveState();
       render();
       if (S.firebaseUrl && S.lessons.length) {
@@ -2460,7 +3405,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     let S = defaultState();
     let photoFiles = [];
+    let photoPreviewUrls = [];
     let photoMode = 'new';
+    let photoTargetCourse = 'ja';
     let fbStream = null;
     let syncBusy = false;
 
@@ -2488,6 +3435,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
       if (!S.customKanji) S.customKanji = {};
       S.lessons.forEach(les => normalizeLessonStructure(les));
+      rebuildLessonLexicon();
     }
 
     function saveState() {
@@ -2598,7 +3546,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function renderHomeView() {
-      const dictCount = Object.keys(CORE_DICT).length + Object.keys(S.customDict || {}).length;
+      const dictCount = getOfflineDictCount().toLocaleString();
       const cards = COURSES.map(c => {
         const list = S.lessons.filter(l => l.courseId === c.id && !S.deletedLessons[l.id]);
         const latest = [...list].sort((a, b) => lessonSortKey(b) - lessonSortKey(a))[0];
@@ -2629,22 +3577,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       return `
         <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2.5 pt-1">
+          <div class="flex items-center justify-between gap-2 pt-1">
             <div class="min-w-0 flex-1">
               <div class="text-[10.5px] font-black tracking-wider text-[var(--acc)]">EBS AUDIO LANGUAGE TEXTBOOK</div>
               <h1 class="home-hero-title font-black mt-0.5">오늘 학습할 교재를 선택하세요</h1>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="app.toggleAudioBar()" class="tb-btn px-2.5 py-2 text-xs">🎵 MP3</button>
-              <button onclick="app.launchBandi()" class="tb-btn px-2.5 py-2 text-xs">📻 반디</button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="app.toggleAudioBar()" class="tb-btn px-2.5 py-1.5 text-xs">🎵 MP3</button>
+              <button onclick="app.launchBandi()" class="tb-btn px-2.5 py-1.5 text-xs">📻 반디</button>
             </div>
           </div>
           <div class="space-y-3.5">${cards}</div>
           <div class="tb-card p-4 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="text-xs font-extrabold">저장 단어장 <span class="text-[var(--acc)]">${S.vocab.length}개</span> · 내장/학습 사전 <span class="text-[var(--acc)]">${dictCount}어휘</span></div>
+            <div class="text-xs font-extrabold">저장 단어장 <span class="text-[var(--acc)]">${S.vocab.length}개</span> · 오프라인 사전 <span class="text-[var(--acc)]">${dictCount}어휘</span></div>
             <div class="flex items-center gap-1.5">
-              <button onclick="app.goTab('vocab')" class="tb-btn text-xs">단어장 열기</button>
-              <button onclick="app.goTab('dict')" class="tb-btn text-xs">사전 검색</button>
+              <button onclick="app.openPhotoModal('new')" class="tb-btn tb-btn-acc text-xs">📷 사진 변환</button>
+              <button onclick="app.goTab('vocab')" class="tb-btn text-xs">단어장</button>
+              <button onclick="app.goTab('dict')" class="tb-btn text-xs">사전</button>
             </div>
           </div>
         </div>`;
@@ -2725,10 +3674,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <span class="kanji-badge">오늘의 한자</span>
                   <span class="kanji-ko-title">${esc(kIntro.ko)}</span>
                 </div>
-                <div class="flex items-center gap-1">
-                  <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(kIntro.char)}&dic=jp" target="_blank" rel="noopener" class="daum-btn" title="다음사전에서 보기">D 사전</a>
-                  <button type="button" onclick="app.speak('${esc(kIntro.char)}','ja')" class="tb-btn px-2 py-1 text-xs">🔊</button>
-                </div>
+                <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(kIntro.char)}&dic=jp" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="daum-btn" title="다음사전에서 보기">D 다음사전</a>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${kIntro.on ? `<span class="kanji-read-chip"><span class="text-[var(--acc)]">음독(音)</span><span class="lang-ja">${esc(kIntro.on)}</span></span>` : ''}
@@ -2946,7 +3892,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function renderVocabTab() {
       const list = S.vocab.filter(v => S.vocabFilter === 'all' || v.lang === S.vocabFilter);
-      const items = list.length ? list.map((v, idx) => {
+      const items = list.length ? list.map((v) => {
         const lCls = v.lang === 'ja' ? 'lang-ja' : 'lang-en';
         const daumDic = v.lang === 'ja' ? 'jp' : 'eng';
         return `
@@ -2955,9 +3901,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="font-extrabold text-base ${lCls}">${renderRichWords(v.ruby || v.word, v.lang, v.word)}</div>
               <div class="text-xs font-bold text-[var(--ko-ink)]">${esc(v.mean || '')}</div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(v.word)}&dic=${daumDic}" target="_blank" rel="noopener" class="daum-btn">D</a>
-              <button onclick="app.speak('${esc(v.word)}','${v.lang}')" class="tb-btn px-2 py-1 text-xs">🔊</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(v.word)}&dic=${daumDic}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="daum-btn" title="다음사전 이동">D 다음사전</a>
               <button onclick="app.removeVocab('${esc(v.word)}')" class="tb-btn px-2 py-1 text-xs text-red-600">✕</button>
             </div>
           </div>`;
@@ -2976,13 +3921,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function renderDictTab() {
-      const q = (S.dictQuery || '').trim().toLowerCase();
-      const merged = { ...CORE_DICT, ...(S.customDict || {}) };
-      const entries = Object.entries(merged).filter(([k, v]) => {
-        if (S.dictLang !== 'all' && v.lang !== S.dictLang) return false;
-        if (!q) return true;
-        return k.toLowerCase().includes(q) || (v.ko || '').toLowerCase().includes(q);
-      }).slice(0, 60);
+      const qRaw = (S.dictQuery || '').trim();
+      const entries = searchOfflineDict(qRaw, S.dictLang);
+      const totalCnt = getOfflineDictCount().toLocaleString();
+      const guessLang = /[\u3040-\u30FF\u4E00-\u9FFF]/.test(qRaw) ? 'ja' : 'en';
 
       const rows = entries.map(([k, v]) => {
         const lCls = v.lang === 'ja' ? 'lang-ja' : 'lang-en';
@@ -2996,8 +3938,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="text-xs font-bold text-[var(--ko-ink)]">${v.pos ? `<span class="text-[var(--acc)] mr-1">[${esc(v.pos)}]</span>` : ''}${esc(v.ko || '')}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
-              <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(k)}&dic=${daumDic}" target="_blank" rel="noopener" class="daum-btn">D</a>
-              <button onclick="app.speak('${esc(k)}','${v.lang}')" class="tb-btn px-2 py-1 text-xs">🔊</button>
+              <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(k)}&dic=${daumDic}" target="_blank" rel="noopener noreferrer" class="daum-btn" title="다음사전 이동">D 다음사전</a>
             </div>
           </div>`;
       }).join('');
@@ -3005,44 +3946,81 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return `
         <div class="space-y-3.5">
           <div class="tb-card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[var(--ink)]">오프라인 통합 사전 <span class="text-[var(--acc)]">${totalCnt}어휘</span></span>
+              <span class="text-[11px] font-semibold text-[var(--muted)]">활용형·후리가나·뜻 검색 지원</span>
+            </div>
             <div class="flex items-center gap-1.5">
-              <input id="inp-dict-q" value="${esc(S.dictQuery)}" oninput="app.onDictSearch(this.value)" onkeydown="if(event.key==='Enter'&&this.value.trim())app.openDict(this.value.trim(),/[가-힣]/.test(this.value)?'en':(/[\u3040-\u30FF\u4E00-\u9FFF]/.test(this.value)?'ja':'en'),'')" placeholder="영어·일본어 단어 입력 (엔터로 AI/다음사전 즉시 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold" />
-              ${S.dictQuery ? `<button onclick="app.openDict('${esc(S.dictQuery.trim())}',/[\u3040-\u30FF\u4E00-\u9FFF]/.test('${esc(S.dictQuery.trim())}')?'ja':'en','')" class="tb-btn tb-btn-acc px-3 py-2 text-xs">조회</button>` : ''}
+              <input id="inp-dict-q" value="${esc(S.dictQuery)}" oninput="app.onDictSearch(this.value)" onkeydown="if(event.key==='Enter'&&this.value.trim())app.openDict(this.value.trim(),/[\u3040-\u30FF\u4E00-\u9FFF]/.test(this.value)?'ja':'en','')" placeholder="영어·일본어(활용형·히라가나 가능)·한국어 뜻 검색" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-bold" />
+              ${qRaw ? `<button onclick="app.openDict('${esc(qRaw)}','${guessLang}','')" class="tb-btn tb-btn-acc px-3 py-2 text-xs">상세</button>` : ''}
             </div>
             <div class="flex items-center gap-1">
               ${['all', 'en', 'ja'].map(f => `<button onclick="app.setDictLang('${f}')" class="tb-btn px-2.5 py-1 text-xs ${S.dictLang === f ? 'tb-btn-acc' : ''}">${f === 'all' ? '전체' : f === 'en' ? '영어' : '일본어'}</button>`).join('')}
             </div>
           </div>
-          <div class="space-y-2">${rows || `<div class="tb-card p-5 text-center text-xs font-bold text-[var(--muted)]">일치하는 내장 어휘가 없습니다. 상단「조회」버튼을 누르면 AI 사전 및 다음사전으로 바로 연결됩니다.</div>`}</div>
+          <div class="space-y-2">${rows || `
+            <div class="tb-card p-5 text-center space-y-2.5">
+              <div class="text-xs font-bold text-[var(--muted)]">"${esc(qRaw)}"에 대한 오프라인 검색 결과가 없습니다.</div>
+              ${qRaw ? `<div class="flex items-center justify-center gap-2">
+                <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(qRaw)}&dic=${guessLang === 'ja' ? 'jp' : 'eng'}" target="_blank" rel="noopener noreferrer" class="daum-btn">D 다음사전에서 바로 보기</a>
+                ${S.apiKey ? `<button onclick="app.openDict('${esc(qRaw)}','${guessLang}','')" class="tb-btn text-xs">AI 뜻 풀이</button>` : ''}
+              </div>` : ''}
+            </div>`}</div>
         </div>`;
     }
 
-    // Dictionary Popup with Daum Dictionary Icon + Zero-Bloat Furigana + AI Lookup
+    // Dictionary Popup with Upgraded Offline De-inflection + Kanji Breakdown + Daum Link (No Sound Icon)
     async function openDict(word, lang = 'en', ctx = '', rubyHint = '') {
       const cleanW = plainWord(word);
       if (!cleanW) return;
-      const keyLower = cleanW.toLowerCase();
-      const entry = S.customDict[cleanW] || S.customDict[keyLower] || CORE_DICT[cleanW] || CORE_DICT[keyLower] || null;
+      const entry = lookupOfflineDict(cleanW, lang, ctx, rubyHint);
       const daumDic = lang === 'ja' ? 'jp' : 'eng';
-      const daumUrl = `https://dic.daum.net/search.do?q=${encodeURIComponent(cleanW)}&dic=${daumDic}`;
+      const targetQuery = (entry && entry.lemma) ? plainWord(entry.lemma) : cleanW;
+      const daumUrl = `https://dic.daum.net/search.do?q=${encodeURIComponent(targetQuery)}&dic=${daumDic}`;
 
       const drawSheet = (ent, loading = false) => {
         const lCls = lang === 'ja' ? 'lang-ja' : 'lang-en';
-        // For Japanese: show kanji-only ruby once on headword, NO duplicate [hiragana] bracket!
-        const rubySrc = (ent && ent.ruby) || rubyHint || cleanW;
+        const dispWord = ent?.lemma || cleanW;
+        const rubySrc = (ent && ent.ruby) || (dispWord === cleanW ? rubyHint : '') || dispWord;
         const headHtml = lang === 'ja'
-          ? (hasKanji(rubySrc) ? renderRichWords(rubySrc, 'ja', cleanW) : esc(cleanW))
-          : esc(ent?.lemma || cleanW);
+          ? (hasKanji(rubySrc) ? renderRichWords(rubySrc, 'ja', dispWord) : esc(dispWord))
+          : esc(dispWord);
         const phonHtml = (lang === 'en' && ent?.phon) ? `<span class="daum-phon text-sm ml-1.5">${esc(ent.phon)}</span>` : '';
-        const saved = isVocabSaved(cleanW);
+        const inflectedNote = (dispWord.toLowerCase() !== cleanW.toLowerCase())
+          ? `<div class="text-[11px] font-bold text-[var(--muted)] mt-0.5">선택 어휘: <span class="${lCls} font-extrabold text-[var(--ink)]">${esc(cleanW)}</span> → 기본형 풀이</div>`
+          : '';
+        const saveKey = plainWord(dispWord);
+        const saved = isVocabSaved(saveKey);
+
         const partsHtml = (ent?.parts && ent.parts.length) ? `
           <div class="p-2.5 rounded-xl tb-sub space-y-1.5">
-            <div class="text-[11px] font-extrabold text-[var(--muted)]">구성 단어 풀이</div>
+            <div class="text-[11px] font-extrabold text-[var(--muted)]">구성 어휘 풀이</div>
             ${ent.parts.map(p => `
               <div class="flex items-center justify-between gap-2 text-xs font-bold">
                 <span><strong class="${lCls} text-[var(--acc)]">${esc(plainWord(p.w))}</strong> · ${esc(p.ko)}</span>
-                <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(plainWord(p.w))}&dic=${daumDic}" target="_blank" rel="noopener" class="daum-btn" style="height:22px;padding:0 6px;font-size:10.5px">D</a>
+                <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(plainWord(p.w))}&dic=${daumDic}" target="_blank" rel="noopener noreferrer" class="daum-btn" style="height:22px;padding:0 6px;font-size:10.5px">D</a>
               </div>`).join('')}
+          </div>` : '';
+
+        const kanjiHtml = (lang === 'ja' && ent?.kanjiParts && ent.kanjiParts.length) ? `
+          <div class="p-2.5 rounded-xl tb-sub space-y-1.5">
+            <div class="text-[11px] font-extrabold text-[var(--muted)]">구성 한자 풀이 (오프라인)</div>
+            ${ent.kanjiParts.map(k => `
+              <div class="flex items-center justify-between gap-2 text-xs font-bold">
+                <div class="min-w-0 flex-1">
+                  <span class="lang-ja font-black text-sm text-[var(--acc)] mr-1.5">${esc(k.char)}</span>
+                  <span>${esc(k.ko)}</span>
+                  <span class="text-[11px] text-[var(--muted)] ml-1">${[k.on ? `음:${k.on}` : '', k.kun ? `훈:${k.kun}` : ''].filter(Boolean).join(' / ')}</span>
+                </div>
+                <a href="https://dic.daum.net/search.do?q=${encodeURIComponent(k.char)}&dic=jp" target="_blank" rel="noopener noreferrer" class="daum-btn" style="height:22px;padding:0 6px;font-size:10.5px">D</a>
+              </div>`).join('')}
+          </div>` : '';
+
+        const exHtml = ent?.example ? `
+          <div class="p-2.5 rounded-xl tb-sub space-y-0.5">
+            <div class="text-[11px] font-extrabold text-[var(--muted)]">교재 수록 예문</div>
+            <div class="text-xs font-bold ${lCls}">${renderRichWords(ent.example.raw, lang, ent.example.plain)}</div>
+            ${ent.example.ko ? `<div class="text-[11.5px] font-semibold text-[var(--ko-ink)]">${esc(ent.example.ko)}</div>` : ''}
           </div>` : '';
 
         const body = document.getElementById('dict-sheet-body');
@@ -3052,67 +4030,91 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0 flex-1">
                 <div class="text-xl font-black ${lCls}">${headHtml}${phonHtml}</div>
+                ${inflectedNote}
                 ${ent?.pos ? `<div class="text-xs font-extrabold text-[var(--acc)] mt-0.5">${esc(ent.pos)}</div>` : ''}
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <a href="${daumUrl}" target="_blank" rel="noopener noreferrer" class="daum-btn" title="다음사전에서 보기">D 다음사전</a>
-                <button type="button" onclick="app.speak('${esc(cleanW)}','${lang}')" class="tb-btn px-2.5 py-1.5 text-xs" title="발음 듣기">🔊</button>
+                <a href="${daumUrl}" target="_blank" rel="noopener noreferrer" class="daum-btn" title="다음사전 페이지로 이동">D 다음사전</a>
                 <button type="button" onclick="app.closeModal('modal-dict')" class="w-7 h-7 rounded-full tb-sub text-xs font-bold">✕</button>
               </div>
             </div>
             <div class="p-3 rounded-xl tb-sub text-sm font-bold leading-relaxed">
-              ${ent?.ko ? esc(ent.ko) : (loading ? 'AI 문맥 사전에서 뜻을 불러오는 중...' : '내장 사전에 없는 어휘입니다. 우측 상단 [D 다음사전]을 누르거나 Gemini API 키 등록 시 자동 풀이됩니다.')}
+              ${ent?.ko ? esc(ent.ko) : (loading ? 'AI 문맥 사전에서 뜻을 불러오는 중...' : '오프라인 사전에 미등록된 어휘입니다. 우측 상단 [D 다음사전]을 누르면 해당 사전 페이지로 바로 이동합니다.')}
+              ${ent?.note ? `<div class="text-xs font-semibold text-[var(--ko-ink)] mt-1.5 pt-1.5 border-t border-[var(--line)]">${esc(ent.note)}</div>` : ''}
             </div>
             ${partsHtml}
-            ${ctx ? `<div class="text-xs text-[var(--muted)] leading-relaxed"><strong>문맥:</strong> ${esc(ctx)}</div>` : ''}
+            ${kanjiHtml}
+            ${exHtml}
+            ${ctx && !ent?.example ? `<div class="text-xs text-[var(--muted)] leading-relaxed"><strong>문맥:</strong> ${esc(ctx)}</div>` : ''}
             <div class="flex justify-end gap-2 pt-1">
-              <button type="button" onclick="app.quickToggleVocab('${esc(cleanW)}','${esc(rubySrc)}','${esc(ent?.ko || '')}','${lang}');app.closeModal('modal-dict')" class="tb-btn tb-btn-acc text-xs px-4">${saved ? '✓ 단어장에서 제거' : '+ 단어장에 저장'}</button>
+              <button type="button" onclick="app.quickToggleVocab('${esc(saveKey)}','${esc(rubySrc)}','${esc(ent?.ko || '')}','${lang}');app.closeModal('modal-dict')" class="tb-btn tb-btn-acc text-xs px-4">${saved ? '✓ 단어장에서 제거' : '+ 단어장에 저장'}</button>
             </div>
           </div>`;
       };
 
       document.getElementById('modal-dict')?.classList.remove('hidden');
-      if (entry) {
+      if (entry && entry.isExactFound) {
         drawSheet(entry, false);
         return;
       }
       if (!S.apiKey) {
-        drawSheet(null, false);
+        drawSheet(entry, false);
         return;
       }
-      drawSheet(null, true);
+      drawSheet(entry, true);
       try {
         const fetched = await fetchDictWithAI(cleanW, lang, ctx);
         if (fetched && fetched.ko) {
           S.customDict[cleanW] = fetched;
+          if (fetched.lemma && fetched.lemma !== cleanW) S.customDict[fetched.lemma] = fetched;
           saveState();
           pushFirebasePatch({ [`customDict/${encodeFbKey(cleanW)}`]: fetched });
-          drawSheet(fetched, false);
+          drawSheet(lookupOfflineDict(cleanW, lang, ctx, rubyHint) || fetched, false);
         } else {
-          drawSheet(null, false);
+          drawSheet(entry, false);
         }
       } catch (e) {
-        drawSheet(null, false);
+        drawSheet(entry, false);
       }
+    }
+
+    async function callGeminiJson(apiKey, parts) {
+      const models = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.0-flash'];
+      let lastErr = null;
+      for (const model of models) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey.trim())}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: { temperature: 0, responseMimeType: 'application/json' }
+            })
+          });
+          if (!res.ok) {
+            const errTxt = await res.text();
+            lastErr = new Error(`API 오류 (${res.status}): ${errTxt.slice(0, 120)}`);
+            if (res.status === 401 || res.status === 403) throw lastErr;
+            continue;
+          }
+          const data = await res.json();
+          let rawTxt = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+          rawTxt = rawTxt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+          return JSON.parse(rawTxt || '{}');
+        } catch (err) {
+          lastErr = err;
+          if (/401|403/.test(String(err.message))) throw err;
+        }
+      }
+      throw lastErr || new Error('AI 응답을 처리하지 못했습니다.');
     }
 
     async function fetchDictWithAI(word, lang, ctx) {
       const prompt = lang === 'ja'
         ? `일본어 어휘 "${word}"(문맥: "${ctx || word}")의 한국어 사전 정보를 JSON으로만 답하세요. 히라가나 전용 단어는 ruby를 비우고, 한자가 포함된 경우에만 "漢字[かんじ]" 형식으로 한자 부분에만 후리가나를 표기하세요. 형식: {"lemma":"기본형","ruby":"한자포함시만 표기","pos":"품사","ko":"핵심 한국어 뜻","parts":[{"w":"구성단어","ko":"뜻"}]}`
         : `영어 어휘 "${word}"(문맥: "${ctx || word}")의 한국어 사전 정보를 JSON으로만 답하세요. 형식: {"lemma":"원형","phon":"[발음기호]","pos":"품사","ko":"문맥에 맞는 핵심 한국어 뜻","parts":[{"w":"숙어일때만 기본단어","ko":"뜻"}]}`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(S.apiKey.trim())}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0, responseMimeType: 'application/json' }
-        })
-      });
-      if (!res.ok) throw new Error('API Error');
-      const data = await res.json();
-      const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-      const obj = JSON.parse(txt);
-      const out = { lang, pos: obj.pos || '', ko: obj.ko || '' };
+      const obj = await callGeminiJson(S.apiKey, [{ text: prompt }]);
+      const out = { lang, lemma: obj.lemma || word, pos: obj.pos || '', ko: obj.ko || '' };
       if (lang === 'en' && obj.phon) out.phon = obj.phon;
       if (lang === 'ja' && obj.ruby && hasKanji(obj.ruby)) out.ruby = cleanJaText(obj.ruby);
       if (Array.isArray(obj.parts) && obj.parts.length > 1) out.parts = obj.parts.slice(0, 4);
@@ -3174,85 +4176,139 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       };
       cvs.onpointermove = (e) => {
         if (!inkDrawing || e.pointerType === 'touch') return;
+        e.preventDefault();
         const rect = cvs.getBoundingClientRect();
         const pt = { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
-        if (S.tool === 'eraser') { eraseAt(pt, rect.width, rect.height); return; }
-        if (currentStroke) { currentStroke.pts.push(pt); redrawInk(currentStroke); }
+        if (S.tool === 'eraser') {
+          eraseAt(pt, rect.width, rect.height);
+          return;
+        }
+        if (!currentStroke) return;
+        currentStroke.pts.push(pt);
+        redrawInk(currentStroke);
       };
-      const finish = () => {
+      const finishInk = (e) => {
         if (!inkDrawing) return;
         inkDrawing = false;
-        if (currentStroke && currentStroke.pts.length > 1 && S.lessonId) {
+        try { if (e && e.pointerId != null) cvs.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (currentStroke && currentStroke.pts.length > 0 && S.lessonId) {
           if (!Array.isArray(S.inks[S.lessonId])) S.inks[S.lessonId] = [];
           S.inks[S.lessonId].push(currentStroke);
+          saveState();
+          pushFirebasePatch({ [`inks/${S.lessonId}`]: S.inks[S.lessonId] });
+        } else if (S.tool === 'eraser' && S.lessonId) {
+          saveState();
+          pushFirebasePatch({ [`inks/${S.lessonId}`]: S.inks[S.lessonId] || [] });
         }
         currentStroke = null;
-        saveState();
         redrawInk();
-        if (S.lessonId) pushFirebasePatch({ [`inks/${S.lessonId}`]: S.inks[S.lessonId] || [] });
       };
-      cvs.onpointerup = finish;
-      cvs.onpointercancel = finish;
+      cvs.onpointerup = finishInk;
+      cvs.onpointercancel = finishInk;
     }
 
-    function eraseAt(pt, w, h) {
+    function drawOneStroke(ctx, st, w, h, dpr) {
+      if (!st || !Array.isArray(st.pts) || !st.pts.length) return;
+      const lw = (Number(st.width) || 2.5) * dpr;
+      ctx.save();
+      ctx.globalAlpha = st.mode === 'hl' ? 0.36 : 1;
+      ctx.strokeStyle = st.color || '#8E5B34';
+      ctx.fillStyle = st.color || '#8E5B34';
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (st.pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(st.pts[0].x * w, st.pts[0].y * h, lw / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(st.pts[0].x * w, st.pts[0].y * h);
+        for (let i = 1; i < st.pts.length; i++) {
+          ctx.lineTo(st.pts[i].x * w, st.pts[i].y * h);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function redrawInk(activeStroke = null) {
+      const cvs = document.getElementById('main-ink');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      const list = (S.lessonId && Array.isArray(S.inks[S.lessonId])) ? S.inks[S.lessonId] : [];
+      for (const st of list) drawOneStroke(ctx, st, cvs.width, cvs.height, dpr);
+      if (activeStroke) drawOneStroke(ctx, activeStroke, cvs.width, cvs.height, dpr);
+    }
+
+    function eraseAt(pt, cssW, cssH) {
       if (!S.lessonId || !Array.isArray(S.inks[S.lessonId])) return;
+      const px = pt.x * cssW, py = pt.y * cssH;
+      const r2 = 18 * 18;
       const before = S.inks[S.lessonId].length;
       S.inks[S.lessonId] = S.inks[S.lessonId].filter(st =>
-        !st.pts.some(p => Math.hypot((p.x - pt.x) * w, (p.y - pt.y) * h) < 20)
+        !(st.pts || []).some(p => {
+          const dx = p.x * cssW - px, dy = p.y * cssH - py;
+          return dx * dx + dy * dy <= r2;
+        })
       );
       if (S.inks[S.lessonId].length !== before) redrawInk();
     }
 
-    function redrawInk(liveStroke = null) {
-      const cvs = document.getElementById('main-ink');
-      if (!cvs) return;
-      const ctx = cvs.getContext('2d');
-      const w = cvs.width, h = cvs.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      ctx.clearRect(0, 0, w, h);
-      const list = [...(S.inks[S.lessonId] || []), ...(liveStroke ? [liveStroke] : [])];
-      list.forEach(st => {
-        if (!st.pts || st.pts.length < 2) return;
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = st.color;
-        ctx.lineWidth = st.width * dpr;
-        ctx.globalAlpha = st.mode === 'hl' ? 0.34 : 0.95;
-        ctx.beginPath();
-        ctx.moveTo(st.pts[0].x * w, st.pts[0].y * h);
-        for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x * w, st.pts[i].y * h);
-        ctx.stroke();
-        ctx.restore();
-      });
-    }
-
-    // Deterministic AI Photo Textbook Conversion (temperature: 0 + seed: 42 + SHA-256 fingerprint cache)
-    async function compressImage(file) {
+    // Deterministic AI Photo Textbook Conversion (Memory-Safe ObjectURL + HEIC Fallback + Model Fallback)
+    function fileToRawInlineData(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 1600;
-            let { width, height } = img;
+          const str = String(reader.result || '');
+          const comma = str.indexOf(',');
+          const b64 = comma >= 0 ? str.slice(comma + 1) : str;
+          let mime = file.type;
+          if (!mime) {
+            mime = /\.heic$/i.test(file.name) ? 'image/heic' : (/\.heif$/i.test(file.name) ? 'image/heif' : 'image/jpeg');
+          }
+          resolve({ mimeType: mime, data: b64 });
+        };
+        reader.onerror = () => reject(new Error(`파일을 읽을 수 없습니다 (${file.name})`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function compressImage(file) {
+      return new Promise((resolve) => {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 1500;
+            let width = img.naturalWidth || img.width || 1200;
+            let height = img.naturalHeight || img.height || 1600;
             if (width > maxDim || height > maxDim) {
               const ratio = Math.min(maxDim / width, maxDim / height);
               width = Math.round(width * ratio);
               height = Math.round(height * ratio);
             }
             const c = document.createElement('canvas');
-            c.width = width; c.height = height;
+            c.width = width;
+            c.height = height;
             c.getContext('2d').drawImage(img, 0, 0, width, height);
             const dataUrl = c.toDataURL('image/jpeg', 0.84);
-            resolve(dataUrl.split(',')[1]);
-          };
-          img.onerror = reject;
-          img.src = reader.result;
+            URL.revokeObjectURL(objUrl);
+            resolve({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1] });
+          } catch (err) {
+            URL.revokeObjectURL(objUrl);
+            fileToRawInlineData(file).then(resolve);
+          }
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        img.onerror = () => {
+          // HEIC/HEIF on browsers without native canvas HEIC decoder -> pass directly to Gemini Vision
+          URL.revokeObjectURL(objUrl);
+          fileToRawInlineData(file).then(resolve);
+        };
+        img.src = objUrl;
       });
     }
 
@@ -3267,25 +4323,63 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return 'h' + (h >>> 0).toString(16);
     }
 
+    function renderPhotoPreviews() {
+      photoPreviewUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+      photoPreviewUrls = [];
+      const infoEl = document.getElementById('photo-file-info');
+      const clearBtn = document.getElementById('btn-clear-photos');
+      const listEl = document.getElementById('photo-preview-list');
+      if (!infoEl || !listEl) return;
+
+      if (!photoFiles.length) {
+        infoEl.textContent = '선택된 사진 없음';
+        clearBtn?.classList.add('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+      infoEl.textContent = `총 ${photoFiles.length}장 업로드 준비 완료`;
+      clearBtn?.classList.remove('hidden');
+      listEl.classList.remove('hidden');
+      listEl.innerHTML = photoFiles.map((f, idx) => {
+        const url = URL.createObjectURL(f);
+        photoPreviewUrls.push(url);
+        return `
+          <div class="photo-thumb">
+            <img src="${url}" alt="${esc(f.name)}" onerror="this.style.display='none'" />
+            <span class="absolute px-1.5 py-0.5 rounded text-[10px] font-black text-white" style="left:5px;top:5px;background:rgba(0,0,0,0.68)">${idx + 1}P</span>
+            <button type="button" onclick="app.removePhotoAt(${idx})" class="absolute w-6 h-6 rounded-full text-white text-xs font-black flex items-center justify-center" style="right:5px;top:5px;background:rgba(220,38,38,0.88)" title="삭제">✕</button>
+            <div class="absolute px-1.5 py-0.5 text-[10px] font-bold text-white truncate" style="left:0;right:0;bottom:0;background:rgba(0,0,0,0.58)">${esc(f.name)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function updatePhotoCourseUI() {
+      document.getElementById('photo-cid-en')?.classList.toggle('tb-btn-acc', photoTargetCourse === 'en');
+      document.getElementById('photo-cid-ja')?.classList.toggle('tb-btn-acc', photoTargetCourse === 'ja');
+    }
+
     async function runPhotoConvert() {
       const keyInp = document.getElementById('inp-photo-key');
       const key = (keyInp?.value || S.apiKey || '').trim();
-      if (!key) { toast('Gemini API 키를 먼저 입력해 주세요.'); return; }
-      if (!photoFiles.length) { toast('변환할 교재 사진을 선택해 주세요.'); return; }
+      if (!key) { toast('Gemini API 키를 먼저 입력해 주세요.'); keyInp?.focus(); return; }
+      if (!photoFiles.length) { toast('교재 사진을 1장 이상 선택해 주세요.'); return; }
       S.apiKey = key;
       saveState();
 
       const stEl = document.getElementById('photo-status');
       const btn = document.getElementById('btn-run-photo');
-      if (stEl) { stEl.classList.remove('hidden'); stEl.textContent = '사진 압축 및 지문 확인 중...'; }
+      if (stEl) { stEl.classList.remove('hidden'); stEl.textContent = `사진 ${photoFiles.length}장 최적화 처리 중...`; }
       if (btn) btn.disabled = true;
 
       try {
-        const cid = S.courseId || 'ja';
+        const cid = (S.lessonId && (photoMode === 'append' || photoMode === 'replace'))
+          ? (S.courseId || photoTargetCourse)
+          : photoTargetCourse;
         const lang = cid === 'ja' ? 'ja' : 'en';
-        const b64List = [];
-        for (const f of photoFiles) b64List.push(await compressImage(f));
-        const cacheKey = `ebs_ocr_cache_${cid}_${await hashStrings(b64List)}`;
+        const imgParts = [];
+        for (const f of photoFiles) imgParts.push(await compressImage(f));
+        const cacheKey = `ebs_ocr_cache_${cid}_${await hashStrings(imgParts.map(p => p.data))}`;
         let parsed = null;
         try {
           const cached = sessionStorage.getItem(cacheKey) || localStorage.getItem(cacheKey);
@@ -3321,22 +4415,8 @@ JSON 스키마:
     {"type":"quiz","title":"코너명","desc":"설명","items":[{"q":"1. <u>밑줄부분</u>이 있는 문제","ko":"해석(중복금지)","ansSent":"정답"}]}
   ]
 }`;
-          const parts = [{ text: sysPrompt }, ...b64List.map(data => ({ inlineData: { mimeType: 'image/jpeg', data } }))];
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: { temperature: 0, topK: 1, topP: 1, seed: 42, responseMimeType: 'application/json' }
-            })
-          });
-          if (!res.ok) {
-            const errTxt = await res.text();
-            throw new Error(`API 오류 (${res.status}): ${errTxt.slice(0, 120)}`);
-          }
-          const data = await res.json();
-          const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          parsed = JSON.parse(rawJson);
+          const parts = [{ text: sysPrompt }, ...imgParts.map(img => ({ inlineData: img }))];
+          parsed = await callGeminiJson(key, parts);
           try { sessionStorage.setItem(cacheKey, JSON.stringify(parsed)); } catch (e) {}
         }
 
@@ -3366,18 +4446,22 @@ JSON 스키마:
             sections: parsed.sections || []
           };
           S.lessons.push(targetLes);
+          S.tab = 'home';
           S.courseId = cid;
           S.lessonId = targetLes.id;
         }
 
         normalizeLessonStructure(targetLes);
         await enrichMissingKanjiWithAI();
+        rebuildLessonLexicon();
         saveState();
         await pushFirebasePatch({
           [`lessons/${targetLes.id}`]: targetLes,
           ...(S.customKanji && Object.keys(S.customKanji).length ? { customKanji: S.customKanji } : {}),
           apiKey: S.apiKey
         });
+        photoFiles = [];
+        renderPhotoPreviews();
         closeModal('modal-photo');
         render();
         toast('교재 변환 및 클라우드 동기화가 완료되었습니다!');
@@ -3502,7 +4586,7 @@ JSON 스키마:
         }
       }
       S.lessons.forEach(les => { if (normalizeLessonStructure(les)) changed = true; });
-      if (changed) { saveState(); render(); }
+      if (changed) { rebuildLessonLexicon(); saveState(); render(); }
       return changed;
     }
 
@@ -3570,16 +4654,28 @@ JSON 스키마:
       } catch (e) {}
     }
 
-    // Audio & Speech
-    function speak(text, lang) {
-      if (!window.speechSynthesis) { toast('이 브라우저는 음성 재생을 지원하지 않습니다.'); return; }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(plainWord(text));
-      u.lang = lang === 'ja' ? 'ja-JP' : 'en-US';
-      u.rate = 0.95;
-      window.speechSynthesis.speak(u);
+    // Safe Clipboard Helper (works inside preview iframes & mobile browsers without alert/prompt)
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
     }
 
+    // MP3 Audio Player Helpers
     const audRates = [0.8, 0.9, 1.0, 1.15, 1.3];
     let audRateIdx = 2;
     function fmtTime(sec) {
@@ -3727,7 +4823,6 @@ JSON 스키마:
         blanks.forEach(b => b.classList.toggle('open', anyClosed));
       },
       openDict,
-      speak,
       applyAllLessonsUpgrade: (show) => applyAllLessonsUpgrade(show),
       quickToggleVocab(word, ruby, mean, lang) {
         const p = plainWord(word);
@@ -3736,16 +4831,17 @@ JSON 스키마:
           S.vocab.splice(idx, 1);
           toast('단어장에서 제거했습니다.');
         } else {
-          S.vocab.unshift({ word: p, ruby: hasKanji(ruby) ? cleanJaText(ruby) : '', mean: mean || CORE_DICT[p]?.ko || '', lang, addedAt: Date.now() });
+          S.vocab.unshift({ word: p, ruby: hasKanji(ruby) ? cleanJaText(ruby) : '', mean: mean || CORE_DICT[p]?.ko || LESSON_LEXICON[p]?.ko || '', lang, addedAt: Date.now() });
           toast('단어장에 저장했습니다.');
         }
+        rebuildLessonLexicon();
         saveState();
         pushFirebasePatch({ vocab: S.vocab });
         render();
       },
       removeVocab(word) {
         S.vocab = S.vocab.filter(v => plainWord(v.word).toLowerCase() !== plainWord(word).toLowerCase());
-        saveState(); pushFirebasePatch({ vocab: S.vocab }); render();
+        rebuildLessonLexicon(); saveState(); pushFirebasePatch({ vocab: S.vocab }); render();
       },
       setVocabFilter(f) { S.vocabFilter = f; render(); },
       onDictSearch(v) {
@@ -3791,9 +4887,14 @@ JSON 스키마:
       openPhotoModal(defaultMode = 'new') {
         photoFiles = [];
         photoMode = S.lessonId ? defaultMode : 'new';
+        photoTargetCourse = S.courseId || 'ja';
+        const fileInp = document.getElementById('inp-photo-files');
+        if (fileInp) fileInp.value = '';
         document.getElementById('inp-photo-key').value = S.apiKey || '';
-        document.getElementById('photo-file-info').textContent = '선택된 사진 없음';
         document.getElementById('photo-status')?.classList.add('hidden');
+        document.getElementById('photo-course-wrap')?.classList.toggle('hidden', !!(S.lessonId && photoMode !== 'new'));
+        updatePhotoCourseUI();
+        renderPhotoPreviews();
         const wrap = document.getElementById('photo-mode-wrap');
         if (wrap) {
           wrap.classList.toggle('hidden', !S.lessonId);
@@ -3801,12 +4902,35 @@ JSON 스키마:
         }
         document.getElementById('modal-photo')?.classList.remove('hidden');
       },
-      setPhotoMode(m) { photoMode = m; },
+      setPhotoCourse(cid) {
+        photoTargetCourse = cid;
+        updatePhotoCourseUI();
+      },
+      setPhotoMode(m) {
+        photoMode = m;
+        document.getElementById('photo-course-wrap')?.classList.toggle('hidden', !!(S.lessonId && photoMode !== 'new'));
+      },
       handlePhotoFiles(inp) {
-        photoFiles = Array.from(inp.files || []);
-        document.getElementById('photo-file-info').textContent = photoFiles.length
-          ? `${photoFiles.length}장 선택됨 (${photoFiles.map(f => f.name).join(', ')})`
-          : '선택된 사진 없음';
+        const picked = Array.from(inp.files || []);
+        if (picked.length) {
+          const existingKeys = new Set(photoFiles.map(f => `${f.name}_${f.size}_${f.lastModified}`));
+          picked.forEach(f => {
+            const k = `${f.name}_${f.size}_${f.lastModified}`;
+            if (!existingKeys.has(k)) { photoFiles.push(f); existingKeys.add(k); }
+          });
+        }
+        inp.value = '';
+        renderPhotoPreviews();
+      },
+      removePhotoAt(idx) {
+        photoFiles.splice(idx, 1);
+        renderPhotoPreviews();
+      },
+      clearPhotoFiles() {
+        photoFiles = [];
+        const fileInp = document.getElementById('inp-photo-files');
+        if (fileInp) fileInp.value = '';
+        renderPhotoPreviews();
       },
       runPhotoConvert,
       toggleKeyVis(id, btn) {
@@ -3832,7 +4956,9 @@ JSON 스키마:
           les.title = document.getElementById('ed-title').value.trim();
           les.sub = document.getElementById('ed-sub').value.trim();
           les.sections = JSON.parse(document.getElementById('ed-json').value);
+          normalizeLessonStructure(les);
           les.updatedAt = Date.now();
+          rebuildLessonLexicon();
           saveState();
           pushFirebasePatch({ [`lessons/${les.id}`]: les });
           closeModal('modal-edit');
@@ -3895,17 +5021,21 @@ JSON 스키마:
         if (navigator.share) {
           try { await navigator.share({ title: 'EBS 오디오 어학당 동기화 링크', url: shareUrl }); return; } catch (e) {}
         }
-        try {
-          await navigator.clipboard.writeText(shareUrl);
+        if (await copyTextSafe(shareUrl)) {
           toast('동기화 연결 링크가 복사되었습니다! 다른 기기에서 열어 주세요.');
-        } catch (e) {
-          prompt('아래 링크를 복사해 다른 기기에서 열어 주세요:', shareUrl);
+        } else {
+          const inp = document.getElementById('inp-sync-db');
+          if (inp) { inp.value = shareUrl; inp.select(); }
+          toast('입력창에 표시된 링크를 복사해 다른 기기에서 열어 주세요.');
         }
       },
       async copyFirebaseRules() {
         const rules = `{\n  "rules": {\n    ".read": true,\n    ".write": true\n  }\n}`;
-        try { await navigator.clipboard.writeText(rules); toast('규칙 코드가 복사되었습니다. Firebase Rules 탭에 붙여넣고 게시해 주세요.'); }
-        catch (e) { prompt('아래 규칙을 복사하세요:', rules); }
+        if (await copyTextSafe(rules)) {
+          toast('규칙 코드가 복사되었습니다. Firebase Rules 탭에 붙여넣고 게시해 주세요.');
+        } else {
+          toast('클립보드 복사가 제한된 환경입니다.');
+        }
       },
       syncNow: (push, show) => syncNow(push, show),
       downloadHtmlFile() {
@@ -3937,6 +5067,8 @@ JSON 스키마:
           try {
             const data = JSON.parse(r.result);
             S = { ...defaultState(), ...data };
+            S.lessons.forEach(les => normalizeLessonStructure(les));
+            rebuildLessonLexicon();
             saveState(); applyThemeAndTypo(); render();
             if (S.firebaseUrl) await syncNow(true, false);
             closeModal('modal-settings');
@@ -3944,22 +5076,40 @@ JSON 스키마:
           } catch (e) { toast('유효하지 않은 백업 파일입니다.'); }
         };
         r.readAsText(f);
+        inp.value = '';
       },
       resetAllData() {
         localStorage.removeItem(STORAGE_KEY);
         S = defaultState();
+        rebuildLessonLexicon();
         saveState(); applyThemeAndTypo(); render();
         closeModal('modal-settings');
         toast('기본 교재 데이터로 초기화되었습니다.');
       }
     };
 
+    // Drag & Drop support on Photo Drop Zone
+    const dropZone = document.getElementById('photo-drop-zone');
+    if (dropZone) {
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.opacity = '0.8'; });
+      dropZone.addEventListener('dragleave', () => { dropZone.style.opacity = '1'; });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.style.opacity = '1';
+        const files = Array.from(e.dataTransfer?.files || []).filter(f => /^image\/|\.(heic|heif)$/i.test(f.type || f.name));
+        if (files.length) {
+          photoFiles.push(...files);
+          renderPhotoPreviews();
+        }
+      });
+    }
+
     // Boot Application Immediately
     loadState();
     applyThemeAndTypo();
     bindAudioEvents();
     render();
-    enrichMissingKanjiWithAI().then(updated => { if (updated) render(); });
+    enrichMissingKanjiWithAI().then(updated => { if (updated) { rebuildLessonLexicon(); render(); } });
     updateSyncIndicator(S.firebaseUrl ? 'ok' : 'warn');
     if (S.firebaseUrl) {
       syncNow(false, false);
