@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" style="--fs-base: 20px; --lh-base: 1.75; --ls-base: 0em; --ff-ko: &quot;Noto Sans KR&quot;, -apple-system, BlinkMacSystemFont, &quot;Apple SD Gothic Neo&quot;, sans-serif; --ff-ja: &quot;Noto Sans JP&quot;, &quot;Hiragino Sans&quot;, &quot;Yu Gothic&quot;, sans-serif; --ff-en: &quot;Inter&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif; --hdr-h: 94px;"><head><script data-bard-client-injected="true">
+<html lang="ko" style="--fs-base: 20px; --lh-base: 1.75; --ls-base: 0em; --ff-ko: &quot;Noto Sans KR&quot;, -apple-system, BlinkMacSystemFont, &quot;Apple SD Gothic Neo&quot;, sans-serif; --ff-ja: &quot;Noto Sans JP&quot;, &quot;Hiragino Sans&quot;, &quot;Yu Gothic&quot;, sans-serif; --ff-en: &quot;Inter&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif; --hdr-h: 49px;"><head><script data-bard-client-injected="true">
   document.addEventListener('input', (event) => {
     if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
       const clonedDoc = document.cloneNode(true);
@@ -881,22 +881,45 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     /* Proportional Reader Typography */
     .rd-body { font-size: var(--fs-base); line-height: var(--lh-base); letter-spacing: var(--ls-base); }
-    .rd-expr { font-size: calc(var(--fs-base) * 0.96); line-height: max(1.10, calc(var(--lh-base) * 0.88)); letter-spacing: var(--ls-base); font-weight: 800; color: var(--ink); }
-    .rd-mean { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 0.86); line-height: max(1.10, calc(var(--lh-base) * 0.90)); letter-spacing: var(--ls-base); font-weight: 700; color: var(--ink); word-break: keep-all; }
-    .rd-def { font-size: calc(var(--fs-base) * 0.84); line-height: max(1.10, calc(var(--lh-base) * 0.90)); letter-spacing: var(--ls-base); color: var(--ko-ink); }
-    .rd-ex { font-size: calc(var(--fs-base) * 0.88); line-height: max(1.10, calc(var(--lh-base) * 0.92)); letter-spacing: var(--ls-base); color: var(--ink); }
-    .rd-ko { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 0.82); line-height: max(1.10, calc(var(--lh-base) * 0.90)); letter-spacing: var(--ls-base); color: var(--ko-ink); word-break: keep-all; }
-    .rd-title { font-size: calc(var(--fs-base) * 1.22); line-height: max(1.14, calc(var(--lh-base) * 0.86)); font-weight: 800; }
-    .rd-quiz { font-size: calc(var(--fs-base) * 0.90); line-height: max(1.12, calc(var(--lh-base) * 0.92)); letter-spacing: var(--ls-base); font-weight: 700; color: var(--ink); }
+    .rd-kicker { font-size: calc(var(--fs-base) * 0.74); line-height: 1.35; font-weight: 800; color: var(--acc); letter-spacing: 0.01em; }
+    .rd-title { font-size: calc(var(--fs-base) * 1.48); line-height: max(1.26, calc(var(--lh-base) * 0.88)); font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+    .rd-title:has(ruby) { line-height: max(1.50, calc(var(--lh-base) * 0.96)); }
+    .rd-sub { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 0.84); line-height: 1.45; font-weight: 600; color: var(--muted); word-break: keep-all; }
+    .rd-expr { font-size: calc(var(--fs-base) * 1.28); line-height: max(1.32, calc(var(--lh-base) * 0.92)); letter-spacing: var(--ls-base); font-weight: 900; color: var(--ink); }
+    .rd-expr:has(ruby) { line-height: max(1.54, calc(var(--lh-base) * 1.00)); }
+    .rd-mean { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 1.04); line-height: max(1.28, calc(var(--lh-base) * 0.90)); letter-spacing: var(--ls-base); font-weight: 800; color: var(--ink); word-break: keep-all; }
+    .rd-def { font-size: calc(var(--fs-base) * 0.90); line-height: max(1.42, calc(var(--lh-base) * 0.94)); letter-spacing: var(--ls-base); color: var(--ko-ink); }
+    .rd-ex { font-size: calc(var(--fs-base) * 0.96); line-height: max(1.34, calc(var(--lh-base) * 0.94)); letter-spacing: var(--ls-base); color: var(--ink); }
+    .rd-ko { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 0.82); line-height: max(1.34, calc(var(--lh-base) * 0.90)); letter-spacing: var(--ls-base); color: var(--ko-ink); word-break: keep-all; }
+    .rd-quiz { font-size: calc(var(--fs-base) * 0.96); line-height: max(1.36, calc(var(--lh-base) * 0.94)); letter-spacing: var(--ls-base); font-weight: 700; color: var(--ink); }
+    .tip-head { font-size: calc(var(--fs-base) * 1.20); line-height: 1.38; font-weight: 900; color: var(--acc); }
+    .tb-big { font-size: 1.24em; font-weight: 900; line-height: 1.28; }
+    .tb-small { font-size: 0.82em; font-weight: 600; opacity: 0.90; line-height: 1.38; }
+    .rd-title .tb-big { font-size: 1.16em; }
+    .rd-title .tb-small { font-size: 0.72em; font-weight: 700; opacity: 0.88; }
     .lang-ko { font-family: var(--ff-ko); }
-    .lang-ja { font-family: var(--ff-ja), var(--ff-ko); word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+    .lang-ja { font-family: var(--ff-ja), var(--ff-ko); word-break: normal; line-break: strict; overflow-wrap: break-word; }
     .lang-en { font-family: var(--ff-en), var(--ff-ko); word-break: normal; overflow-wrap: break-word; }
 
-    /* Clean Kanji-only Furigana */
-    ruby { font-family: var(--ff-ja), var(--ff-ko); ruby-align: center; ruby-position: over; line-height: 1; vertical-align: baseline; }
+    /* Clean Kanji-only Furigana (Strictly Over Kanji across iOS Safari, iPadOS & Android) */
+    ruby {
+      display: ruby;
+      font-family: var(--ff-ja), var(--ff-ko);
+      ruby-align: center;
+      ruby-position: over;
+      -webkit-ruby-position: before;
+      vertical-align: baseline;
+    }
     ruby rt {
-      font-family: var(--ff-ja), var(--ff-ko); font-size: 0.52em; font-weight: 600; line-height: 1;
-      color: var(--acc); letter-spacing: 0; user-select: none; -webkit-user-select: none; transform: translateY(1px);
+      display: ruby-text;
+      font-family: var(--ff-ja), var(--ff-ko);
+      font-size: 0.52em;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--acc);
+      letter-spacing: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
     body.hide-furi #lesson-wrap ruby rt { visibility: hidden; }
 
@@ -930,6 +953,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       border: 1px solid var(--line); background: var(--sub); aspect-ratio: 3 / 4;
     }
     .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tip-callout {
+      border-radius: 15px; padding: 14px 16px;
+      background: var(--sub); border-left: 4px solid var(--acc);
+    }
+    .tb-table-wrap { width: 100%; overflow-x: auto; border-radius: 13px; border: 1px solid var(--line); }
+    .tb-table { width: 100%; border-collapse: collapse; font-size: calc(var(--fs-base) * 0.86); line-height: 1.48; }
+    .tb-table th { background: var(--acc-soft); color: var(--acc); font-weight: 800; text-align: left; padding: 8px 10px; border-bottom: 1.5px solid var(--line); }
+    .tb-table td { padding: 8px 10px; border-top: 1px solid var(--line); background: var(--card); vertical-align: top; }
 
     /* Daum Dictionary Quick Badge */
     .daum-btn {
@@ -947,24 +978,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       background: var(--acc-soft); border: 1.5px solid var(--acc); margin-bottom: 14px;
     }
     .kanji-tile {
-      position: relative; width: 78px; height: 78px; border-radius: 16px;
+      position: relative; width: 84px; height: 84px; border-radius: 16px;
       background: var(--card); border: 2px solid var(--acc);
       box-shadow: 0 3px 10px rgba(0,0,0,0.06);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
     }
     .kanji-tile::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); opacity: 0.75; }
     .kanji-tile::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--line); opacity: 0.75; }
-    .kanji-char { position: relative; z-index: 1; font-size: calc(var(--fs-base) * 2.35); line-height: 1; font-weight: 800; color: var(--ink); }
-    .kanji-badge { display: inline-flex; align-items: center; padding: 2.5px 8.5px; border-radius: 6px; background: var(--acc); color: var(--acc-ink); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
-    .kanji-ko-title { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 0.90); font-weight: 800; color: var(--ink); word-break: keep-all; }
-    .kanji-read-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3.5px 9px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: calc(var(--fs-base) * 0.72); font-weight: 700; }
+    .kanji-char { position: relative; z-index: 1; font-size: calc(var(--fs-base) * 2.55); line-height: 1; font-weight: 900; color: var(--ink); }
+    .kanji-badge { display: inline-flex; align-items: center; padding: 2.5px 8.5px; border-radius: 6px; background: var(--acc); color: var(--acc-ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .kanji-ko-title { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 1.08); font-weight: 900; color: var(--ink); word-break: keep-all; }
+    .kanji-read-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3.5px 9px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: calc(var(--fs-base) * 0.76); font-weight: 700; }
 
     /* Highlighted Expression in 口に馴染ませる (Not a quiz blank) & Textbook Underline */
     .drill-em {
       display: inline;
+      font-size: 1.08em;
       background: var(--acc-soft);
       color: var(--acc);
-      font-weight: 800;
+      font-weight: 900;
       padding: 1px 6px;
       margin: 0 1px;
       border-bottom: 2.5px solid var(--acc);
@@ -972,7 +1004,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
-    .drill-em .tb-w { color: var(--acc); font-weight: 800; }
+    .drill-em .tb-w { color: var(--acc); font-weight: 900; }
     .tb-ul {
       text-decoration: underline;
       text-decoration-thickness: 2.2px;
@@ -981,37 +1013,42 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       font-weight: 800;
     }
 
-    /* Multi-Column Vocabulary Summary Grid (iPhone: 2 cols, Galaxy Tab/iPad: 3 cols) */
+    /* Multi-Column Vocabulary Box (Auto-expands wider phrases so words don't wrap into narrow 2-line boxes) */
     .notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 309px) { .notes-grid { grid-template-columns: minmax(0, 1fr); } }
-    @media (min-width: 580px) { .notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
-    .notes-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 9px 10px; border-radius: 13px; background: var(--sub); }
-    .notes-item:has(ruby) { padding-top: 11px; }
-    .notes-word { font-size: calc(var(--fs-base) * 0.86); line-height: 1.35; font-weight: 800; color: var(--ink); overflow-wrap: break-word; }
-    .notes-word:has(ruby) { line-height: 1.62; }
-    .notes-mean { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 0.76); line-height: max(1.16, calc(var(--lh-base) * 0.82)); font-weight: 600; color: var(--ko-ink); word-break: keep-all; }
+    @media (max-width: 330px) { .notes-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 600px) { .notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
+    .notes-item { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 9px 12px; border-radius: 13px; background: var(--sub); }
+    .notes-item.is-wide { grid-column: 1 / -1; }
+    @media (min-width: 600px) { .notes-item.is-wide { grid-column: span 2; } }
+    .notes-item.is-full { grid-column: 1 / -1; }
+    .notes-word { font-size: calc(var(--fs-base) * 0.95); line-height: 1.42; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+    /* Native ruby preserved; invisible inline strut keeps base characters aligned across furigana & non-furigana items */
+    .notes-word.lang-ja { line-height: 1.82; }
+    .notes-word.lang-ja::before { content: ''; display: inline-block; width: 0; height: 1.22em; vertical-align: baseline; }
+    .notes-mean { font-family: var(--ff-ko); font-size: calc(var(--fs-base) * 0.80); line-height: 1.35; font-weight: 600; color: var(--ko-ink); word-break: keep-all; }
     .notes-add-btn {
-      width: 22px; height: 22px; border-radius: 7px; background: var(--card); border: 1px solid var(--line);
+      width: 24px; height: 24px; border-radius: 7px; background: var(--card); border: 1px solid var(--line);
       color: var(--acc); font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .notes-add-btn.saved { background: var(--acc-soft); border-color: var(--acc); font-size: 11px; }
 
-    /* Section Header & Expression Pentagon */
-    .tb-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 14px; }
-    .tb-sec-pill { background: var(--ink); color: var(--card); font-size: 12.5px; font-weight: 800; line-height: 1.35; padding: 4px 11px; border-radius: 8px 8px 2px 2px; }
-    .tb-pent { display: inline-block; vertical-align: baseline; background: var(--acc-soft); color: var(--acc); font-weight: 800; padding: 3px 10px 3px 9px; border-left: 3.5px solid var(--acc); border-radius: 4px 10px 10px 4px; }
-    .tb-pent:has(ruby) { padding-top: 8px; }
-    .art-row { padding: 11px 2px; border-bottom: 1px dashed var(--line); }
-    .art-row:last-child { border-bottom: none; padding-bottom: 4px; }
-
-    /* Dialogue Rows */
-    .dlg-row { display: flex; flex-direction: column; gap: 4px; padding: 11px 2px; border-bottom: 1px dashed var(--line); }
-    .dlg-row:last-child { border-bottom: none; padding-bottom: 4px; }
-    .dlg-spk { display: inline-flex; align-items: baseline; gap: 6px; font-size: var(--fs-base); line-height: var(--lh-base); font-weight: 800; color: var(--acc); }
-    .dlg-spk::before { content: ''; width: 0.34em; height: 0.34em; border-radius: 999px; background: var(--acc); flex-shrink: 0; transform: translateY(-0.2em); }
+    /* Section Header & Wide Expression Banner */
+    .tb-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; border-bottom: 2px solid var(--ink); padding-bottom: 7px; margin-bottom: 14px; }
+    .tb-sec-pill { background: var(--ink); color: var(--card); font-size: calc(var(--fs-base) * 0.76); font-weight: 800; line-height: 1.35; padding: 3.5px 10px; border-radius: 8px 8px 2px 2px; }
+    .tb-sec-title { font-size: calc(var(--fs-base) * 1.20); font-weight: 900; line-height: 1.28; color: var(--ink); letter-spacing: -0.015em; }
+    .tb-sec-desc { font-size: calc(var(--fs-base) * 0.74); font-weight: 600; line-height: 1.38; color: var(--muted); }
+    .tb-pent { display: block; flex: 1 1 auto; min-width: 0; background: var(--acc-soft); color: var(--acc); font-weight: 900; padding: 6px 13px 6px 12px; border-left: 4px solid var(--acc); border-radius: 5px 12px 12px 5px; }
+    .tb-pent:has(ruby) { padding-top: 10px; }
+    .dlg-row { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .dlg-row:first-child { padding-top: 0; }
+    .dlg-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .dlg-spk { font-size: calc(var(--fs-base) * 0.84); font-weight: 900; color: var(--acc); line-height: 1.35; white-space: nowrap; }
+    .art-row { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .art-row:first-child { padding-top: 0; }
+    .art-row:last-child { border-bottom: none; padding-bottom: 0; }
     @media (min-width: 640px) {
       .dlg-row { flex-direction: row; align-items: baseline; gap: 14px; }
-      .dlg-spk { min-width: 96px; max-width: 160px; flex-shrink: 0; }
+      .dlg-spk { min-width: 3.6rem; flex-shrink: 0; }
     }
 
     /* Interactive Words & Quiz Blanks */
@@ -1056,7 +1093,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .sync-dot.warn { background: #EA580C; }
     .daum-phon { font-family: 'Inter', -apple-system, sans-serif; font-weight: 600; color: var(--acc); }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.left-1\/2{left:50%}.top-full{top:100%}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-\[92vw\]{max-width:92vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3\.5{gap:0.875rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.border-transparent{border-color:transparent}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.p-0\.5{padding:0.125rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-24{padding-bottom:6rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ko-ink\)\]{color:var(--ko-ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[\#8E5B34\]{accent-color:#8E5B34}.opacity-80{opacity:0.8}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (min-width: 640px){.sm\:p-5{padding:1.25rem}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.left-1\/2{left:50%}.top-full{top:100%}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-\[92vw\]{max-width:92vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-2\.5{gap:0.625rem}.gap-x-2\.5{column-gap:0.625rem}.gap-y-0\.5{row-gap:0.125rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.border-transparent{border-color:transparent}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.p-0\.5{padding:0.125rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-24{padding-bottom:6rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-2\.5{padding-top:0.625rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ko-ink\)\]{color:var(--ko-ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[\#8E5B34\]{accent-color:#8E5B34}.opacity-80{opacity:0.8}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (min-width: 640px){.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}}</style></head>
 <body>
   <!-- Top App Navigation Header -->
   <header id="top-header" class="border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur">
@@ -1080,7 +1117,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
 
     <!-- Lesson Sticky Tool & Typography Sub-Bar -->
-    <div id="lesson-bar" class="border-t border-[var(--line)] bg-[var(--card)]/95">
+    <div id="lesson-bar" class="border-t border-[var(--line)] bg-[var(--card)]/95 hidden">
       <div class="max-w-3xl mx-auto px-2 py-1.5 flex items-center justify-between gap-1 relative">
         <button onclick="app.backToCourse()" class="tb-btn px-2 py-1.5 text-xs shrink-0">← 목록</button>
         <div class="flex items-center gap-0.5 bg-[var(--sub)] p-0.5 rounded-xl">
@@ -1139,7 +1176,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <main id="app-main" class="max-w-3xl mx-auto px-3.5 py-4 pb-24"></main>
 
   <!-- Toast Notification -->
-  <div id="toast-msg" class="hidden fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-extrabold shadow-xl" style="bottom:22px;background:var(--ink);color:var(--card)"></div>
+  <div id="toast-msg" class="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-extrabold shadow-xl hidden" style="bottom:22px;background:var(--ink);color:var(--card)">전체 2개 회차에 새 교재 구성이 일괄 적용되었습니다!</div>
 
   <!-- Dictionary Bottom Sheet -->
   <div id="modal-dict" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-dict')">
@@ -1223,27 +1260,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <h3 id="photo-modal-title" class="font-extrabold text-base">교재 사진 AI 변환 추가</h3>
         <button onclick="app.closeModal('modal-photo')" class="w-7 h-7 rounded-full tb-sub text-xs font-bold">✕</button>
       </div>
-      <p class="text-xs text-[var(--muted)] leading-relaxed">교재 사진의 <strong>단원 배지·제목·오늘의 한자·입에 익히기 강조·밑줄 문제·페이지별 단어</strong>를 원문 구성 그대로 변환합니다.</p>
+      <p class="text-xs text-[var(--muted)] leading-relaxed">두 쪽이 한 장으로 묶인 사진도 <strong>좌·우 페이지를 자동 분리</strong>하며, <strong>회차 시작 전 페이지나 마지막 다음 페이지 등 불필요한 페이지는 자동으로 걸러내고</strong> 교재의 큰 글씨·작은 글씨와 실제 구성을 원문 그대로 반영합니다.</p>
       <div id="photo-course-wrap" class="space-y-1">
         <div class="text-xs font-bold text-[var(--muted)]">추가할 교재 선택</div>
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" id="photo-cid-en" onclick="app.setPhotoCourse('en')" class="tb-btn py-2 text-xs">🎙️ POWER ENGLISH</button>
-          <button type="button" id="photo-cid-ja" onclick="app.setPhotoCourse('ja')" class="tb-btn py-2 text-xs">あ 타노시이 일본어</button>
+          <button type="button" id="photo-cid-ja" onclick="app.setPhotoCourse('ja')" class="tb-btn py-2 text-xs tb-btn-acc">あ 타노시이 일본어</button>
         </div>
       </div>
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
-          <label class="block text-xs font-bold text-[var(--muted)]">Gemini API 키 (동기화 기기 자동 공유)</label>
+          <label class="block text-xs font-bold text-[var(--muted)]">Gemini API 키 (AQ. · AIza 모두 지원 / 기기 자동 공유)</label>
           <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-[var(--acc)] underline">무료 키 발급 ↗</a>
         </div>
         <div class="flex items-center gap-1.5">
-          <input id="inp-photo-key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza... 키 입력" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-mono">
-          <button type="button" onclick="app.toggleKeyVis('inp-photo-key',this)" class="tb-btn px-2.5 py-2 text-[11px]">표시</button>
+          <input id="inp-photo-key" type="password" autocomplete="off" spellcheck="false" placeholder="AQ. 또는 AIza... 키 입력" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] text-xs font-mono">
+          <button type="button" onclick="app.toggleKeyVis('inp-photo-key',this)" class="tb-btn px-2 py-2 text-[11px]">표시</button>
+          <button type="button" onclick="app.testApiKey('inp-photo-key')" class="tb-btn px-2 py-2 text-[11px] text-[var(--acc)]">키 확인</button>
         </div>
       </div>
       <div>
         <div id="photo-drop-zone" class="file-drop-zone">
-          <input id="inp-photo-files" type="file" accept="image/*,.heic,.heif" multiple="" onchange="app.handlePhotoFiles(this)">
+          <input id="inp-photo-files" type="file" accept="image/*" multiple="" onchange="app.handlePhotoFiles(this)">
           <div class="space-y-1 select-none" style="pointer-events:none">
             <div class="text-xs font-extrabold text-[var(--acc)]">📷 여기를 터치하여 교재 사진 업로드</div>
             <div class="text-[11px] font-semibold text-[var(--muted)]">페이지 순서대로 여러 장 선택 · 추가 선택 가능</div>
@@ -1303,10 +1341,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
       <div class="space-y-2.5 text-xs font-bold">
         <div>
-          <label class="text-[var(--muted)]">Gemini API Key</label>
+          <label class="text-[var(--muted)]">Gemini API Key (AQ. · AIza 지원)</label>
           <div class="flex items-center gap-1.5 mt-1">
-            <input id="set-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] font-mono">
-            <button type="button" onclick="app.toggleKeyVis('set-api-key',this)" class="tb-btn px-2.5 py-2 text-[11px]">표시</button>
+            <input id="set-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="AQ. 또는 AIza..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--sub)] font-mono">
+            <button type="button" onclick="app.toggleKeyVis('set-api-key',this)" class="tb-btn px-2 py-2 text-[11px]">표시</button>
+            <button type="button" onclick="app.testApiKey('set-api-key')" class="tb-btn px-2 py-2 text-[11px] text-[var(--acc)]">키 확인</button>
           </div>
         </div>
         <div>
@@ -2385,8 +2424,8 @@ worry|동사·명사|걱정하다; 걱정
         sections: [
           {
             type: 'dialogue',
-            title: '今日の会話',
-            desc: '계절 과일과 식감 표현에 유의하며 읽어 봅시다.',
+            title: '',
+            desc: '',
             lines: [
               { spk: 'ミナ', text: 'この桃[もも]、すごくみずみずしくて甘[あま]いですね！皮[かわ]ごと丸[まる]かじりしてもいいですか？', ko: '이 복숭아 정말 과즙이 풍부하고 달콤하네요! 껍질째 통째로 베어 먹어도 되나요?' },
               { spk: '健太[けんた]', text: 'もちろん。食[た]べる直前[ちょくぜん]に氷水[こおりみず]でさっと冷[ひ]やすのがおいしく食[た]べるコツだよ。', ko: '물론이지. 먹기 직전에 얼음물에 살짝 식히는 게 맛있게 먹는 비결이야.' }
@@ -2394,7 +2433,7 @@ worry|동사·명사|걱정하다; 걱정
           },
           {
             type: 'notes',
-            title: '단어',
+            title: '',
             _pagePlaced: true,
             items: [
               { word: 'みずみずしい', mean: '싱그럽다, 과즙이 풍부하다' },
@@ -2424,7 +2463,7 @@ worry|동사·명사|걱정하다; 걱정
           },
           {
             type: 'notes',
-            title: '단어',
+            title: '',
             _pagePlaced: true,
             items: [
               { word: '煮込[にこ]む', mean: '푹 삶다' },
@@ -2462,7 +2501,7 @@ worry|동사·명사|걱정하다; 걱정
           },
           {
             type: 'notes',
-            title: '단어',
+            title: '',
             _pagePlaced: true,
             items: [
               { word: '採[と]れたて', mean: '갓 수확함' }
@@ -2477,13 +2516,35 @@ worry|동사·명사|걱정하다; 걱정
     const hasKanji = str => /[\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]/.test(str || '');
     const isPureKana = str => /^[\u3040-\u309F\u30A0-\u30FFー・\s]+$/.test((str || '').trim());
     const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const escBr = s => esc(s).replace(/\r?\n/g, '<br />');
+    function renderKoFormatted(s) {
+      if (!s) return '';
+      const str = String(s);
+      if (!/<(?:big|small)>|\*\*/i.test(str)) return escBr(str);
+      const re = /<big>([\s\S]*?)<\/big>|<small>([\s\S]*?)<\/small>|\*\*([^*]+?)\*\*/gi;
+      let out = '', last = 0, m;
+      while ((m = re.exec(str)) !== null) {
+        if (m.index > last) out += escBr(str.slice(last, m.index));
+        if (m[1] !== undefined) out += `<span class="tb-big">${renderKoFormatted(m[1])}</span>`;
+        else if (m[2] !== undefined) out += `<span class="tb-small">${renderKoFormatted(m[2])}</span>`;
+        else out += `<strong class="font-extrabold text-[var(--ink)]">${renderKoFormatted(m[3])}</strong>`;
+        last = re.lastIndex;
+      }
+      if (last < str.length) out += escBr(str.slice(last));
+      return out;
+    }
 
-    // Fix known OCR ruby typos & strip duplicate trailing full-kana reading brackets e.g. "食べる[たべる]... [たべるちょくぜん...]"
+    // Fix known OCR ruby typos, merge displaced under-kanji furigana, & strip duplicate trailing reading brackets
     function cleanJaText(raw) {
       if (!raw) return '';
       let s = String(raw)
         .replace(/外国人\[(がいこくひと)\]/g, '外国人[がいこくじん]')
-        .replace(/<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g, '$1[$2]');
+        .replace(/<ruby[^>]*>([\s\S]*?)<rt[^>]*>([\s\S]*?)<\/rt>(?:<rp>[\s\S]*?<\/rp>)?<\/ruby>/gi, (_, b, r) =>
+          b.replace(/<rp>[\s\S]*?<\/rp>/gi, '').trim() + '[' + r.trim() + ']'
+        )
+        .replace(/([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]+)［([\u3041-\u309Fー]+)］/g, '$1[$2]')
+        .replace(/([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]+)[ \t]*\r?\n[ \t]*[\[［（(]([\u3041-\u309Fー]+)[\]］)）]/g, '$1[$2]')
+        .replace(/^([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]+)[ \t]*\r?\n[ \t]*([\u3041-\u309Fー]{1,12})$/g, '$1[$2]');
       // Convert parenthetical furigana right after kanji: 漢字(かんじ) -> 漢字[かんじ] (only when inside parens is pure hiragana)
       s = s.replace(/([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]+)[（(]([\u3041-\u309Fー]+)[)）]/g, '$1[$2]');
       // Remove furigana attached to pure kana words: みずみずしい[みずみずしい] or さっと[さっと] -> みずみずしい
@@ -2492,7 +2553,7 @@ worry|동사·명사|걱정하다; 걱정
         return m;
       });
       // Strip trailing redundant full-reading bracket like "...冷[ひ]やす [たべるちょくぜんにさっとひやす]" when preceding text already has Japanese
-      s = s.replace(/^(.+?)[\s　]+\[([\u3040-\u309F\u30A0-\u30FFー・\s]{3,})\]\s*$/, (m, main, kana) => {
+      s = s.replace(/^(.+?)[\s　]+\[([\u3040-\u309F\u30A0-\u30FFー・\s]{3,})\]\s*$/, (m, main) => {
         if (hasKanji(main) || isPureKana(main)) return main;
         return m;
       });
@@ -2527,7 +2588,7 @@ worry|동사·명사|걱정하다; 걱정
     // Strip ruby tags/syntax to get plain dictionary lookup word
     function plainWord(s) {
       return cleanJaText(s || '')
-        .replace(/<\/?(?:u|ins|b|strong)>/gi, '')
+        .replace(/<\/?(?:u|ins|b|strong|big|small)>/gi, '')
         .replace(/\*\*([^*]+)\*\*/g, '$1')
         .replace(/__([^_]+)__/g, '$1')
         .replace(/([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆\u3040-\u309F]+)\[[\u3040-\u30FFー]+\]/g, '$1')
@@ -2741,23 +2802,24 @@ worry|동사·명사|걱정하다; 걱정
 
     function renderRichWordsCore(rawText, lang, ctxSent = '') {
       if (!rawText) return '';
-      const ctxPlain = plainWord(ctxSent || rawText);
+      const ctxPlain = plainWord(ctxSent || rawText).replace(/\s+/g, ' ').trim();
       const ctxAttr = esc(ctxPlain);
+      const escWithBreaks = s => esc(s).replace(/\r?\n/g, '<br />');
       if (lang !== 'ja') {
         const str = String(rawText);
         const re = /[A-Za-z]+(?:['’][A-Za-z]+)?/g;
         let out = '', last = 0, m;
         while ((m = re.exec(str)) !== null) {
-          if (m.index > last) out += esc(str.slice(last, m.index));
+          if (m.index > last) out += escWithBreaks(str.slice(last, m.index));
           const w = m[0];
           out += `<span class="tb-w" data-w="${esc(w)}" data-lang="en" data-ctx="${ctxAttr}">${esc(w)}</span>`;
           last = re.lastIndex;
         }
-        if (last < str.length) out += esc(str.slice(last));
+        if (last < str.length) out += escWithBreaks(str.slice(last));
         return out;
       }
       const cleaned = cleanJaText(rawText);
-      const tokenRe = /([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆][\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆\u3041-\u309F]{0,5})\[([\u3040-\u30FFー]+)\]/g;
+      const tokenRe = /([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆][\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆\u3041-\u309F]{0,12})\[([\u3040-\u30FFー]+)\]/g;
       let out = '', last = 0, m;
       const wrapPlainJa = (chunk) => {
         if (!chunk) return '';
@@ -2768,13 +2830,13 @@ worry|동사·명사|걱정하다; 걱정
             if (seg.isWordLike && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(t)) {
               buf += `<span class="tb-w" data-w="${esc(t)}" data-lang="ja" data-ctx="${ctxAttr}">${esc(t)}</span>`;
             } else {
-              buf += esc(t);
+              buf += escWithBreaks(t);
             }
           }
           return buf;
         }
-        return chunk.replace(/([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]+|[\u30A0-\u30FFー]{2,}|[\u3041-\u309F]{2,})/g, (w) =>
-          `<span class="tb-w" data-w="${esc(w)}" data-lang="ja" data-ctx="${ctxAttr}">${esc(w)}</span>`
+        return esc(chunk).replace(/\r?\n/g, '<br />').replace(/([\u4E00-\u9FFF\u3400-\u4DBF々ヶ〆]+|[\u30A0-\u30FFー]{2,}|[\u3041-\u309F]{2,})/g, (w) =>
+          `<span class="tb-w" data-w="${w}" data-lang="ja" data-ctx="${ctxAttr}">${w}</span>`
         );
       };
       while ((m = tokenRe.exec(cleaned)) !== null) {
@@ -2796,20 +2858,24 @@ worry|동사·명사|걱정하다; 걱정
       return out;
     }
 
-    // Supports textbook underline <u>...</u> / __...__ and emphasis **...** while keeping words clickable
+    // Supports textbook underline <u>...</u> / __...__, emphasis **...**, and font-size hierarchy <big>...</big> / <small>...</small>
     function renderRichWords(rawText, lang, ctxSent = '') {
       if (!rawText) return '';
       const str = String(rawText);
-      if (!/<u>|__|\*\*/i.test(str)) return renderRichWordsCore(str, lang, ctxSent);
+      if (!/<(?:u|big|small)>|__|\*\*/i.test(str)) return renderRichWordsCore(str, lang, ctxSent);
       const ctx = ctxSent || plainWord(str);
-      const re = /<u>([\s\S]*?)<\/u>|__([^_]+?)__|\*\*([^*]+?)\*\*/gi;
+      const re = /<big>([\s\S]*?)<\/big>|<small>([\s\S]*?)<\/small>|<u>([\s\S]*?)<\/u>|__([^_]+?)__|\*\*([^*]+?)\*\*/gi;
       let html = '', last = 0, m;
       while ((m = re.exec(str)) !== null) {
         if (m.index > last) html += renderRichWordsCore(str.slice(last, m.index), lang, ctx);
-        if (m[1] !== undefined || m[2] !== undefined) {
-          html += `<span class="tb-ul">${renderRichWordsCore(m[1] ?? m[2], lang, ctx)}</span>`;
+        if (m[1] !== undefined) {
+          html += `<span class="tb-big">${renderRichWords(m[1], lang, ctx)}</span>`;
+        } else if (m[2] !== undefined) {
+          html += `<span class="tb-small">${renderRichWords(m[2], lang, ctx)}</span>`;
+        } else if (m[3] !== undefined || m[4] !== undefined) {
+          html += `<span class="tb-ul">${renderRichWords(m[3] ?? m[4], lang, ctx)}</span>`;
         } else {
-          html += `<span class="drill-em">${renderRichWordsCore(m[3], lang, ctx)}</span>`;
+          html += `<span class="drill-em">${renderRichWords(m[5], lang, ctx)}</span>`;
         }
         last = re.lastIndex;
       }
@@ -2846,12 +2912,15 @@ worry|동사·명사|걱정하다; 걱정
       return res;
     }
 
-    // Detect 口に馴染ませる (입에 익히기 / 입에 붙이기) sections — NOT a quiz!
-    function isDrillSection(sec) {
+    // Detect 口に馴染ませる (입에 익히기) non-blank speaking drills without overriding actual blank-fill quizzes
+    function isDrillSection(sec, isVerbatim = false) {
       if (!sec) return false;
       if (sec.type === 'drill') return true;
-      const t = ((sec.title || '') + ' ' + (sec.desc || '')).trim();
-      return /口に馴染|口になじ|입에\s*붙이|입에\s*익히|입에\s*익히는/i.test(t);
+      if (isVerbatim) return false;
+      const hasExplicitBlank = (sec.items || []).some(it => /\{\{[^}]+\}\}|\[\[[^\]]+\]\]|\[\s*\]|\(\s*\)|_{3,}/.test(it.q || ''));
+      if (hasExplicitBlank) return false;
+      const t = ((sec.tag || '') + ' ' + (sec.title || '') + ' ' + (sec.desc || '')).trim();
+      return /口に馴染|口になじ|입에\s*익히|입에\s*익히는/i.test(t);
     }
 
     // Render 口に馴染ませる sentence with key expression highlighted (.drill-em), never hidden
@@ -2985,16 +3054,17 @@ worry|동사·명사|걱정하다; 걱정
       const cleanKo = cleanDupWithinKo(ko);
       if (!cleanKo) return true;
       if (!q) return false;
+      if (/^(힌트|참고|해설|Tip|※|\*)\s*[:：]?/i.test(cleanKo)) return false;
       const qStr = String(q).trim();
       // Strip numbering & speaker prefix like "1-①.", "2.", "①", "A:", "남:"
       const strippedQ = plainWord(qStr).replace(/^(?:[0-9]+(?:-[①②③④⑤⑥⑦⑧⑨0-9]+)?|[①②③④⑤⑥⑦⑧⑨])\s*[.)]?\s*/, '').replace(/^[A-Za-z가-힣]{1,4}\s*[:：]\s*/, '').trim();
-      // If prompt itself has NO Japanese/English letters and is already Korean (e.g. 筆写で味わう対話 Korean prompt), ko is always duplicate Korean!
+      // If prompt itself has NO Japanese/English letters and is already Korean (e.g. 筆写で味わう対話 Korean prompt), ko is duplicate Korean
       if (hasHangul(strippedQ) && !hasForeignScript(strippedQ)) return true;
       const hKo = hangulKey(cleanKo);
       const hQ = hangulKey(strippedQ);
       if (hKo && hQ) {
         if (hQ === hKo || hQ.includes(hKo)) return true;
-        if (hKo.length >= 4 && hQ.length >= 4 && hKo.includes(hQ)) return true;
+        if (hKo.length >= 4 && hQ.length >= Math.ceil(hKo.length * 0.8) && hKo.includes(hQ)) return true;
       }
       const norm = t => plainWord(t).replace(/[\s?.!,~·'"()（）:：\-]/g, '').toLowerCase();
       if (norm(strippedQ) === norm(cleanKo)) return true;
@@ -3018,10 +3088,11 @@ worry|동사·명사|걱정하다; 걱정
           char: c,
           ko: rawKo || db.ko || `${c} (오늘의 한자)`,
           on: sec.kanjiIntro.on || db.on || '',
-          kun: sec.kanjiIntro.kun || db.kun || ''
+          kun: sec.kanjiIntro.kun || db.kun || '',
+          note: sec.kanjiIntro.note || ''
         };
       }
-      const titleStr = ((sec.title || '') + ' ' + (sec.desc || '')).trim();
+      const titleStr = ((sec.tag || '') + ' ' + (sec.title || '') + ' ' + (sec.desc || '')).trim();
       if (!/今日の漢字|오늘의\s*한자|기본\s*한자|漢字|한자/i.test(titleStr)) return null;
       if (/筆写|필사/.test(sec.title || '')) return null;
 
@@ -3094,28 +3165,28 @@ worry|동사·명사|걱정하다; 걱정
       if (firstMean.length >= 2 && corpus.kTxt.includes(firstMean)) return true;
       return false;
     }
-
-    // Universal Lesson Structure Normalizer (applies all 6 textbook fixes idempotently to any existing or new lesson)
+    // Universal Lesson Structure Normalizer (preserves verbatim photo layouts while fixing legacy data)
     function normalizeLessonStructure(les) {
       if (!les || !Array.isArray(les.sections)) return false;
       const lang = les.lang || (les.courseId === 'ja' ? 'ja' : 'en');
+      const isVerbatim = !!les._verbatim;
       let changed = false;
 
       // 1. Upgrade individual sections (口に馴染ませる -> drill, underline preservation, Korean dedupe, 今日の漢字 intro)
       les.sections.forEach(sec => {
         if (!sec || typeof sec !== 'object') return;
 
-        // Convert 口に馴染ませる (입에 익히기) from quiz to non-quiz expression drill
-        if (isDrillSection(sec) && sec.type !== 'drill') {
+        // Convert legacy 口に馴染ませる (입에 익히기) from quiz to non-quiz expression drill
+        if (isDrillSection(sec, isVerbatim) && sec.type !== 'drill') {
           sec.type = 'drill';
           changed = true;
         }
         if (sec.type === 'drill') {
-          if (/문장\s*완성하기/.test(sec.title || '')) {
+          if (!isVerbatim && /문장\s*완성하기/.test(sec.title || '')) {
             sec.title = sec.title.replace(/\s*[-·:]\s*문장\s*완성하기/g, '').trim() || '口に馴染ませる';
             changed = true;
           }
-          if (!sec.desc || /완성해|빈칸을/.test(sec.desc)) {
+          if (!sec.desc || (!isVerbatim && /완성해|빈칸을/.test(sec.desc))) {
             sec.desc = '핵심 표현을 소리 내어 읽으며 입에 익혀 보세요.';
             changed = true;
           }
@@ -3215,8 +3286,12 @@ worry|동사·명사|걱정하다; 걱정
         }
       });
 
-      // 2. Distribute a single lumped end-of-lesson vocabulary (`단어`) section back onto each corresponding textbook page!
+      // 2. For verbatim photo lessons, keep exact per-page section placement as extracted from the photos
       const isNoteSec = s => s && (s.type === 'notes' || s.type === 'vocab' || /^(단어|어휘|vocabulary|words|key\s*words)$/i.test((s.title || '').trim()));
+      if (isVerbatim) {
+        les.sections.forEach(s => { if (isNoteSec(s)) s._pagePlaced = true; });
+        return changed;
+      }
       const noteIndices = [];
       const contentIndices = [];
       les.sections.forEach((s, idx) => {
@@ -3317,20 +3392,10 @@ worry|동사·명사|걱정하다; 걱정
         const chars = Array.from(missing);
         const prompt = `다음 일본어 한자들의 한국어 훈음(예: "번뇌할 뇌 · 고민할 뇌"), 음독(카타카나), 훈독(히라가나, 오쿠리가나는 괄호 표기 예: "なや(む)・なや(ます)")을 JSON 객체로만 답하세요. 대상 한자: ${chars.join(', ')}
 형식: {"悩":{"ko":"번뇌할 뇌 · 고민할 뇌","on":"ノウ","kun":"なや(む)・なや(ます)"}}`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(S.apiKey.trim())}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0, responseMimeType: 'application/json' }
-          })
-        });
-        if (!res.ok) return false;
-        const data = await res.json();
-        const obj = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+        const obj = await callGeminiJson(S.apiKey, [{ text: prompt }]);
         if (!S.customKanji) S.customKanji = {};
         let updated = false;
-        for (const [k, v] of Object.entries(obj)) {
+        for (const [k, v] of Object.entries(obj || {})) {
           if (v && v.ko) {
             S.customKanji[k] = { ko: v.ko, on: v.on || '', kun: v.kun || '' };
             updated = true;
@@ -3393,6 +3458,7 @@ worry|동사·명사|걱정하다; 걱정
       hlColor: '#FACC15',
       hlWidth: 16,
       apiKey: '',
+      apiKeyUpdatedAt: 0,
       bandiUrl: 'bandi://',
       firebaseUrl: '',
       lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
@@ -3408,6 +3474,7 @@ worry|동사·명사|걱정하다; 걱정
     let photoPreviewUrls = [];
     let photoMode = 'new';
     let photoTargetCourse = 'ja';
+    let photoCourseTouched = false;
     let fbStream = null;
     let syncBusy = false;
 
@@ -3433,8 +3500,12 @@ worry|동사·명사|걱정하다; 걱정
       if (!Array.isArray(S.lessons) || !S.lessons.length) {
         S.lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
       }
-      if (!S.customKanji) S.customKanji = {};
-      S.lessons.forEach(les => normalizeLessonStructure(les));
+      if (!Array.isArray(S.vocab)) S.vocab = [];
+      if (!S.deletedLessons || typeof S.deletedLessons !== 'object') S.deletedLessons = {};
+      if (!S.inks || typeof S.inks !== 'object') S.inks = {};
+      if (!S.customDict || typeof S.customDict !== 'object') S.customDict = {};
+      if (!S.customKanji || typeof S.customKanji !== 'object') S.customKanji = {};
+      S.lessons.forEach(les => { try { normalizeLessonStructure(les); } catch (e) {} });
       rebuildLessonLexicon();
     }
 
@@ -3610,35 +3681,54 @@ worry|동사·명사|걱정하다; 걱정
             ${l.sub ? `<div class="text-xs font-semibold text-[var(--muted)] truncate">${esc(l.sub)}</div>` : ''}
           </div>
           <span class="tb-btn px-3 py-1.5 text-xs">학습 →</span>
-        </div>`).join('') : `<div class="tb-card p-6 text-center text-xs font-bold text-[var(--muted)]">등록된 회차가 없습니다. 아래 버튼으로 교재 사진을 변환해 추가해 보세요.</div>`;
+        </div>`).join('') : `
+        <div class="tb-card p-6 text-center space-y-3">
+          <div class="text-xs font-bold text-[var(--muted)]">아직 등록된 회차가 없습니다. 교재 사진을 촬영해 첫 회차를 추가해 보세요!</div>
+          <button onclick="app.openPhotoModal('new')" class="tb-btn tb-btn-acc text-xs px-4 py-2">📷 교재 사진 변환 추가</button>
+        </div>`;
 
       return `
         <div class="space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <button onclick="app.backHome()" class="tb-btn text-xs">← 교재 선택</button>
+            <button onclick="app.backHome()" class="tb-btn px-2.5 py-1.5 text-xs">← 전체 교재</button>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="app.applyAllLessonsUpgrade(true)" class="tb-btn text-xs text-[var(--acc)]">✨ 전 회차 일괄 적용</button>
-              <button onclick="app.toggleSort()" class="tb-btn text-xs">${S.sortAsc ? '↑ 날짜순' : '↓ 최신순'}</button>
-              <button onclick="app.openPhotoModal('new')" class="tb-btn tb-btn-acc text-xs">📷 교재 사진 추가</button>
+              <button onclick="app.toggleSort()" class="tb-btn px-2.5 py-1.5 text-xs">${S.sortAsc ? '날짜순 ↑' : '최신순 ↓'}</button>
+              <button onclick="app.applyAllLessonsUpgrade(true)" class="tb-btn px-2.5 py-1.5 text-xs text-[var(--acc)]">✨ 전 회차 일괄 적용</button>
+              <button onclick="app.openPhotoModal('new')" class="tb-btn tb-btn-acc px-3 py-1.5 text-xs">+ 사진으로 회차 추가</button>
             </div>
           </div>
-          <div class="tb-card p-4">
-            <div class="text-[11px] font-extrabold text-[var(--acc)]">${esc(c.tag)}</div>
-            <h2 class="text-xl font-black mt-0.5">${esc(c.title)}</h2>
-            <p class="text-xs font-bold text-[var(--muted)] mt-0.5">${esc(c.sub)}</p>
+          <div class="tb-card p-4 flex items-center gap-3">
+            <div class="rounded-2xl flex items-center justify-center text-white font-black text-lg shrink-0" style="width:44px;height:44px;background:${c.iconBg}">${c.icon}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-extrabold text-[var(--acc)]">${esc(c.tag)}</div>
+              <h2 class="text-lg font-black truncate">${esc(c.title)}</h2>
+              <p class="text-xs font-semibold text-[var(--muted)] truncate">${esc(c.sub)}</p>
+            </div>
           </div>
           <div class="space-y-2.5">${rows}</div>
         </div>`;
     }
 
-    // Decide if a section should render as multi-column compact vocabulary grid
+    // Decide if a section should render as multi-column compact vocabulary box (never shrink key expressions 'expr'!)
     function isCompactVocabSection(sec) {
+      if (!sec || resolveKanjiIntro(sec)) return false;
       if (sec.type === 'notes' || sec.type === 'vocab') return true;
-      if (/^(단어|어휘|vocabulary|words|key\s*words)$/i.test((sec.title || '').trim())) return true;
-      if (sec.type === 'expr' && Array.isArray(sec.items) && sec.items.length >= 4) {
-        return sec.items.every(it => !it.note && (!it.ex || !it.ex.length) && plainWord(it.head || it.word || '').length <= 18);
-      }
+      if (sec.type !== 'expr' && /^(단어|어휘|vocabulary|words|key\s*words)$/i.test((sec.title || '').trim())) return true;
       return false;
+    }
+
+    // Filter out unprinted generic placeholder labels (like '대화문', '본문', '단어') so only real textbook corner titles appear
+    function getPrintedSectionTitle(sec) {
+      const raw = (sec?.title || '').trim();
+      if (!raw) return '';
+      if (sec.type === 'dialogue' && /^(대화문|회화문|대화|회화|본문\s*대화|오늘의\s*대화|오늘의\s*회화|今日の会話|dialogue|conversation)$/i.test(raw)) return '';
+      if (sec.type === 'article' && /^(본문|지문|읽기\s*본문|article|reading)$/i.test(raw)) return '';
+      if ((sec.type === 'notes' || sec.type === 'vocab') && /^(단어|어휘|단어장|vocabulary|words)$/i.test(raw)) return '';
+      if (sec.type === 'expr' && /^(핵심\s*표현|주요\s*표현)$/i.test(raw)) return '';
+      if ((sec.type === 'tip' || sec.type === 'box' || sec.type === 'column') && /^(학습\s*포인트|팁|박스)$/i.test(raw)) return '';
+      if (sec.type === 'table' && /^(정리\s*표|표)$/i.test(raw)) return '';
+      if (sec.type === 'quiz' && /^(연습\s*문제)$/i.test(raw)) return '';
+      return raw;
     }
 
     function isVocabSaved(w) {
@@ -3657,6 +3747,48 @@ worry|동사·명사|걱정하다; 걱정
           (s.items || []).forEach(it => { if (it.head) exprHeads.push(it.head); });
         }
       });
+
+      const renderSecHead = (sec, rightHtml = '') => {
+        const tag = (sec.tag || '').trim();
+        const title = getPrintedSectionTitle(sec);
+        const desc = (!title && !tag && sec.type === 'dialogue') ? '' : (sec.desc || '').trim();
+        if (!tag && !title && !desc) {
+          return rightHtml ? `<div class="flex justify-end mb-2.5">${rightHtml}</div>` : '';
+        }
+        const hasDual = !!(tag && title && tag !== title);
+        const mainHeading = title || tag;
+        return `
+          <div class="tb-sec-head">
+            <div class="flex flex-wrap items-baseline gap-2">
+              ${hasDual ? `<span class="tb-sec-pill">${esc(tag)}</span>` : ''}
+              ${mainHeading ? `<span class="tb-sec-title">${renderKoFormatted(mainHeading)}</span>` : ''}
+              ${desc ? `<span class="tb-sec-desc">${renderKoFormatted(desc)}</span>` : ''}
+            </div>
+            ${rightHtml}
+          </div>`;
+      };
+
+      const renderMixedText = (txt) => {
+        if (!txt) return '';
+        const str = String(txt);
+        if (lang === 'ja' && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(str)) return renderRichWords(str, 'ja', plainWord(str));
+        if (lang === 'en' && /[A-Za-z]{2,}/.test(str)) return renderRichWords(str, 'en', plainWord(str));
+        return renderKoFormatted(str);
+      };
+
+      const renderTableBlock = (sec) => {
+        const headers = Array.isArray(sec.headers) ? sec.headers : [];
+        const rows = Array.isArray(sec.rows) ? sec.rows : [];
+        if (!headers.length && !rows.length) return '';
+        const thHtml = headers.length
+          ? `<thead><tr>${headers.map(h => `<th>${renderMixedText(h)}</th>`).join('')}</tr></thead>`
+          : '';
+        const tbHtml = rows.length
+          ? `<tbody>${rows.map(r => `<tr>${(Array.isArray(r) ? r : [r]).map(c => `<td>${renderMixedText(c)}</td>`).join('')}</tr>`).join('')}</tbody>`
+          : '';
+        return `<div class="tb-table-wrap"><table class="tb-table">${thHtml}${tbHtml}</table></div>`;
+      };
+
       const shownKanjiSet = new Set();
       const buildKanjiHero = (sec) => {
         if (lang !== 'ja') return '';
@@ -3680,6 +3812,7 @@ worry|동사·명사|걱정하다; 걱정
                 ${kIntro.on ? `<span class="kanji-read-chip"><span class="text-[var(--acc)]">음독(音)</span><span class="lang-ja">${esc(kIntro.on)}</span></span>` : ''}
                 ${kIntro.kun ? `<span class="kanji-read-chip"><span class="text-[var(--acc)]">훈독(訓)</span><span class="lang-ja">${esc(kIntro.kun)}</span></span>` : ''}
               </div>
+              ${kIntro.note ? `<div class="text-xs font-semibold text-[var(--ko-ink)]">${escBr(kIntro.note)}</div>` : ''}
             </div>
           </div>`;
       };
@@ -3690,22 +3823,61 @@ worry|동사·명사|걱정하다; 걱정
             const rawW = it.word || it.head || '';
             const plainW = plainWord(rawW);
             const mean = cleanDupWithinKo(it.mean || it.ko || '');
+            const pos = (it.pos || '').trim();
             const saved = isVocabSaved(plainW);
+            const wLen = plainW.length;
+            const mLen = plainWord(mean).length;
+            const isFull = (lang === 'ja' ? wLen >= 13 : wLen >= 22) || (wLen + mLen >= 34);
+            const isWide = !isFull && ((lang === 'ja' ? wLen >= 8 : wLen >= 14) || mLen >= 18);
+            const spanCls = isFull ? 'is-full' : (isWide ? 'is-wide' : '');
             return `
-              <div class="notes-item">
-                <div class="flex items-start justify-between gap-1.5">
-                  <div class="notes-word ${lCls}">${renderRichWords(rawW, lang, plainW)}</div>
+              <div class="notes-item ${spanCls}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0 flex-1">
+                    <div class="notes-word ${lCls}">${renderRichWords(rawW, lang, plainW)}</div>
+                    ${!S.hideKo && (spanCls && (mean || pos)) ? `<div class="notes-mean">${pos ? `<span class="text-[var(--acc)] font-extrabold mr-1">${esc(pos)}</span>` : ''}${renderKoFormatted(mean)}</div>` : ''}
+                  </div>
                   <button type="button" onclick="app.quickToggleVocab('${esc(plainW)}','${esc(rawW)}','${esc(mean)}','${lang}')" class="notes-add-btn ${saved ? 'saved' : ''}" title="단어장 저장">${saved ? '✓' : '+'}</button>
                 </div>
-                ${!S.hideKo && mean ? `<div class="notes-mean">${esc(mean)}</div>` : ''}
+                ${!S.hideKo && (!spanCls && (mean || pos)) ? `<div class="notes-mean">${pos ? `<span class="text-[var(--acc)] font-extrabold mr-1">${esc(pos)}</span>` : ''}${renderKoFormatted(mean)}</div>` : ''}
               </div>`;
           }).join('');
           return `
-            <section class="tb-card p-4 sm:p-5">
-              <div class="tb-sec-head">
-                <div class="flex items-center gap-2"><span class="tb-sec-pill">${esc(sec.title || '단어')}</span></div>
-              </div>
+            <section class="tb-card p-3.5 sm:p-4">
+              ${renderSecHead(sec)}
               <div class="notes-grid">${cards}</div>
+            </section>`;
+        }
+
+        if (sec.type === 'table') {
+          return `
+            <section class="tb-card p-4 sm:p-5 space-y-3">
+              ${renderSecHead(sec)}
+              ${sec.body ? `<div class="rd-def">${renderMixedText(sec.body)}</div>` : ''}
+              ${renderTableBlock(sec)}
+            </section>`;
+        }
+
+        if (sec.type === 'tip' || sec.type === 'box' || sec.type === 'column') {
+          const kHeroHtml = buildKanjiHero(sec);
+          const tipItems = (sec.items || []).map(it => {
+            const head = it.head || it.word || '';
+            const txt = it.text || it.q || '';
+            const cleanKo = cleanDupWithinKo(it.ko || it.mean || it.note || '');
+            return `
+              <div class="tip-callout space-y-1.5">
+                ${head ? `<div class="tip-head ${lCls}">${renderMixedText(head)}</div>` : ''}
+                ${txt ? `<div class="rd-body font-bold ${lCls}">${renderMixedText(txt)}</div>` : ''}
+                ${!S.hideKo && cleanKo && !isRedundantKo(txt || head, cleanKo) ? `<div class="rd-def">${renderKoFormatted(cleanKo)}</div>` : ''}
+              </div>`;
+          }).join('');
+          return `
+            <section class="tb-card p-4 sm:p-5 space-y-3">
+              ${renderSecHead(sec)}
+              ${kHeroHtml}
+              ${sec.body ? `<div class="tip-callout rd-def">${renderMixedText(sec.body)}</div>` : ''}
+              ${tipItems ? `<div class="space-y-2.5">${tipItems}</div>` : ''}
+              ${renderTableBlock(sec)}
             </section>`;
         }
 
@@ -3717,20 +3889,17 @@ worry|동사·명사|걱정하다; 걱정
             <div class="dlg-row">
               ${ln.spk ? `<div class="dlg-spk ${lCls}">${renderRichWords(ln.spk, lang, cleanTxt)}</div>` : ''}
               <div class="flex-1 min-w-0 space-y-1">
-                <div class="rd-body font-bold ${lCls}">${renderRichWords(cleanTxt, lang, cleanTxt)}</div>
-                ${!S.hideKo && cleanKo ? `<div class="rd-ko">${esc(cleanKo)}</div>` : ''}
+                <div class="rd-body font-semibold ${lCls}">${renderRichWords(cleanTxt, lang, cleanTxt)}</div>
+                ${!S.hideKo && cleanKo ? `<div class="rd-ko">${renderKoFormatted(cleanKo)}</div>` : ''}
+                ${ln.note ? `<div class="rd-def font-semibold text-[var(--acc)] pt-0.5">💡 ${renderKoFormatted(ln.note)}</div>` : ''}
               </div>
             </div>`;
           }).join('');
           return `
             <section class="tb-card p-4 sm:p-5">
-              <div class="tb-sec-head">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="tb-sec-pill">${esc(sec.title || '대화문')}</span>
-                  ${sec.desc ? `<span class="text-xs font-bold text-[var(--muted)]">${esc(sec.desc)}</span>` : ''}
-                </div>
-              </div>
+              ${renderSecHead(sec)}
               <div>${lines}</div>
+              ${sec.body ? `<div class="tip-callout rd-def mt-3">${renderMixedText(sec.body)}</div>` : ''}
             </section>`;
         }
 
@@ -3741,20 +3910,22 @@ worry|동사·명사|걱정하다; 걱정
             const cleanTxt = stripTrailingDupKoFromForeign(p.text || p.head || '', cleanKo);
             return `
             <div class="art-row space-y-1">
-              <div class="rd-body font-semibold ${lCls}">${renderRichWords(cleanTxt, lang, cleanTxt)}</div>
-              ${!S.hideKo && cleanKo && !isRedundantKo(cleanTxt, cleanKo) ? `<div class="rd-ko">${esc(cleanKo)}</div>` : ''}
+              <div class="rd-body font-semibold ${lCls}">${renderMixedText(cleanTxt)}</div>
+              ${!S.hideKo && cleanKo && !isRedundantKo(cleanTxt, cleanKo) ? `<div class="rd-ko">${renderKoFormatted(cleanKo)}</div>` : ''}
             </div>`;
           }).join('');
           return `
             <section class="tb-card p-4 sm:p-5">
-              <div class="tb-sec-head"><span class="tb-sec-pill">${esc(sec.title || '본문')}</span></div>
+              ${renderSecHead(sec)}
               ${kHeroHtml}
+              ${sec.body ? `<div class="art-row rd-body font-semibold ${lCls}">${renderMixedText(sec.body)}</div>` : ''}
               <div>${paras}</div>
+              ${renderTableBlock(sec)}
             </section>`;
         }
 
-        // 口に馴染ませる (입에 익히기): 1, 2, 3 are NOT quiz problems — highlight the key expression!
-        if (isDrillSection(sec)) {
+        // 口に馴染ませる (입에 익히기): non-blank speaking drill with key expression highlighted
+        if (isDrillSection(sec, !!les._verbatim)) {
           const items = (sec.items || []).map(it => {
             const cleanKo = cleanDupWithinKo(it.ko || '');
             const cleanQ = stripTrailingDupKoFromForeign(it.q || it.text || '', cleanKo);
@@ -3762,17 +3933,13 @@ worry|동사·명사|걱정하다; 걱정
             return `
               <div class="p-3.5 rounded-2xl tb-sub space-y-1.5">
                 <div class="rd-quiz ${lCls}">${renderDrillSentence(cleanQ, it.ansSent || it.ans || '', lang, exprHeads)}</div>
-                ${showKo ? `<div class="rd-ko">${esc(cleanKo)}</div>` : ''}
+                ${showKo ? `<div class="rd-ko">${renderKoFormatted(cleanKo)}</div>` : ''}
+                ${it.note ? `<div class="rd-def pt-0.5">${renderKoFormatted(it.note)}</div>` : ''}
               </div>`;
           }).join('');
           return `
             <section class="tb-card p-4 sm:p-5">
-              <div class="tb-sec-head">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="tb-sec-pill">${esc(sec.title || '口に馴染ませる')}</span>
-                  <span class="text-xs font-bold text-[var(--muted)]">${esc(sec.desc || '핵심 표현을 소리 내어 읽으며 입에 익혀 보세요.')}</span>
-                </div>
-              </div>
+              ${renderSecHead(sec)}
               <div class="space-y-2.5">${items}</div>
             </section>`;
         }
@@ -3799,7 +3966,8 @@ worry|동사·명사|걱정하다; 걱정
             return `
               <div class="p-3.5 rounded-2xl tb-sub space-y-1.5">
                 <div class="rd-quiz ${lCls}">${parsed.html}</div>
-                ${showKo ? `<div class="rd-ko">${esc(cleanKo)}</div>` : ''}
+                ${showKo ? `<div class="rd-ko">${renderKoFormatted(cleanKo)}</div>` : ''}
+                ${it.note ? `<div class="rd-def">${renderKoFormatted(it.note)}</div>` : ''}
                 ${showAnsBox ? `
                   <div class="quiz-sent-blank" onclick="app.onQuizSentBlankClick(event,this)">
                     <div class="qs-hint">👆 정답 터치하여 확인</div>
@@ -3810,21 +3978,16 @@ worry|동사·명사|걱정하다; 걱정
                   </div>` : ''}
               </div>`;
           }).join('');
+          const toggleBtnHtml = `<button type="button" onclick="app.toggleAllQuiz(${sIdx})" class="tb-btn px-2.5 py-1 text-[11px]">정답 전체토글</button>`;
           return `
             <section class="tb-card p-4 sm:p-5" data-quiz-sec="${sIdx}">
-              <div class="tb-sec-head">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="tb-sec-pill">${esc(sec.title || '연습 문제')}</span>
-                  ${sec.desc ? `<span class="text-xs font-bold text-[var(--muted)]">${esc(sec.desc)}</span>` : ''}
-                </div>
-                <button type="button" onclick="app.toggleAllQuiz(${sIdx})" class="tb-btn px-2.5 py-1 text-[11px]">정답 전체토글</button>
-              </div>
+              ${renderSecHead(sec, toggleBtnHtml)}
               ${kHeroHtml}
               <div class="space-y-2.5">${items}</div>
             </section>`;
         }
 
-        // Default: Expression / 今日の漢字 section
+        // Default: Key Expression & Point / 今日の漢字 section (wide single-line friendly header & prominent font size)
         const kHeroHtml = buildKanjiHero(sec);
 
         const items = (sec.items || []).map(it => {
@@ -3837,34 +4000,34 @@ worry|동사·명사|걱정하다; 걱정
           const exHtml = (it.ex || []).map(e => {
             const eKo = cleanDupWithinKo(e.ko || '');
             const eTxt = stripTrailingDupKoFromForeign(e.text || '', eKo);
+            const spkPrefix = e.spk
+              ? `<span class="text-[var(--acc)] font-black mr-1.5">${renderRichWords(e.spk, lang, eTxt)}:</span>`
+              : '• ';
             return `
-            <div class="pt-2 border-t border-[var(--line)] space-y-0.5">
-              <div class="rd-ex font-bold ${lCls}">• ${renderRichWords(eTxt, lang, eTxt)}</div>
-              ${!S.hideKo && eKo && !isRedundantKo(eTxt, eKo) ? `<div class="rd-ko" style="padding-left:0.9rem">${esc(eKo)}</div>` : ''}
+            <div class="pt-2.5 border-t border-[var(--line)] space-y-0.5">
+              <div class="rd-ex font-bold ${lCls}">${spkPrefix}${renderRichWords(eTxt, lang, eTxt)}</div>
+              ${!S.hideKo && eKo && !isRedundantKo(eTxt, eKo) ? `<div class="rd-ko" style="padding-left:0.9rem">${renderKoFormatted(eKo)}</div>` : ''}
             </div>`;
           }).join('');
           return `
-            <div class="p-3.5 rounded-2xl tb-sub space-y-2">
-              <div class="flex items-start justify-between gap-2">
+            <div class="p-3.5 sm:p-4 rounded-2xl tb-sub space-y-2">
+              <div class="flex items-center justify-between gap-2.5">
                 <div class="tb-pent rd-expr ${lCls}">${renderRichWords(rawH, lang, plainH)}</div>
-                <button type="button" onclick="app.quickToggleVocab('${esc(plainH)}','${esc(rawH)}','${esc(cleanMean)}','${lang}')" class="tb-btn px-2.5 py-1 text-[11px]" style="background:var(--card)">${saved ? '✓ 저장됨' : '+ 단어장'}</button>
+                <button type="button" onclick="app.quickToggleVocab('${esc(plainH)}','${esc(rawH)}','${esc(cleanMean)}','${lang}')" class="notes-add-btn ${saved ? 'saved' : ''}" style="width:28px;height:28px" title="${saved ? '단어장 저장됨' : '단어장에 추가'}">${saved ? '✓' : '+'}</button>
               </div>
-              ${!S.hideKo && cleanMean ? `<div class="rd-mean">${esc(cleanMean)}</div>` : ''}
-              ${noteText && !isRedundantNote ? `<div class="rd-def">${esc(noteText)}</div>` : ''}
+              ${!S.hideKo && cleanMean ? `<div class="rd-mean">${renderKoFormatted(cleanMean)}</div>` : ''}
+              ${noteText && !isRedundantNote ? `<div class="rd-def">${renderKoFormatted(noteText)}</div>` : ''}
               ${exHtml}
             </div>`;
-        }).join('');
+          }).join('');
 
         return `
           <section class="tb-card p-4 sm:p-5">
-            <div class="tb-sec-head">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="tb-sec-pill">${esc(sec.title || '핵심 표현')}</span>
-                ${sec.desc ? `<span class="text-xs font-bold text-[var(--muted)]">${esc(sec.desc)}</span>` : ''}
-              </div>
-            </div>
+            ${renderSecHead(sec)}
             ${kHeroHtml}
+            ${sec.body ? `<div class="tip-callout rd-def mb-3">${renderMixedText(sec.body)}</div>` : ''}
             <div class="space-y-3">${items}</div>
+            ${renderTableBlock(sec)}
           </section>`;
       }).join('');
 
@@ -3880,8 +4043,10 @@ worry|동사·명사|걱정하다; 걱정
                 <button onclick="app.openEditModal()" class="tb-btn px-2.5 py-1 text-xs">편집</button>
               </div>
             </div>
+            ${les.kicker ? `<div class="rd-kicker">${renderKoFormatted(les.kicker)}</div>` : ''}
             <h1 class="rd-title ${lCls}">${renderRichWords(les.title, lang, les.title)}</h1>
-            ${!S.hideKo && les.sub ? `<p class="rd-ko font-semibold">${esc(les.sub)}</p>` : ''}
+            ${!S.hideKo && les.sub ? `<p class="rd-sub">${renderKoFormatted(les.sub)}</p>` : ''}
+            ${les.intro ? `<div class="tip-callout rd-def">${renderKoFormatted(les.intro)}</div>` : ''}
           </div>
           <div id="lesson-wrap" class="space-y-3.5">
             ${secsHtml}
@@ -4078,32 +4243,174 @@ worry|동사·명사|걱정하다; 걱정
       }
     }
 
-    async function callGeminiJson(apiKey, parts) {
-      const models = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.0-flash'];
+    function sanitizeApiKey(raw) {
+      let k = String(raw || '').replace(/[\s\u200B-\u200D\uFEFF"'“”‘’]+/g, '');
+      if (/^aq\./.test(k)) k = 'AQ.' + k.slice(3);
+      return k;
+    }
+
+    function parseJsonLoose(text) {
+      let s = String(text || '').trim();
+      if (!s) throw new Error('빈 응답');
+      s = s.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      try { return JSON.parse(s); } catch (e) {}
+      const firstObj = s.indexOf('{');
+      const firstArr = s.indexOf('[');
+      let start = -1, end = -1;
+      if (firstObj !== -1 && (firstArr === -1 || firstObj < firstArr)) {
+        start = firstObj;
+        end = s.lastIndexOf('}');
+      } else if (firstArr !== -1) {
+        start = firstArr;
+        end = s.lastIndexOf(']');
+      }
+      if (start !== -1 && end > start) {
+        const sliced = s.slice(start, end + 1).replace(/,\s*([}\]])/g, '$1');
+        return JSON.parse(sliced);
+      }
+      throw new Error('JSON 응답 형식을 해석하지 못했습니다.');
+    }
+
+    function extractGeminiJson(data) {
+      const cand = data?.candidates?.[0];
+      if (!cand) {
+        const reason = data?.promptFeedback?.blockReason || '응답 없음';
+        throw new Error(`AI 응답이 차단되었거나 비어 있습니다 (${reason}).`);
+      }
+      const parts = Array.isArray(cand?.content?.parts) ? cand.content.parts : [];
+      // Skip internal thinking parts (thought: true) in Gemini 3.x / 4 / Helium models
+      const outputParts = parts.filter(p => !p?.thought && typeof p?.text === 'string' && p.text.trim());
+      if (outputParts.length) {
+        const joined = outputParts.map(p => p.text.trim()).join('\n');
+        try { return parseJsonLoose(joined); } catch (e) {}
+        for (let i = outputParts.length - 1; i >= 0; i--) {
+          try { return parseJsonLoose(outputParts[i].text); } catch (e) {}
+        }
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        if (typeof parts[i]?.text === 'string' && parts[i].text.trim()) {
+          try { return parseJsonLoose(parts[i].text); } catch (e) {}
+        }
+      }
+      throw new Error(`AI 텍스트 응답이 비어 있습니다 (${cand.finishReason || 'EMPTY'}).`);
+    }
+
+    function formatGeminiError(status, rawText) {
+      let apiMsg = '';
+      try {
+        const errObj = JSON.parse(rawText);
+        apiMsg = errObj?.error?.message || errObj?.message || '';
+      } catch (e) {
+        apiMsg = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+      }
+      if (status === 401) {
+        return `API 키 인증 실패(401): 새로 발급한 AQ. 키는 활성화에 약 1분이 걸릴 수 있습니다. 키 전체가 빠짐없이 입력되었는지 확인해 주세요.${apiMsg ? ' [' + apiMsg + ']' : ''}`;
+      }
+      if (status === 403) {
+        return `API 권한 오류(403): Google AI Studio에서 Gemini API용으로 발급된 키인지 확인해 주세요.${apiMsg ? ' [' + apiMsg + ']' : ''}`;
+      }
+      if (status === 429) {
+        return `요청 한도 초과(429): 잠시 후 다시 시도하거나 무료 할당량을 확인해 주세요.`;
+      }
+      return `API 오류(${status}): ${apiMsg || '요청을 처리하지 못했습니다.'}`;
+    }
+
+    const _discoveredModelsCache = {};
+    async function discoverGeminiModels(cleanKey) {
+      const cacheId = cleanKey.slice(0, 10);
+      if (_discoveredModelsCache[cacheId]) return _discoveredModelsCache[cacheId];
+      const fallback = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-helium', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+      try {
+        let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          headers: { 'x-goog-api-key': cleanKey }
+        });
+        if (!res.ok) {
+          res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`);
+        }
+        if (!res.ok) return fallback;
+        const data = await res.json();
+        const available = (data?.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => String(m.name || '').replace(/^models\//, ''))
+          .filter(n => n && !/(tts|image|banana|live|duplex|embed|aqa|transcribe|lyria|genie|veo|imagen|robotics|deep-research|computer-use)/i.test(n));
+        if (!available.length) return fallback;
+        const preferredOrder = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-helium', 'gemini-4-neon', 'gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+        const ranked = [];
+        preferredOrder.forEach(p => { if (available.includes(p)) ranked.push(p); });
+        available.forEach(a => {
+          if (!ranked.includes(a) && /(flash|helium|neon|gemini)/i.test(a)) ranked.push(a);
+        });
+        const finalModels = ranked.length ? ranked.slice(0, 6) : fallback;
+        _discoveredModelsCache[cacheId] = finalModels;
+        return finalModels;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function callGeminiJson(apiKey, parts, returnMeta = false, opts = {}) {
+      const cleanKey = sanitizeApiKey(apiKey);
+      if (!cleanKey) throw new Error('Gemini API 키가 비어 있습니다.');
+      const models = await discoverGeminiModels(cleanKey);
       let lastErr = null;
+
+      const sendReq = (url, headers, bodyObj) => fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body: JSON.stringify(bodyObj)
+      });
+
+      const genCfg = { responseMimeType: 'application/json' };
+      if (opts.maxOutputTokens) genCfg.maxOutputTokens = opts.maxOutputTokens;
+      const sysField = opts.systemInstruction
+        ? { systemInstruction: { parts: [{ text: opts.systemInstruction }] } }
+        : {};
+
       for (const model of models) {
+        const baseBody = {
+          ...sysField,
+          contents: [{ role: 'user', parts }],
+          generationConfig: genCfg
+        };
+        const nativeUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey.trim())}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: { temperature: 0, responseMimeType: 'application/json' }
-            })
-          });
+          let res;
+          try {
+            res = await sendReq(nativeUrl, { 'x-goog-api-key': cleanKey }, baseBody);
+          } catch (netErr) {
+            res = await sendReq(`${nativeUrl}?key=${encodeURIComponent(cleanKey)}`, {}, baseBody);
+          }
+          // Fallback if proxy stripped header or if AQ. key is bound to Cloud Agent Platform Express
+          if (res.status === 401 || res.status === 403) {
+            const qRes = await sendReq(`${nativeUrl}?key=${encodeURIComponent(cleanKey)}`, {}, baseBody);
+            if (qRes.ok) {
+              res = qRes;
+            } else if (cleanKey.startsWith('AQ.')) {
+              const expressUrl = `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${model}:generateContent`;
+              try {
+                const exRes = await sendReq(expressUrl, { 'x-goog-api-key': cleanKey }, baseBody);
+                if (exRes.ok) res = exRes;
+              } catch (e) {}
+            }
+          }
+          // Retry with bare payload if a specific model rejects extended generationConfig fields
+          if (res.status === 400) {
+            const fallbackParts = opts.systemInstruction ? [{ text: opts.systemInstruction }, ...parts] : parts;
+            const plainRes = await sendReq(nativeUrl, { 'x-goog-api-key': cleanKey }, { contents: [{ role: 'user', parts: fallbackParts }] });
+            if (plainRes.ok) res = plainRes;
+          }
           if (!res.ok) {
             const errTxt = await res.text();
-            lastErr = new Error(`API 오류 (${res.status}): ${errTxt.slice(0, 120)}`);
+            lastErr = new Error(formatGeminiError(res.status, errTxt));
             if (res.status === 401 || res.status === 403) throw lastErr;
             continue;
           }
           const data = await res.json();
-          let rawTxt = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
-          rawTxt = rawTxt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-          return JSON.parse(rawTxt || '{}');
+          const parsed = extractGeminiJson(data);
+          return returnMeta ? { parsed, model } : parsed;
         } catch (err) {
           lastErr = err;
-          if (/401|403/.test(String(err.message))) throw err;
+          if (/인증 실패\(401\)|권한 오류\(403\)/.test(String(err.message))) throw err;
         }
       }
       throw lastErr || new Error('AI 응답을 처리하지 못했습니다.');
@@ -4266,9 +4573,10 @@ worry|동사·명사|걱정하다; 걱정
           const str = String(reader.result || '');
           const comma = str.indexOf(',');
           const b64 = comma >= 0 ? str.slice(comma + 1) : str;
+          if (!b64) { reject(new Error(`빈 이미지 파일입니다 (${file.name})`)); return; }
           let mime = file.type;
-          if (!mime) {
-            mime = /\.heic$/i.test(file.name) ? 'image/heic' : (/\.heif$/i.test(file.name) ? 'image/heif' : 'image/jpeg');
+          if (!mime || !/^image\//i.test(mime)) {
+            mime = /\.heic$/i.test(file.name) ? 'image/heic' : (/\.heif$/i.test(file.name) ? 'image/heif' : (/\.png$/i.test(file.name) ? 'image/png' : 'image/jpeg'));
           }
           resolve({ mimeType: mime, data: b64 });
         };
@@ -4277,37 +4585,161 @@ worry|동사·명사|걱정하다; 걱정
       });
     }
 
-    async function compressImage(file) {
-      return new Promise((resolve) => {
+    async function compressImage(item) {
+      if (item && item.inlineData && item.inlineData.data) return item.inlineData;
+      const file = item?.file || item;
+      const drawSourceToJpeg = (source, srcW, srcH) => {
+        const maxDim = 2200;
+        let width = srcW || 1600;
+        let height = srcH || 2100;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.max(1, Math.round(width * ratio));
+          height = Math.max(1, Math.round(height * ratio));
+        }
+        const c = document.createElement('canvas');
+        c.width = width;
+        c.height = height;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(source, 0, 0, width, height);
+        const dataUrl = c.toDataURL('image/jpeg', 0.90);
+        c.width = 0;
+        c.height = 0;
+        const b64 = (dataUrl.split(',')[1] || '').trim();
+        if (!b64 || b64.length < 100) throw new Error('Canvas export empty');
+        return { mimeType: 'image/jpeg', data: b64 };
+      };
+
+      // Fast path via createImageBitmap when supported
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bmp = await createImageBitmap(file);
+          const out = drawSourceToJpeg(bmp, bmp.width, bmp.height);
+          if (bmp.close) bmp.close();
+          return out;
+        } catch (e) {}
+      }
+
+      // Fallback path via HTMLImageElement + safety timeout + raw FileReader fallback
+      return new Promise((resolve, reject) => {
+        let settled = false;
         const objUrl = URL.createObjectURL(file);
+        const finish = (fn, val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { URL.revokeObjectURL(objUrl); } catch (e) {}
+          fn(val);
+        };
+        const fallbackRaw = () => {
+          fileToRawInlineData(file).then(r => finish(resolve, r)).catch(err => finish(reject, err));
+        };
+        const timer = setTimeout(fallbackRaw, 8000);
         const img = new Image();
         img.onload = () => {
           try {
-            const maxDim = 1500;
-            let width = img.naturalWidth || img.width || 1200;
-            let height = img.naturalHeight || img.height || 1600;
-            if (width > maxDim || height > maxDim) {
-              const ratio = Math.min(maxDim / width, maxDim / height);
-              width = Math.round(width * ratio);
-              height = Math.round(height * ratio);
-            }
-            const c = document.createElement('canvas');
-            c.width = width;
-            c.height = height;
-            c.getContext('2d').drawImage(img, 0, 0, width, height);
-            const dataUrl = c.toDataURL('image/jpeg', 0.84);
-            URL.revokeObjectURL(objUrl);
-            resolve({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1] });
+            finish(resolve, drawSourceToJpeg(img, img.naturalWidth || img.width, img.naturalHeight || img.height));
           } catch (err) {
-            URL.revokeObjectURL(objUrl);
-            fileToRawInlineData(file).then(resolve);
+            fallbackRaw();
           }
         };
-        img.onerror = () => {
-          // HEIC/HEIF on browsers without native canvas HEIC decoder -> pass directly to Gemini Vision
-          URL.revokeObjectURL(objUrl);
-          fileToRawInlineData(file).then(resolve);
+        img.onerror = fallbackRaw;
+        img.src = objUrl;
+      });
+    }
+
+    // Automatically split 2-page spread exports (left+right or top+bottom in a single image) into individual crisp pages
+    async function preparePhotoPages(file) {
+      const baseKey = `${file.name}_${file.size}_${file.lastModified}`;
+      const cropToJpeg = (source, sx, sy, sw, sh, maxDim = 2100, quality = 0.90) => {
+        let width = sw || 1600;
+        let height = sh || 2100;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.max(1, Math.round(width * ratio));
+          height = Math.max(1, Math.round(height * ratio));
+        }
+        const c = document.createElement('canvas');
+        c.width = width;
+        c.height = height;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(source, sx, sy, sw, sh, 0, 0, width, height);
+        const dataUrl = c.toDataURL('image/jpeg', quality);
+        c.width = 0;
+        c.height = 0;
+        const b64 = (dataUrl.split(',')[1] || '').trim();
+        if (!b64 || b64.length < 100) throw new Error('Canvas export empty');
+        return { inlineData: { mimeType: 'image/jpeg', data: b64 }, previewUrl: dataUrl };
+      };
+
+      const splitFromSource = (source, srcW, srcH) => {
+        if (srcW && srcH && (srcW / srcH) >= 1.14) {
+          const overlap = Math.round(srcW * 0.006);
+          const mid = Math.round(srcW * 0.5);
+          const left = cropToJpeg(source, 0, 0, Math.min(srcW, mid + overlap), srcH, 2000, 0.89);
+          const rightX = Math.max(0, mid - overlap);
+          const right = cropToJpeg(source, rightX, 0, srcW - rightX, srcH, 2000, 0.89);
+          return [
+            { key: `${baseKey}_L`, baseKey, splitTag: '좌', name: `${file.name} (왼쪽 페이지)`, ...left },
+            { key: `${baseKey}_R`, baseKey, splitTag: '우', name: `${file.name} (오른쪽 페이지)`, ...right }
+          ];
+        }
+        if (srcW && srcH && (srcH / srcW) >= 2.25) {
+          const overlap = Math.round(srcH * 0.006);
+          const mid = Math.round(srcH * 0.5);
+          const top = cropToJpeg(source, 0, 0, srcW, Math.min(srcH, mid + overlap), 2000, 0.89);
+          const botY = Math.max(0, mid - overlap);
+          const bot = cropToJpeg(source, 0, botY, srcW, srcH - botY, 2000, 0.89);
+          return [
+            { key: `${baseKey}_T`, baseKey, splitTag: '상', name: `${file.name} (상단 페이지)`, ...top },
+            { key: `${baseKey}_B`, baseKey, splitTag: '하', name: `${file.name} (하단 페이지)`, ...bot }
+          ];
+        }
+        const single = cropToJpeg(source, 0, 0, srcW, srcH, 2200, 0.90);
+        return [{ key: baseKey, baseKey, splitTag: '', name: file.name, ...single }];
+      };
+
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bmp = await createImageBitmap(file);
+          const pages = splitFromSource(bmp, bmp.width, bmp.height);
+          if (bmp.close) bmp.close();
+          return pages;
+        } catch (e) {}
+      }
+
+      return new Promise((resolve) => {
+        let settled = false;
+        const objUrl = URL.createObjectURL(file);
+        const finish = (val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { URL.revokeObjectURL(objUrl); } catch (e) {}
+          resolve(val);
         };
+        const fallbackSingle = async () => {
+          try {
+            const inlineData = await fileToRawInlineData(file);
+            finish([{ key: baseKey, baseKey, splitTag: '', name: file.name, inlineData, previewUrl: `data:${inlineData.mimeType};base64,${inlineData.data}` }]);
+          } catch (e) {
+            finish([{ key: baseKey, baseKey, name: file.name, file }]);
+          }
+        };
+        const timer = setTimeout(fallbackSingle, 8000);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            finish(splitFromSource(img, img.naturalWidth || img.width, img.naturalHeight || img.height));
+          } catch (e) {
+            fallbackSingle();
+          }
+        };
+        img.onerror = fallbackSingle;
         img.src = objUrl;
       });
     }
@@ -4338,18 +4770,32 @@ worry|동사·명사|걱정하다; 걱정
         listEl.innerHTML = '';
         return;
       }
-      infoEl.textContent = `총 ${photoFiles.length}장 업로드 준비 완료`;
+      const splitCnt = photoFiles.filter(x => x && x.splitTag).length;
+      infoEl.textContent = splitCnt > 0
+        ? `총 ${photoFiles.length}페이지 준비 완료 (2쪽 합본 자동 분리됨)`
+        : `총 ${photoFiles.length}페이지 업로드 준비 완료`;
       clearBtn?.classList.remove('hidden');
       listEl.classList.remove('hidden');
-      listEl.innerHTML = photoFiles.map((f, idx) => {
-        const url = URL.createObjectURL(f);
-        photoPreviewUrls.push(url);
+      listEl.innerHTML = photoFiles.map((item, idx) => {
+        const f = item?.file || item;
+        let url = item?.previewUrl || '';
+        if (!url) {
+          url = URL.createObjectURL(f);
+          photoPreviewUrls.push(url);
+        }
+        const pageBadge = item?.splitTag ? `${idx + 1}P·${item.splitTag}` : `${idx + 1}P`;
+        const orderBtns = photoFiles.length > 1 ? `
+          <div class="absolute flex items-center gap-1" style="left:5px;bottom:22px">
+            ${idx > 0 ? `<button type="button" onclick="app.movePhoto(${idx},-1)" class="w-5 h-5 rounded text-white text-[10px] font-black flex items-center justify-center" style="background:rgba(0,0,0,0.72)" title="앞 페이지로">◀</button>` : ''}
+            ${idx < photoFiles.length - 1 ? `<button type="button" onclick="app.movePhoto(${idx},1)" class="w-5 h-5 rounded text-white text-[10px] font-black flex items-center justify-center" style="background:rgba(0,0,0,0.72)" title="뒷 페이지로">▶</button>` : ''}
+          </div>` : '';
         return `
           <div class="photo-thumb">
-            <img src="${url}" alt="${esc(f.name)}" onerror="this.style.display='none'" />
-            <span class="absolute px-1.5 py-0.5 rounded text-[10px] font-black text-white" style="left:5px;top:5px;background:rgba(0,0,0,0.68)">${idx + 1}P</span>
+            <img src="${url}" alt="${esc(item?.name || f?.name || 'page')}" onerror="this.style.display='none'" />
+            <span class="absolute px-1.5 py-0.5 rounded text-[10px] font-black text-white" style="left:5px;top:5px;background:rgba(0,0,0,0.68)">${esc(pageBadge)}</span>
             <button type="button" onclick="app.removePhotoAt(${idx})" class="absolute w-6 h-6 rounded-full text-white text-xs font-black flex items-center justify-center" style="right:5px;top:5px;background:rgba(220,38,38,0.88)" title="삭제">✕</button>
-            <div class="absolute px-1.5 py-0.5 text-[10px] font-bold text-white truncate" style="left:0;right:0;bottom:0;background:rgba(0,0,0,0.58)">${esc(f.name)}</div>
+            ${orderBtns}
+            <div class="absolute px-1.5 py-0.5 text-[10px] font-bold text-white truncate" style="left:0;right:0;bottom:0;background:rgba(0,0,0,0.58)">${esc(item?.name || f?.name || `페이지 ${idx + 1}`)}</div>
           </div>`;
       }).join('');
     }
@@ -4361,64 +4807,137 @@ worry|동사·명사|걱정하다; 걱정
 
     async function runPhotoConvert() {
       const keyInp = document.getElementById('inp-photo-key');
-      const key = (keyInp?.value || S.apiKey || '').trim();
+      const key = sanitizeApiKey(keyInp?.value || S.apiKey || '');
       if (!key) { toast('Gemini API 키를 먼저 입력해 주세요.'); keyInp?.focus(); return; }
       if (!photoFiles.length) { toast('교재 사진을 1장 이상 선택해 주세요.'); return; }
-      S.apiKey = key;
-      saveState();
+      if (keyInp) keyInp.value = key;
+      if (S.apiKey !== key) {
+        S.apiKey = key;
+        S.apiKeyUpdatedAt = Date.now();
+        saveState();
+      }
 
       const stEl = document.getElementById('photo-status');
       const btn = document.getElementById('btn-run-photo');
-      if (stEl) { stEl.classList.remove('hidden'); stEl.textContent = `사진 ${photoFiles.length}장 최적화 처리 중...`; }
-      if (btn) btn.disabled = true;
+      if (stEl) { stEl.classList.remove('hidden'); stEl.textContent = `사진 ${photoFiles.length}장 고해상도 준비 중...`; }
+      if (btn) { btn.disabled = true; btn.textContent = '변환 중...'; }
 
       try {
-        const cid = (S.lessonId && (photoMode === 'append' || photoMode === 'replace'))
+        let cid = (S.lessonId && (photoMode === 'append' || photoMode === 'replace'))
           ? (S.courseId || photoTargetCourse)
           : photoTargetCourse;
-        const lang = cid === 'ja' ? 'ja' : 'en';
+        const curLesForHint = (S.lessonId && (photoMode === 'append' || photoMode === 'replace'))
+          ? S.lessons.find(l => l.id === S.lessonId)
+          : null;
         const imgParts = [];
-        for (const f of photoFiles) imgParts.push(await compressImage(f));
-        const cacheKey = `ebs_ocr_cache_${cid}_${await hashStrings(imgParts.map(p => p.data))}`;
+        for (let i = 0; i < photoFiles.length; i++) {
+          if (stEl) stEl.textContent = `페이지 ${i + 1}/${photoFiles.length}쪽 고해상도 스캔 준비 중...`;
+          imgParts.push(await compressImage(photoFiles[i]));
+        }
+        const cacheKey = `ebs_ocr_v6_booklayout_${cid}_${photoMode}_${curLesForHint?.id || 'new'}_${photoCourseTouched ? 'fixed' : 'auto'}_${await hashStrings(imgParts.map(p => p.data))}`;
         let parsed = null;
         try {
-          const cached = sessionStorage.getItem(cacheKey) || localStorage.getItem(cacheKey);
-          if (cached) parsed = JSON.parse(cached);
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) {
+            const cObj = JSON.parse(cached);
+            if (cObj && Array.isArray(cObj.sections) && cObj.sections.length > 0) parsed = cObj;
+          }
         } catch (e) {}
 
         if (!parsed) {
-          if (stEl) stEl.textContent = 'AI가 교재 페이지 구성과 밑줄·강조·단어 위치를 그대로 변환 중입니다...';
-          const sysPrompt = `당신은 EBS 어학 교재 정밀 디지털 전사 엔진입니다. 업로드된 교재 사진의 페이지 순서와 구성을 누락·변형 없이 그대로 JSON으로 추출하세요.
-규칙:
-1. 언어: ${lang === 'ja' ? '일본어(ja)' : '영어(en)'}
-2. 일본어 후리가나 규칙(매우 중요):
-   - 한자 단어에만 "漢字[かんじ]" 형식으로 한자 바로 뒤에 후리가나를 표기하고, 어미(오쿠리가나)나 히라가나/가타카나 전용 단어에는 절대 후리가나나 [발음]을 붙이지 마세요. (올바른 예: "食[た]べる直前[ちょくぜん]にさっと冷[ひ]やす")
-3. "口に馴染ませる"(입에 익히기 / 입에 붙이기) 코너:
-   - 1, 2, 3번 예문은 빈칸 문제가 아니라 입에 익히는 예문이므로 반드시 type: "drill" 로 추출하고, 문장 속 강조된 핵심 표현 부분은 **표현** 으로 감싸서 강조하세요(절대 빈칸 처리하지 마세요).
-4. "今日の漢字"(오늘의 한자) 코너:
-   - 페이지 상단에 크게 제시된 대표 한자 소개(예: 悩 번뇌할 뇌, 採 캘 채 등)를 절대 생략하지 말고 반드시 kanjiIntro: {"char":"悩","ko":"번뇌할 뇌","on":"ノウ","kun":"なや(む)・なや(ます)"} 에 한국어 훈음·음독·훈독까지 정확히 추출하세요.
-5. 문제(quiz) 밑줄 및 한국어 중복 금지 규칙:
-   - 일본어 문제 문장 중 일부분에 밑줄이 그어진 경우(예: 한자 읽기/쓰기 문제 등) 절대 빈칸으로 바꾸지 말고 원문 그대로 <u>밑줄부분</u> 으로 감싸서 밑줄을 유지하고, 정답은 ansSent에 적으세요. 실제 빈칸(괄호/네모 빈칸) 문제만 {{정답}} 으로 표기하세요.
-   - 한국어 해석은 한 문항당 딱 한 번만 표기하세요. q(문제)가 이미 한국어 문장이거나 q 안에 한국어 뜻이 포함되어 있으면 ko는 반드시 ""(빈 문자열)로 비워 한국어가 두 번 반복되지 않게 하세요. ansSent 안에도 한국어 해석을 중복해서 넣지 마세요.
-6. 페이지별 단어 상자 배치 규칙(매우 중요):
-   - 각 페이지 하단(또는 코너 아래)에 인쇄된 단어 목록을 마지막 페이지 한곳에 몰아 넣지 마세요! 교재 각 페이지에 들어 있는 위치 그대로, 해당 페이지 코너 바로 뒤에 각각 {"type":"notes","title":"단어","items":[{"word":"단어","mean":"뜻"}]} 섹션으로 배치하세요.
-JSON 스키마:
+          if (stEl) stEl.textContent = 'AI가 불필요한 전·후 페이지를 걸러내고 실제 교재 구성과 글자 크기 그대로 변환 중입니다...';
+          const sysInstruction = `당신은 어학 교재 사진을 100% 실제 책 구성 그대로 디지털 교재로 복원하는 정밀 전사(Verbatim Transcription) 및 페이지 경계 필터링 엔진입니다.
+절대 원칙:
+1. 두 쪽 모아찍기(양면 스프레드)에서 분리된 페이지들 중 목표 회차와 무관한 '회차 시작 전 페이지(이전 회차의 마지막/연습/마무리 페이지)'와 '회차 마지막 페이지의 다음 페이지(새 날짜·새 번호·새 제목으로 시작하는 다음 회차 첫 페이지, 부록, 광고, 목차, 빈 페이지)'는 반드시 자동으로 걸러내어 삭제(excludedPages에만 기록)하고, 오직 목표 회차에 해당하는 페이지들만 전사하세요.
+2. 교재에 인쇄되지 않은 '대화문', '회화', '본문', '단어', '핵심 표현' 같은 임의의 코너 제목을 절대 만들어 넣지 마세요. 단원 제목 아래에 코너 제목 없이 바로 대화가 시작되면 title, tag, desc를 모두 ""(빈 문자열)로 비워 두세요.
+3. 일본어 교재에서 디자인상 후리가나가 한자 아래쪽(밑)이나 옆에 작게 적혀 있는 경우에도 절대 줄바꿈이나 별도 히라가나 텍스트로 분리하지 말고, 반드시 해당 한자 바로 뒤에 "漢字[かんじ]" 형식으로 결합하여 한자 위에 후리가나가 표시되게 하세요.`;
+
+          const appendHint = (curLesForHint && photoMode === 'append')
+            ? `\n- 현재 이어붙일 목표 회차 정보: 배지 "${curLesForHint.badge || ''}", 제목 "${plainWord(curLesForHint.title || '')}". 이 회차에 이어지는 페이지만 남기고, 새로운 다음 회차 배지/제목이 시작되는 페이지는 반드시 제외하세요.`
+            : '';
+
+          const userPrompt = `업로드된 총 ${imgParts.length}개의 교재 페이지 이미지(1P → ${imgParts.length}P)를 순서대로 검토하여 불필요한 전·후 페이지를 먼저 걸러낸 뒤, 목표 회차 내용만 아래 규칙대로 정밀 JSON으로 변환하세요.${appendHint}
+
+[0. 불필요한 전·후 페이지 자동 필터링 규칙 (최우선 적용)]
+- 교재 사진 내보내기 특성상 두 페이지가 한 장에 묶여 들어오므로, 첫 페이지(예: 1P)에 **이전 회차의 마지막 페이지**(예: 이전 과의 필사 "筆写で味わう対話", 연습문제, 단어 정리 등 단원 시작 헤더 없이 끝부분만 있는 페이지)가 섞여 있고 그 다음 페이지(예: 2P)부터 새 회차 배지·단원 제목·첫 대화가 시작된다면, **시작 전 페이지(1P)는 이전 회차이므로 완전히 제외(삭제)**하세요.
+- 마찬가지로 목표 회차의 마지막 페이지 뒤에 이어지는 페이지(예: 마지막 P)에 **새로운 회차 번호/날짜/요일 배지나 새 단원 제목이 등장하는 다음 회차의 시작 페이지**(또는 광고·목차·부록·빈 페이지)가 들어 있다면, **그 다음 회차 페이지와 그 이후 페이지도 완전히 제외(삭제)**하세요.
+- 제외된 페이지는 "excludedPages": [{"page": 페이지번호, "reason": "사유"}] 에만 기록하고, 본문 "sections"에는 단 한 글자도 섞지 마세요.
+
+[1. 글자 크기 위계(큰 글씨 / 주요 표현·포인트 / 작은 글씨) 원문 반영 규칙]
+- 주요 표현 및 핵심 포인트 표제어는 반드시 "expr"(또는 "tip") 섹션의 "head" 필드에 넣어 본문 내용 글자보다 훨씬 크고 또렷하게 표시되게 하세요.
+- 단원 제목("title"), 주요 표현, 포인트 설명 안에서 교재 인쇄상 **큰 강조 글씨와 작은 보조 글씨 차이가 있는 경우**, 큰 글씨는 <big>큰글씨</big>, 작은 글씨는 <small>작은글씨</small>, 핵심 강조 어구는 **강조어구** 로 감싸 책의 글자 크기 대비를 그대로 살리세요.
+
+[2. 세부 전사 및 섹션 매핑 규칙]
+1) 교재 언어 판별(detectedLang): 주 학습 언어가 일본어면 "ja", 영어면 "en" (현재 선택 힌트: "${cid}").
+2) 단원 상단 정보:
+   - badge: 목표 회차의 날짜/번호/요일 배지 그대로 (예: "01 | Wednesday", "02 | 7.3.金")
+   - kicker: 제목 위 작은 도입/상황 문구 (없으면 "")
+   - title: 목표 회차의 단원 제목 그대로 (일본어 한자는 후리가나 포함, 제목 내 대소 글씨 차이는 <big>/<small> 반영)
+   - sub: 인쇄된 한국어 부제/제목 해석 그대로
+   - intro: 단원 상단 도입글·학습목표 박스가 있을 때만 원문 그대로 기재(없으면 "")
+3) 코너 헤더(tag, title, desc) — 인쇄된 글자만 기재:
+   - 책에 실제로 코너 제목(예: "Power Dialog", "Power Note", "表現のポイント", "口に馴染ませる", "今日の漢字", "筆写で味わう対話" 등)이 인쇄되어 있을 때만 적고, **코너 제목 없이 바로 대화나 단어 상자가 나오면 title: "", tag: "", desc: ""로 반드시 비워 두세요.** ('대화문', '본문', '단어' 등 임의 제목 생성 금지!)
+4) 실제 내용 형태에 맞는 섹션 타입(type) 매핑:
+   - "dialogue": 화자가 있는 대화 → lines: [{"spk":"화자","text":"원문","ko":"해석","note":"줄 아래 작은 팁이 있을 때만"}]
+   - "article": 화자 구분 없는 읽기 지문 → lines: [{"text":"문단/문장 원문","ko":"해석"}]
+   - "expr": 주요 표현·어휘 포인트·문법·뉘앙스·오늘의 한자 해설 → items: [{"head":"핵심 표현/표제어(크게 표시됨)","mean":"인쇄된 핵심 뜻","note":"인쇄된 해설 전문","ex":[{"spk":"대화형 예문일 때만 화자","text":"예문 원문","ko":"예문 해석"}]}]
+   - "drill": 빈칸 없이 완성된 문장으로 핵심 표현을 소리 내어 익히는 코너(예: "口に馴染ませる") → items: [{"q":"번호 포함 원문 전체","ko":"해석(1회만)"}]. 빈칸으로 가리지 말고 강조된 표현만 **강조표현** 으로 감싸며, 밑줄은 <u>밑줄부분</u> 으로 표시하세요.
+   - "quiz": 실제 문제 코너(밑줄 한자 읽기/쓰기, 빈칸 채우기, 작문/필사 "筆写で味わう対話", Check-up 등):
+     * [밑줄 문제]: 밑줄 친 문제는 빈칸으로 바꾸지 말고 <u>밑줄부분</u> 으로 표시하고 정답은 ansSent에 적으세요.
+     * [실제 빈칸 문제]: 실제로 빈 괄호 (   ), 빈 칸 [   ], 밑줄 빈칸 _____ 이 뚫린 문제만 {{정답}} 을 넣으세요.
+     * [작문/필사 문제]: 한국어 제시문이 문제인 경우 q에 번호와 한국어 제시문만 적고 ko는 ""로 비우며 외국어 정답을 ansSent에 적으세요.
+   - "tip": 칼럼·발음·문법·주요 포인트 박스 → {"type":"tip","tag":"","title":"인쇄된 박스 제목(없으면 빈 문자열)","desc":"","body":"본문 설명","items":[{"head":"주요 포인트 표제","text":"예문","ko":"설명/해석"}]}
+   - "table": 표 콘텐츠 → {"type":"table","title":"인쇄된 표 제목(없으면 빈 문자열)","desc":"","headers":["열1","열2"],"rows":[["셀1","셀2"]]}
+   - "notes": 각 페이지 하단/옆 단어 정리 상자 → 마지막에 몰지 말고 **목표 회차의 해당 페이지 코너 직후 위치**에 각각 {"type":"notes","title":"인쇄된 제목이 있을 때만 기재(없으면 빈 문자열)","items":[{"word":"표제어","pos":"품사(인쇄된 경우만)","mean":"인쇄된 뜻"}]} 으로 배치하세요.
+5) 일본어 후리가나(한자 위 고정) 및 오늘의 한자 규칙:
+   - 한자가 포함된 단어만 한자 바로 뒤에 "漢字[かんじ]" 형식으로 표기하고 오쿠리가나는 대괄호 밖에 두세요(예: "食[た]べる", "冷[ひ]やす"). 책의 제목 등에서 한자 밑에 후리가나가 인쇄되어 있더라도 반드시 "漢字[かんじ]"로 묶어 한자 위에 표시되게 하세요. 히라가나·가타카나 전용 단어에는 후리가나를 붙이지 마세요.
+   - "今日の漢字" 코너 상단/좌측의 큰 대표 한자 박스는 kanjiIntro: {"char":"한자","ko":"인쇄된 훈음","on":"음독","kun":"훈독","note":"부가설명"} 에 추출하세요.
+6) 한국어 중복 출력 금지 및 줄바꿈("\\n") 유지.
+
+출력 JSON 스키마:
 {
-  "badge": "단원 번호/날짜 배지",
-  "title": "단원 제목",
-  "sub": "우리말 부제",
-  "sections": [
-    {"type":"dialogue","title":"코너명","desc":"설명","lines":[{"spk":"화자","text":"원문","ko":"해석"}]},
-    {"type":"notes","title":"단어","items":[{"word":"1페이지단어","mean":"뜻"}]},
-    {"type":"expr","title":"코너명","desc":"설명","kanjiIntro":{"char":"","ko":"","on":"","kun":""},"items":[{"head":"표제어","mean":"뜻","note":"해설","ex":[{"text":"예문","ko":"해석"}]}]},
-    {"type":"drill","title":"口に馴染ませる","desc":"설명","items":[{"q":"1. **강조표현**이 포함된 예문","ko":"해석(1회만)"}]},
-    {"type":"quiz","title":"코너명","desc":"설명","items":[{"q":"1. <u>밑줄부분</u>이 있는 문제","ko":"해석(중복금지)","ansSent":"정답"}]}
-  ]
+  "detectedLang": "ja 또는 en",
+  "excludedPages": [{"page": 1, "reason": ""}],
+  "badge": "",
+  "kicker": "",
+  "title": "",
+  "sub": "",
+  "intro": "",
+  "sections": []
 }`;
-          const parts = [{ text: sysPrompt }, ...imgParts.map(img => ({ inlineData: img }))];
-          parsed = await callGeminiJson(key, parts);
+
+          const parts = [{ text: userPrompt }];
+          imgParts.forEach((img, idx) => {
+            const splitInfo = photoFiles[idx]?.splitTag ? ` - 원본 2쪽 합본 중 ${photoFiles[idx].splitTag}측 페이지` : '';
+            parts.push({ text: `\n=== [교재 페이지 ${idx + 1}P (${idx + 1}/${imgParts.length}${splitInfo})] ===` });
+            parts.push({ inlineData: img });
+          });
+
+          let rawParsed = await callGeminiJson(key, parts, false, {
+            systemInstruction: sysInstruction,
+            maxOutputTokens: 32768
+          });
+          if (Array.isArray(rawParsed)) rawParsed = { sections: rawParsed };
+          else if (rawParsed && !Array.isArray(rawParsed.sections) && Array.isArray(rawParsed.lesson?.sections)) rawParsed = rawParsed.lesson;
+          else if (rawParsed && !Array.isArray(rawParsed.sections) && Array.isArray(rawParsed.data?.sections)) rawParsed = rawParsed.data;
+
+          if (rawParsed && Array.isArray(rawParsed.sections)) {
+            rawParsed.sections = rawParsed.sections.filter(sec => sec && !sec.exclude && !sec.excluded);
+          }
+          if (!rawParsed || !Array.isArray(rawParsed.sections) || rawParsed.sections.length === 0) {
+            throw new Error('교재에서 목표 회차 섹션을 추출하지 못했습니다. 사진이 선명한지 확인 후 다시 시도해 주세요.');
+          }
+          parsed = rawParsed;
           try { sessionStorage.setItem(cacheKey, JSON.stringify(parsed)); } catch (e) {}
         }
+
+        // If opened from Home without manually locking a course, match detected photo language automatically
+        if (photoMode === 'new' && !S.courseId && !photoCourseTouched && (parsed.detectedLang === 'en' || parsed.detectedLang === 'ja')) {
+          cid = parsed.detectedLang;
+        }
+        const lang = (parsed.detectedLang === 'en' || parsed.detectedLang === 'ja')
+          ? (photoMode === 'new' && !photoCourseTouched && !S.courseId ? parsed.detectedLang : (cid === 'ja' ? 'ja' : 'en'))
+          : (cid === 'ja' ? 'ja' : 'en');
 
         const now = Date.now();
         let targetLes = null;
@@ -4427,12 +4946,16 @@ JSON 스키마:
         }
         if (targetLes && photoMode === 'append') {
           targetLes.sections = [...(targetLes.sections || []), ...(parsed.sections || [])];
+          targetLes._verbatim = true;
           targetLes.updatedAt = now;
         } else if (targetLes && photoMode === 'replace') {
           targetLes.badge = parsed.badge || targetLes.badge;
+          targetLes.kicker = parsed.kicker ?? targetLes.kicker;
           targetLes.title = parsed.title || targetLes.title;
           targetLes.sub = parsed.sub ?? targetLes.sub;
+          targetLes.intro = parsed.intro ?? targetLes.intro;
           targetLes.sections = parsed.sections || [];
+          targetLes._verbatim = true;
           targetLes.updatedAt = now;
         } else {
           targetLes = {
@@ -4440,8 +4963,11 @@ JSON 스키마:
             courseId: cid,
             lang,
             badge: parsed.badge || `NEW | ${new Date().toLocaleDateString('ko-KR')}`,
+            kicker: parsed.kicker || '',
             title: parsed.title || '새 학습 회차',
             sub: parsed.sub || '',
+            intro: parsed.intro || '',
+            _verbatim: true,
             updatedAt: now,
             sections: parsed.sections || []
           };
@@ -4452,23 +4978,40 @@ JSON 스키마:
         }
 
         normalizeLessonStructure(targetLes);
-        await enrichMissingKanjiWithAI();
         rebuildLessonLexicon();
         saveState();
-        await pushFirebasePatch({
-          [`lessons/${targetLes.id}`]: targetLes,
-          ...(S.customKanji && Object.keys(S.customKanji).length ? { customKanji: S.customKanji } : {}),
-          apiKey: S.apiKey
-        });
         photoFiles = [];
         renderPhotoPreviews();
         closeModal('modal-photo');
         render();
-        toast('교재 변환 및 클라우드 동기화가 완료되었습니다!');
+        const excludedCnt = Array.isArray(parsed.excludedPages) ? parsed.excludedPages.length : 0;
+        toast(excludedCnt > 0
+          ? `교재 변환 완료! (불필요 전·후 페이지 ${excludedCnt}쪽 자동 제외)`
+          : '교재 사진 변환이 완료되었습니다!');
+
+        // Enrich any rare Kanji & push to Firebase in the background without blocking UI
+        (async () => {
+          const kanjiUpdated = await enrichMissingKanjiWithAI();
+          if (kanjiUpdated) {
+            rebuildLessonLexicon();
+            saveState();
+            render();
+          }
+          await pushFirebasePatch({
+            [`lessons/${targetLes.id}`]: targetLes,
+            ...(S.customKanji && Object.keys(S.customKanji).length ? { customKanji: S.customKanji } : {}),
+            apiKey: S.apiKey,
+            apiKeyUpdatedAt: S.apiKeyUpdatedAt || now
+          });
+        })();
       } catch (err) {
-        if (stEl) stEl.textContent = `변환 실패: ${err.message || err}`;
+        if (stEl) {
+          stEl.classList.remove('hidden');
+          stEl.textContent = `변환 실패: ${err.message || err}`;
+        }
+        toast('변환 중 오류가 발생했습니다. 상태 메시지를 확인해 주세요.');
       } finally {
-        if (btn) btn.disabled = false;
+        if (btn) { btn.disabled = false; btn.textContent = '변환 시작'; }
       }
     }
 
@@ -4539,7 +5082,15 @@ JSON 스키마:
     function mergeRemoteSnapshot(remote) {
       if (!remote || typeof remote !== 'object') return false;
       let changed = false;
-      if (remote.apiKey && !S.apiKey) { S.apiKey = remote.apiKey; changed = true; }
+      if (remote.apiKey) {
+        const rTs = Number(remote.apiKeyUpdatedAt) || 0;
+        const lTs = Number(S.apiKeyUpdatedAt) || 0;
+        if (!S.apiKey || rTs > lTs) {
+          S.apiKey = sanitizeApiKey(remote.apiKey);
+          S.apiKeyUpdatedAt = rTs;
+          changed = true;
+        }
+      }
       if (remote.deletedLessons && typeof remote.deletedLessons === 'object') {
         for (const [id, ts] of Object.entries(remote.deletedLessons)) {
           if (!S.deletedLessons[id]) { S.deletedLessons[id] = ts; changed = true; }
@@ -4620,7 +5171,10 @@ JSON 스키마:
             deletedLessons: S.deletedLessons,
             vocab: S.vocab
           };
-          if (S.apiKey) patch.apiKey = S.apiKey;
+          if (S.apiKey) {
+            patch.apiKey = S.apiKey;
+            patch.apiKeyUpdatedAt = S.apiKeyUpdatedAt || Date.now();
+          }
           S.lessons.forEach(l => {
             if (!S.deletedLessons[l.id]) patch[`lessons/${l.id}`] = l;
           });
@@ -4879,47 +5433,75 @@ JSON 스키마:
         const r = audRates[audRateIdx];
         const aud = document.getElementById('aud-el');
         if (aud) aud.playbackRate = r;
-        document.getElementById('btn-aud-rate').textContent = `${r.toFixed(1)}x`;
+        const btn = document.getElementById('btn-aud-rate');
+        if (btn) btn.textContent = `${r.toFixed(r === 1.15 ? 2 : 1)}x`;
       },
       launchBandi() {
-        location.href = S.bandiUrl || 'bandi://';
+        const url = (S.bandiUrl || 'bandi://').trim();
+        window.location.href = url;
+        setTimeout(() => {
+          if (document.visibilityState === 'visible') {
+            window.open('https://bandi.ebs.co.kr', '_blank', 'noopener');
+          }
+        }, 900);
       },
       openPhotoModal(defaultMode = 'new') {
-        photoFiles = [];
-        photoMode = S.lessonId ? defaultMode : 'new';
+        const inLesson = !!(S.tab === 'home' && S.courseId && S.lessonId);
+        photoMode = inLesson ? (defaultMode || 'append') : 'new';
         photoTargetCourse = S.courseId || 'ja';
-        const fileInp = document.getElementById('inp-photo-files');
-        if (fileInp) fileInp.value = '';
-        document.getElementById('inp-photo-key').value = S.apiKey || '';
-        document.getElementById('photo-status')?.classList.add('hidden');
-        document.getElementById('photo-course-wrap')?.classList.toggle('hidden', !!(S.lessonId && photoMode !== 'new'));
+        photoCourseTouched = !!S.courseId;
         updatePhotoCourseUI();
-        renderPhotoPreviews();
-        const wrap = document.getElementById('photo-mode-wrap');
-        if (wrap) {
-          wrap.classList.toggle('hidden', !S.lessonId);
-          wrap.querySelectorAll('input[name="photo-mode"]').forEach(r => { r.checked = r.value === photoMode; });
+        document.getElementById('photo-course-wrap')?.classList.toggle('hidden', inLesson && photoMode !== 'new');
+        const modeWrap = document.getElementById('photo-mode-wrap');
+        if (modeWrap) {
+          modeWrap.classList.toggle('hidden', !inLesson);
+          modeWrap.querySelectorAll('input[name="photo-mode"]').forEach(r => { r.checked = r.value === photoMode; });
         }
+        const titleEl = document.getElementById('photo-modal-title');
+        if (titleEl) titleEl.textContent = inLesson ? '현재 회차에 교재 사진 추가 · 변환' : '교재 사진 AI 변환 추가';
+        const keyInp = document.getElementById('inp-photo-key');
+        if (keyInp) keyInp.value = S.apiKey || '';
+        const stEl = document.getElementById('photo-status');
+        if (stEl) { stEl.classList.add('hidden'); stEl.textContent = ''; }
+        renderPhotoPreviews();
         document.getElementById('modal-photo')?.classList.remove('hidden');
       },
       setPhotoCourse(cid) {
-        photoTargetCourse = cid;
+        photoTargetCourse = cid === 'en' ? 'en' : 'ja';
+        photoCourseTouched = true;
         updatePhotoCourseUI();
       },
-      setPhotoMode(m) {
-        photoMode = m;
-        document.getElementById('photo-course-wrap')?.classList.toggle('hidden', !!(S.lessonId && photoMode !== 'new'));
+      setPhotoMode(mode) {
+        photoMode = mode;
+        const inLesson = !!(S.tab === 'home' && S.courseId && S.lessonId);
+        document.getElementById('photo-course-wrap')?.classList.toggle('hidden', inLesson && photoMode !== 'new');
       },
-      handlePhotoFiles(inp) {
+      movePhoto(idx, dir) {
+        const target = idx + dir;
+        if (target < 0 || target >= photoFiles.length) return;
+        const tmp = photoFiles[idx];
+        photoFiles[idx] = photoFiles[target];
+        photoFiles[target] = tmp;
+        renderPhotoPreviews();
+      },
+      async handlePhotoFiles(inp) {
         const picked = Array.from(inp.files || []);
-        if (picked.length) {
-          const existingKeys = new Set(photoFiles.map(f => `${f.name}_${f.size}_${f.lastModified}`));
-          picked.forEach(f => {
-            const k = `${f.name}_${f.size}_${f.lastModified}`;
-            if (!existingKeys.has(k)) { photoFiles.push(f); existingKeys.add(k); }
-          });
-        }
         inp.value = '';
+        if (!picked.length) return;
+        const infoEl = document.getElementById('photo-file-info');
+        if (infoEl) infoEl.textContent = `사진 ${picked.length}장 페이지 분석 및 준비 중...`;
+        const existingKeys = new Set(photoFiles.map(x => x.baseKey || x.key || `${x.name}_${x.size}_${x.lastModified}`));
+        for (const f of picked) {
+          const baseKey = `${f.name}_${f.size}_${f.lastModified}`;
+          if (existingKeys.has(baseKey)) continue;
+          existingKeys.add(baseKey);
+          try {
+            const pages = await preparePhotoPages(f);
+            photoFiles.push(...pages);
+          } catch (e) {
+            photoFiles.push(f);
+          }
+        }
         renderPhotoPreviews();
       },
       removePhotoAt(idx) {
@@ -4933,6 +5515,28 @@ JSON 스키마:
         renderPhotoPreviews();
       },
       runPhotoConvert,
+      async testApiKey(inpId) {
+        const inp = document.getElementById(inpId);
+        const clean = sanitizeApiKey(inp?.value || S.apiKey || '');
+        if (!clean) { toast('확인할 API 키를 입력해 주세요.'); inp?.focus(); return; }
+        if (inp) inp.value = clean;
+        toast('API 키 연결을 확인하는 중...');
+        try {
+          const { model } = await callGeminiJson(clean, [{ text: '{"ok":true} JSON만 그대로 출력하세요.' }], true);
+          S.apiKey = clean;
+          S.apiKeyUpdatedAt = Date.now();
+          saveState();
+          if (S.firebaseUrl) pushFirebasePatch({ apiKey: S.apiKey, apiKeyUpdatedAt: S.apiKeyUpdatedAt });
+          toast(`✅ API 키 정상 작동 확인 완료! (${model})`);
+        } catch (err) {
+          toast(err.message || 'API 키 확인 실패');
+          const stEl = document.getElementById('photo-status');
+          if (stEl && inpId === 'inp-photo-key') {
+            stEl.classList.remove('hidden');
+            stEl.textContent = err.message || String(err);
+          }
+        }
+      },
       toggleKeyVis(id, btn) {
         const inp = document.getElementById(id);
         if (!inp) return;
@@ -4986,10 +5590,14 @@ JSON 스키마:
         document.getElementById('modal-settings')?.classList.remove('hidden');
       },
       saveSettings() {
-        S.apiKey = document.getElementById('set-api-key').value.trim();
+        const newKey = sanitizeApiKey(document.getElementById('set-api-key').value);
+        if (newKey !== S.apiKey) {
+          S.apiKey = newKey;
+          S.apiKeyUpdatedAt = Date.now();
+        }
         S.bandiUrl = document.getElementById('set-bandi-url').value.trim() || 'bandi://';
         saveState();
-        if (S.apiKey) pushFirebasePatch({ apiKey: S.apiKey });
+        if (S.apiKey) pushFirebasePatch({ apiKey: S.apiKey, apiKeyUpdatedAt: S.apiKeyUpdatedAt });
         closeModal('modal-settings');
         toast('설정이 저장되었습니다.');
       },
@@ -5093,12 +5701,21 @@ JSON 스키마:
     if (dropZone) {
       dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.opacity = '0.8'; });
       dropZone.addEventListener('dragleave', () => { dropZone.style.opacity = '1'; });
-      dropZone.addEventListener('drop', (e) => {
+      dropZone.addEventListener('drop', async (e) => {
         e.preventDefault();
         dropZone.style.opacity = '1';
         const files = Array.from(e.dataTransfer?.files || []).filter(f => /^image\/|\.(heic|heif)$/i.test(f.type || f.name));
         if (files.length) {
-          photoFiles.push(...files);
+          const infoEl = document.getElementById('photo-file-info');
+          if (infoEl) infoEl.textContent = `사진 ${files.length}장 페이지 분석 및 준비 중...`;
+          const existingKeys = new Set(photoFiles.map(x => x.baseKey || x.key || `${x.name}_${x.size}_${x.lastModified}`));
+          for (const f of files) {
+            const baseKey = `${f.name}_${f.size}_${f.lastModified}`;
+            if (existingKeys.has(baseKey)) continue;
+            existingKeys.add(baseKey);
+            const pages = await preparePhotoPages(f);
+            photoFiles.push(...pages);
+          }
           renderPhotoPreviews();
         }
       });
