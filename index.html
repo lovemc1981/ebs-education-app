@@ -1362,6 +1362,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <button type="button" onclick="app.backToCourse()" class="tb-btn px-2.5 py-1 text-xs">← 목록</button>
           <button type="button" onclick="app.toggleKoAll()" id="btn-ko-toggle" class="tb-btn px-2.5 py-1 text-xs">해석 숨김</button>
           <button type="button" onclick="app.openPhotoModal('append')" class="tb-btn px-2.5 py-1 text-xs text-[var(--acc)]">+사진추가</button>
+          <button type="button" onclick="app.openEditLessonModal()" class="tb-btn px-2.5 py-1 text-xs" title="오탈자 · 해석 직접 수정">✎수정</button>
         </div>
         <div class="flex items-center gap-1 shrink-0">
           <div class="inline-flex items-center rounded-[0.75rem] border border-[var(--line)] bg-[var(--card)] overflow-hidden shrink-0">
@@ -1760,20 +1761,42 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <input id="set-bandi-url" type="text" placeholder="bandi:// 또는 shortcuts://run-shortcut?name=반디" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--card)] font-mono text-xs">
           </div>
 
-          <button type="button" onclick="app.testLaunchBandiFromSettings()" class="tb-btn w-full py-1.5 text-[11px] text-[var(--acc)]">▶ 현재 기기에서 반디 실행 테스트</button>
+          <button type="button" onclick="app.testLaunchBandiFromSettings()" class="tb-btn w-full py-2 text-xs text-[var(--acc)]">▶ 현재 기기에서 반디 실행 테스트</button>
         </div>
+
         <button type="button" onclick="app.saveSettings()" class="tb-btn-acc w-full py-2.5 text-xs">설정 저장</button>
-      </div>
-      <hr class="border-[var(--line)]">
-      <div class="space-y-2 text-xs">
-        <button type="button" onclick="app.closeModal('modal-settings');app.openTypoModal()" class="tb-btn w-full py-2.5">🔤 언어별 글꼴 · 행간 · 자간 설정</button>
-        <button type="button" onclick="app.normalizeAllLessonsNow()" class="tb-btn w-full py-2.5">✨ 전 회차 최신 교재 레이아웃 일괄 정리</button>
-        <button type="button" onclick="app.downloadHtmlFile()" class="tb-btn-acc w-full py-2.5">⬇ API 키·동기화 내장 index.html 다운로드</button>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="app.exportBackup()" class="tb-btn py-2">📤 JSON 백업</button>
-          <label class="tb-btn py-2 cursor-pointer">📥 JSON 복원<input type="file" accept=".json,application/json" class="sr-only" onchange="app.importBackup(this)"></label>
+
+        <div class="pt-1 border-t border-[var(--line)] space-y-2">
+          <button type="button" onclick="app.closeModal('modal-settings');app.openTypoModal()" class="tb-btn w-full py-2.5 text-xs">🔤 언어별 글꼴 · 행간 · 자간 설정</button>
+          <button type="button" onclick="app.normalizeAllLessonsNow()" class="tb-btn w-full py-2.5 text-xs">✨ 전 회차 최신 교재 레이아웃 일괄 정리</button>
+          <button type="button" onclick="app.downloadHtmlFile()" class="tb-btn-acc w-full py-2.5 text-xs">⬇ API 키·동기화 내장 index.html 다운로드</button>
+          <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+            <button type="button" onclick="app.exportBackup()" class="tb-btn py-2 text-[11px]">JSON 백업</button>
+            <label class="tb-btn py-2 text-[11px] cursor-pointer">
+              <span>백업 복원</span>
+              <input type="file" accept=".json,application/json" class="sr-only" onchange="app.importBackup(this)">
+            </label>
+            <button type="button" onclick="app.askConfirm('샘플 데이터 상태로 초기화할까요? (API 키와 동기화 주소는 유지됩니다)',()=&gt;app.resetAllData())" class="tb-btn py-2 text-[11px] text-red-600">초기화</button>
+          </div>
         </div>
-        <button type="button" onclick="app.askConfirm('기본 교재 데이터로 초기화할까요? (저장된 API 키와 동기화 주소는 그대로 유지됩니다.)', ()=&gt;app.resetAllData())" class="tb-btn w-full py-2 text-red-600">초기 샘플 데이터로 리셋</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lesson Text Direct Edit Modal -->
+  <div id="modal-edit-lesson" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-edit-lesson')">
+    <div class="modal-box space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold">회차 문장 · 해석 직접 수정</h3>
+          <p class="text-[11px] text-[var(--muted)] font-semibold">오탈자나 해석을 바로 고치고 저장할 수 있습니다</p>
+        </div>
+        <button type="button" onclick="app.closeModal('modal-edit-lesson')" class="tb-btn w-7 h-7 text-xs">✕</button>
+      </div>
+      <div id="edit-lesson-body" class="space-y-3 max-h-[64vh] overflow-y-auto pr-0.5 text-xs"></div>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" onclick="app.closeModal('modal-edit-lesson')" class="tb-btn px-4 py-2.5 text-xs">취소</button>
+        <button type="button" onclick="app.saveEditedLesson()" class="tb-btn-acc flex-1 py-2.5 text-xs">수정 내용 저장</button>
       </div>
     </div>
   </div>
@@ -2674,6 +2697,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     let photoAutoSplit = true;
     let photoQueue = [];
     let photoBusy = false;
+    let editingLessonDraft = null;
 
     /* Dynamic Lexicon Indexed from Loaded Lessons */
     const LESSON_LEXICON = { en: {}, ja: {} };
@@ -2818,6 +2842,29 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return /^(answers?|정답(?:\s*및\s*해설)?|해답|모범\s*답안)$/i.test(t);
     }
 
+    /* Sanitize Korean translation / subtitle fields against spine-shadow Katakana OCR glitches */
+    function sanitizeKoreanOcrText(raw) {
+      let s = String(raw ?? '');
+      if (!s) return s;
+      // Fix common multilingual token glitch: 에어컨 <-> エアコン -> "エ에컨" / "エ어컨"
+      s = s.replace(/エ[에어]컨/g, '에어컨');
+      s = s.replace(/エアコン(?=[이가을를은는도만에서으.,!?~\s]|$)/g, '에어컨');
+      // Fix Katakana prolonged sound mark mixed next to Hangul or digits
+      s = s.replace(/([가-힣0-9])ー([가-힣0-9])/g, '$1-$2');
+      // Fix isolated Katakana phonetic lookalikes adjacent to Hangul syllables
+      const kataToKo = {
+        'エ': '에', 'ア': '아', 'イ': '이', 'オ': '오', 'ウ': '우',
+        'カ': '카', 'キ': '키', 'ク': '쿠', 'ケ': '케', 'コ': '코',
+        'サ': '사', 'シ': '시', 'ス': '스', 'セ': '세', 'ソ': '소',
+        'タ': '타', 'チ': '치', 'ツ': '츠', 'テ': '테', 'ト': '토',
+        'ナ': '나', 'ニ': '니', 'ヌ': '누', 'ネ': '네', 'ノ': '노',
+        'マ': '마', 'ミ': '미', 'ム': '무', 'メ': '메', 'モ': '모',
+        'ラ': '라', 'リ': '리', 'ル': '루', 'レ': '레', 'ロ': '로'
+      };
+      s = s.replace(/([\u30A1-\u30FA])(?=[가-힣])|(?<=[가-힣])([\u30A1-\u30FA])/g, m => kataToKo[m] || m);
+      return s;
+    }
+
     function parseNumberedAnswers(rawText) {
       const map = {};
       const lines = String(rawText || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
@@ -2834,6 +2881,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function normalizeLesson(lesson) {
       if (!lesson || typeof lesson !== 'object') return lesson;
       if (!Array.isArray(lesson.sections)) lesson.sections = [];
+      const isEnCourse = lesson.courseId !== 'ja';
+
+      if (lesson.sub) lesson.sub = sanitizeKoreanOcrText(lesson.sub);
+      if (isEnCourse && lesson.title) lesson.title = sanitizeKoreanOcrText(lesson.title);
 
       const rawSecs = lesson.sections.filter(Boolean);
       const cleaned = [];
@@ -2841,6 +2892,45 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       for (let i = 0; i < rawSecs.length; i++) {
         const sec = JSON.parse(JSON.stringify(rawSecs[i]));
         const next = rawSecs[i + 1];
+
+        if (sec.desc) sec.desc = sanitizeKoreanOcrText(sec.desc);
+        if (isEnCourse && sec.title) sec.title = sanitizeKoreanOcrText(sec.title);
+
+        // Clean Korean OCR artifacts & recover dropped short pre-parenthesis translations
+        if (sec.type === 'dialogue' && Array.isArray(sec.lines)) {
+          sec.lines.forEach(line => {
+            if (!line) return;
+            if (isEnCourse && line.spk) line.spk = sanitizeKoreanOcrText(line.spk);
+            if (isEnCourse && line.text) line.text = sanitizeKoreanOcrText(line.text);
+            if (line.ko) line.ko = sanitizeKoreanOcrText(line.ko);
+            if (
+              isEnCourse &&
+              /^I['’]m on it[.!]\s*\(/i.test(String(line.text || '').trim()) &&
+              /^\((?:번호|다이얼|전화)/.test(String(line.ko || '').trim())
+            ) {
+              line.ko = `내가 할게. ${String(line.ko).trim()}`;
+            }
+          });
+        } else if (sec.type === 'expr' && Array.isArray(sec.items)) {
+          sec.items.forEach(it => {
+            if (!it) return;
+            if (it.mean) it.mean = sanitizeKoreanOcrText(it.mean);
+            if (it.note) it.note = sanitizeKoreanOcrText(it.note);
+            if (it.def) it.def = sanitizeKoreanOcrText(it.def);
+            if (Array.isArray(it.ex)) {
+              it.ex.forEach(e => { if (e && e.ko) e.ko = sanitizeKoreanOcrText(e.ko); });
+            }
+          });
+        } else if ((sec.type === 'drill' || sec.type === 'quiz') && Array.isArray(sec.items)) {
+          sec.items.forEach(it => {
+            if (!it) return;
+            if (it.ko) it.ko = sanitizeKoreanOcrText(it.ko);
+            if (isEnCourse && it.q) it.q = sanitizeKoreanOcrText(it.q);
+          });
+        } else if ((sec.type === 'tip' || sec.type === 'text') && isEnCourse) {
+          if (sec.body) sec.body = sanitizeKoreanOcrText(sec.body);
+          if (sec.text) sec.text = sanitizeKoreanOcrText(sec.text);
+        }
 
         // 1) Upgrade single-item POWER Vocab chip + definition tip/text box into large-font expr card
         if (
@@ -2861,8 +2951,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             title: sec.title && String(sec.title).trim() ? sec.title : 'POWER Vocab',
             items: [{
               head: it.word || it.head || '',
-              mean: it.mean || '',
-              note: noteText
+              mean: sanitizeKoreanOcrText(it.mean || ''),
+              note: isEnCourse ? sanitizeKoreanOcrText(noteText) : noteText
             }]
           });
           continue;
@@ -2874,7 +2964,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           sec.items.forEach(item => {
             if (!item) return;
             const w = String(item.word || '').trim();
-            const m = String(item.mean || '').trim();
+            const m = sanitizeKoreanOcrText(String(item.mean || '').trim());
             if (!w && !m) return;
             const wRows = w.split(/\n+/).map(s => s.trim()).filter(Boolean);
             const mRows = m.split(/\n+/).map(s => s.trim()).filter(Boolean);
@@ -2920,7 +3010,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function normalizeAllLessonsInPlace() {
       if (!Array.isArray(S.lessons)) return;
-      S.lessons.forEach(l => normalizeLesson(l));
+      let repairedAny = false;
+      S.lessons.forEach(l => {
+        if (!l) return;
+        const snapBefore = JSON.stringify({ title: l.title, sub: l.sub, sections: l.sections });
+        normalizeLesson(l);
+        const snapAfter = JSON.stringify({ title: l.title, sub: l.sub, sections: l.sections });
+        if (snapBefore !== snapAfter) {
+          l.updatedAt = Math.max(Number(l.updatedAt || 0) + 1, Date.now());
+          repairedAny = true;
+        }
+      });
+      if (repairedAny) saveState();
     }
 
     function rebuildLessonLexicon() {
@@ -4651,7 +4752,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       cvs.height = dh;
       const ctx = cvs.getContext('2d');
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
-      return cvs.toDataURL('image/jpeg', photoFastMode ? 0.82 : 0.9);
+      return cvs.toDataURL('image/jpeg', photoFastMode ? 0.88 : 0.93);
     }
 
     const GEMINI_MODELS_FAST = [
@@ -4802,12 +4903,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const langPrompt = courseId === 'ja'
         ? `This is a page from EBS 'たのしい 중급 일본어'.
 - Preserve Japanese Kanji with furigana in exact bracket notation: 漢字[かんじ] (e.g. 丸[まる]ごと, 採[と]れる).
-- If this page contains ONLY the Korean translation of the preceding Japanese dialogue (no Japanese main sentences), output a section { "type": "dialogue_ko", "lines": [{ "spk": "Speaker", "ko": "Korean translation" }] }.
+- COMPLETE DIALOGUE & TRANSLATION RULE (CRITICAL): Transcribe EVERY SINGLE SENTENCE, short opening response, and parenthetical stage direction in each speaker's turn completely from the very first character right after the speaker name (even near the center book-spine shadow) to the very end. NEVER omit short sentences printed before or after parentheses!
+- KOREAN ORTHOGRAPHY RULE: All Korean translation fields ("sub", "ko", "mean", "note", "desc") MUST be written strictly in pure Korean Hangul (가-힣) without mixing Japanese Katakana characters inside Korean words (e.g. write "에어컨이", never "エ에컨이").
+- If 1-2 clipped characters from the opposite facing page appear beyond the center book spine crease at the far left/right edge, ignore those clipped margin fragments.
+- If this page contains ONLY the Korean translation of the preceding Japanese dialogue (no Japanese main sentences), output a section { "type": "dialogue_ko", "lines": [{ "spk": "Speaker", "ko": "Complete Korean translation of the speaker's entire turn" }] }.
 - For fill-in-the-blank exercises, wrap the blank answer in {{...}} (including furigana if any, e.g. {{丸[まる]ごと}}) and put underlined kanji reading targets in <u>...</u> with the reading answer in ansSent.
 - Never output a separate ANSWERS section box.`
-        : `This is a page from EBS 'POWER ENGLISH'.
+        : `This is a page from EBS 'POWER ENGLISH' (an English-Korean textbook).
+- LANGUAGE & ORTHOGRAPHY RULE (CRITICAL): This textbook contains ONLY English and Korean (Hangul, 가-힣). NEVER output any Japanese Katakana (ァ-ヶ, such as エ, ロ, ー, ニ, カ) or Hiragana (ぁ-ん) or Kanji anywhere! Decode blurry Korean letters near the book spine shadow into valid Korean Hangul words using context (for example, write "에어컨이", NEVER "エ에컨이").
+- COMPLETE DIALOGUE & TRANSLATION RULE (CRITICAL): In both English dialogue ("dialogue") and Korean translation ("dialogue_ko"), transcribe EVERY SINGLE SENTENCE, short opening response, interjection, and parenthetical stage direction (e.g. "(dialing)", "(번호를 누르며)", "(on phone)", "(통화 중)") in each speaker's turn word-for-word from the very first word right after the speaker name to the end. Pay special attention to the left margin near the book spine crease and NEVER omit short sentences printed before parentheses (for example, in "내가 할게. (번호를 누르며) 오늘이나..." translating "I'm on it. (dialing) Hopefully...", you MUST include "내가 할게." before "(번호를 누르며)"!).
+- If 1-2 clipped characters from the opposite facing page appear beyond the center book spine crease at the far left/right edge, ignore those clipped margin fragments.
 - Remove footnote asterisks (*) attached to words inside sentences (e.g. write "gave out" instead of "*gave out", "shot" instead of "*shot"), and put any bottom footnote vocabulary definitions into a "notes" section.
-- If this page contains ONLY the Korean translation counterpart of the English POWER Dialog (e.g. Korean title "...: 1부" and Korean speaker turns like 엠마/제이크 without English dialogue lines), put the Korean title in "sub" and output a section { "type": "dialogue_ko", "lines": [{ "spk": "Speaker", "ko": "Korean translation line" }] }.
+- If this page contains ONLY the Korean translation counterpart of the English POWER Dialog (e.g. Korean title "...: 1부" and Korean speaker turns like 엠마/제이크 without English dialogue lines), put the Korean title in "sub" and output a section { "type": "dialogue_ko", "lines": [{ "spk": "Speaker", "ko": "Complete Korean translation of the speaker's entire turn" }] }.
 - For POWER Note / Power Expressions, output an "expr" section with each expression's head, mean, note (definition/explanation), and ex (example sentences + Korean translations).
 - If there is a POWER Vocab main expression + definition, output it as an "expr" section titled "POWER Vocab" with head, mean, and note.
 - For POWER Practice / Pattern exercises, put each question in a "quiz" section and attach its English answer from the ANSWERS box directly into each item's "ansSent" field. NEVER output a separate ANSWERS section at the bottom.`;
@@ -4898,178 +5005,275 @@ Return ONLY valid JSON matching this schema:
       return String(str || '').replace(/(^|[\s([{"'“‘])\*(?=[A-Za-z])/g, '$1');
     }
 
-    function filterAndMergeConvertedPages(results, mode) {
-      const valid = (results || []).filter(r => r && typeof r === 'object');
-      if (!valid.length) {
-        return { mainBadge: '', mainTitle: '', mainSub: '', mergedSections: [], excludedCount: 0, usedModel: '' };
+    function countTurnSentences(str) {
+      const cleaned = String(str || '')
+        .replace(/[\(（][^\)）]*[\)）]/g, ' ')
+        .replace(/\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|vs|etc|A\/C|U\.S|a\.m|p\.m)\./gi, '')
+        .trim();
+      if (!cleaned) return 0;
+      const parts = cleaned.split(/[.!?。！？]+/).map(s => s.trim()).filter(Boolean);
+      return parts.length || 1;
+    }
+
+    function needsDialogueKoRepair(origLines, koLines) {
+      if (!Array.isArray(origLines) || !origLines.length || !Array.isArray(koLines)) return false;
+      if (origLines.length !== koLines.length) return true;
+
+      for (let i = 0; i < origLines.length; i++) {
+        const orig = String(origLines[i]?.text || '').trim();
+        const ko = String(koLines[i] || '').trim();
+        if (!ko) return true;
+        // Stray Japanese Kana inside Korean translation
+        if (/[\u3040-\u30FF]/.test(ko)) return true;
+        // Original has a sentence/phrase BEFORE parenthetical stage direction "(...)" while Korean starts directly with "(...)"
+        const origHasPreParen = /^[^\(（\s][^\(（]{1,}[\(（][^\)）]+[\)）]/.test(orig);
+        const koStartsParen = /^[\(（][^\)）]+[\)）]/.test(ko);
+        if (origHasPreParen && koStartsParen) return true;
+        // Original has text AFTER "(...)" while Korean ends at ")"
+        const origHasPostParen = /[\(（][^\)）]+[\)）]\s*[^\)）\s]{2,}/.test(orig);
+        const koEndsParen = /[\(（][^\)）]+[\)）]\s*$/.test(ko);
+        if (origHasPostParen && koEndsParen) return true;
+        // Multi-sentence original turn compressed into abnormally short single Korean clause
+        const origSents = countTurnSentences(orig);
+        const koSents = countTurnSentences(ko);
+        if (origSents >= 2 && koSents < origSents && ko.length < orig.length * 0.42) return true;
       }
+      return false;
+    }
 
-      const hasRealLesson = valid.some(r => r.pageRole !== 'toc_intro');
-      let startIdx = 0;
-      let endIdx = valid.length;
+    async function repairPairedDialogueTranslations(results, queue, courseId, apiKey, statusEl) {
+      if (!Array.isArray(results) || results.length < 2) return;
+      const isKoreanOnlyLine = s => /[가-힣]/.test(s || '') && !/[A-Za-z\u3040-\u30FF\u4E00-\u9FFF]/.test(s || '');
 
-      if (mode !== 'append') {
-        const coverIndices = [];
-        valid.forEach((r, idx) => {
-          if (r.pageRole !== 'toc_intro' && r.isLessonCover) coverIndices.push(idx);
-        });
-        if (coverIndices.length > 0) {
-          const firstCover = coverIndices[0];
-          // If the right half of the 1st 2-page spread is the Lesson Cover, exclude index 0 (TOC or previous lesson's last page)
-          if (firstCover === 1 && valid.length >= 2) {
-            startIdx = 1;
-          }
-          const firstCode = normalizeCoverCode(valid[firstCover]?.coverLessonId);
-          for (let k = 1; k < coverIndices.length; k++) {
-            const nextCover = coverIndices[k];
-            const nextCode = normalizeCoverCode(valid[nextCover]?.coverLessonId);
-            if (!firstCode || !nextCode || nextCode !== firstCode) {
-              endIdx = nextCover;
-              break;
+      let lastDlgLines = null;
+      for (let idx = 0; idx < results.length; idx++) {
+        const r = results[idx];
+        if (!r || typeof r !== 'object' || !Array.isArray(r.sections)) continue;
+
+        const koSec = r.sections.find(s =>
+          s?.type === 'dialogue_ko' ||
+          (s?.type === 'dialogue' && Array.isArray(s.lines) && s.lines.length > 0 && s.lines.every(l => isKoreanOnlyLine(l.text || '') && !l.ko))
+        );
+
+        if (koSec && lastDlgLines && queue[idx]?.dataUrl) {
+          const koStrings = (koSec.lines || []).map(l => String(l.ko || l.text || '').trim());
+          if (needsDialogueKoRepair(lastDlgLines, koStrings)) {
+            try {
+              if (statusEl) statusEl.textContent = '🔍 대화문·한국어 해석 누락 문장 정밀 대조 보정 중...';
+              const base64 = queue[idx].dataUrl.split(',')[1];
+              const numberedOrig = lastDlgLines
+                .map((l, i) => `${i + 1}. [${l.spk || 'Speaker'}] ${stripFurigana(l.text || '')}`)
+                .join('\n');
+              const verifyPrompt = `This image is the Korean translation page corresponding 1-to-1 to these ${lastDlgLines.length} original dialogue turns:
+${numberedOrig}
+
+Re-read EVERY Korean turn on the image carefully from the very first syllable right after each speaker name (including words in the left book-spine shadow!) to the very last syllable:
+1. Return ONLY valid JSON: { "sub": "Korean title on top of page if present else empty", "lines": [{ "spk": "Korean speaker name", "ko": "Complete Korean translation of that turn" }] } with EXACTLY ${lastDlgLines.length} items in "lines".
+2. NEVER omit short opening sentences printed before parenthetical stage directions like "(번호를 누르며)" or "(통화 중)" (for example, make sure the Korean sentence translating any clause before "(...)" is included verbatim!).
+3. Write strictly in pure Korean Hangul (가-힣), numbers, and punctuation — NEVER output Japanese Katakana characters (such as エ, ロ, ー) inside Korean words (e.g., write "에어컨이", never "エ에컨이").`;
+
+              const model = cachedWorkingGeminiModel || 'gemini-3.8-flash';
+              const verified = await requestSingleModelConvert(model, verifyPrompt, base64, apiKey, false);
+              if (verified && Array.isArray(verified.lines) && verified.lines.length === lastDlgLines.length) {
+                koSec.type = 'dialogue_ko';
+                koSec.lines = verified.lines.map(vl => ({
+                  spk: sanitizeKoreanOcrText(String(vl?.spk || '').trim()),
+                  ko: sanitizeKoreanOcrText(String(vl?.ko || vl?.text || '').trim())
+                }));
+                if (verified.sub && !r.sub) {
+                  r.sub = sanitizeKoreanOcrText(String(verified.sub).trim());
+                }
+              }
+            } catch (e) {
+              // Fall back gracefully to initial OCR result + sanitizer
             }
           }
+          continue;
+        }
+
+        const dlgSec = r.sections.find(s => s?.type === 'dialogue' && Array.isArray(s.lines) && s.lines.length > 0);
+        if (dlgSec) {
+          lastDlgLines = dlgSec.lines;
         }
       }
+    }
 
-      let active = valid
-        .slice(startIdx, endIdx)
-        .filter(r => !(hasRealLesson && r.pageRole === 'toc_intro'));
-      if (!active.length) active = valid;
-      const excludedCount = Math.max(0, valid.length - active.length);
-
+    function filterAndMergeConvertedPages(results, mode) {
       let mainBadge = '';
       let mainTitle = '';
       let mainSub = '';
-      const coverPage = active.find(r => r.isLessonCover);
-      if (coverPage) {
-        mainBadge = String(coverPage.badge || '').trim();
-        mainTitle = cleanFootnoteStars(String(coverPage.title || '').trim());
-        mainSub = String(coverPage.sub || '').trim();
-      }
-
+      let primaryCoverCode = '';
+      let seenLessonContent = false;
+      let stopAtNextLesson = false;
+      let excludedCount = 0;
       const mergedSections = [];
       const isKoreanOnlyText = s => /[가-힣]/.test(s || '') && !/[A-Za-z\u3040-\u30FF\u4E00-\u9FFF]/.test(s || '');
 
-      active.forEach(r => {
-        const rSections = Array.isArray(r.sections) ? r.sections : [];
-        const isKoTransPage = rSections.length > 0 && rSections.every(s =>
-          s?.type === 'dialogue_ko' ||
-          (s?.type === 'dialogue' && Array.isArray(s.lines) && s.lines.length > 0 && s.lines.every(l => isKoreanOnlyText(l.text || '')))
-        );
-
-        if (!mainBadge && r.badge && !isKoTransPage) mainBadge = String(r.badge).trim();
-        if (!mainTitle && r.title && !isKoTransPage && !isKoreanOnlyText(r.title)) {
-          mainTitle = cleanFootnoteStars(String(r.title).trim());
+      for (const page of (results || [])) {
+        if (!page || typeof page !== 'object') continue;
+        if (stopAtNextLesson) {
+          excludedCount++;
+          continue;
         }
-        if (!mainSub) {
-          if (r.sub) mainSub = String(r.sub).trim();
-          else if (isKoTransPage && r.title && isKoreanOnlyText(r.title)) mainSub = String(r.title).trim();
+        if (page.pageRole === 'toc_intro') {
+          excludedCount++;
+          continue;
         }
 
-        rSections.forEach(sec => {
-          if (!sec || typeof sec !== 'object') return;
-          const isDlgKo =
+        const isCover = Boolean(page.isLessonCover);
+        const coverCode = normalizeCoverCode(page.coverLessonId || page.badge || '');
+
+        if (mode !== 'append' && isCover) {
+          if (!primaryCoverCode && !seenLessonContent) {
+            primaryCoverCode = coverCode || '__first__';
+          } else if (
+            (primaryCoverCode && coverCode && coverCode !== primaryCoverCode) ||
+            (!primaryCoverCode && seenLessonContent)
+          ) {
+            stopAtNextLesson = true;
+            excludedCount++;
+            continue;
+          }
+        }
+
+        seenLessonContent = true;
+        if (!mainBadge && page.badge) mainBadge = String(page.badge).trim();
+        if (!mainTitle && page.title && !isKoreanOnlyText(page.title)) {
+          mainTitle = cleanFootnoteStars(String(page.title).trim());
+        }
+        if (!mainSub && page.sub) {
+          mainSub = sanitizeKoreanOcrText(String(page.sub).trim());
+        } else if (!mainSub && page.title && isKoreanOnlyText(page.title) && mainTitle) {
+          mainSub = sanitizeKoreanOcrText(String(page.title).trim());
+        }
+
+        for (const rawSec of (page.sections || [])) {
+          if (!rawSec || typeof rawSec !== 'object') continue;
+          const sec = JSON.parse(JSON.stringify(rawSec));
+
+          const isKoCounterpart =
             sec.type === 'dialogue_ko' ||
-            (sec.type === 'dialogue' && Array.isArray(sec.lines) && sec.lines.length > 0 && sec.lines.every(l => isKoreanOnlyText(l.text || '') && !l.ko));
+            (sec.type === 'dialogue' &&
+              Array.isArray(sec.lines) &&
+              sec.lines.length > 0 &&
+              sec.lines.every(l => isKoreanOnlyText(l.text || '') && !l.ko));
 
-          if (isDlgKo) {
-            const koLines = (sec.lines || []).map(l => String(l.ko || l.text || '').trim()).filter(Boolean);
-            const prevDlg = [...mergedSections].reverse().find(ms => ms.type === 'dialogue' && Array.isArray(ms.lines) && ms.lines.length > 0);
-            if (prevDlg && koLines.length > 0) {
-              if (koLines.length === prevDlg.lines.length) {
-                prevDlg.lines.forEach((pl, i) => { pl.ko = koLines[i]; });
-                return;
-              }
-              if (prevDlg.lines.every(pl => !String(pl.ko || '').trim())) {
-                prevDlg.lines.forEach((pl, i) => { if (koLines[i]) pl.ko = koLines[i]; });
-                return;
-              }
+          if (isKoCounterpart && Array.isArray(sec.lines)) {
+            const prevDlg = [...mergedSections].reverse().find(
+              s => s.type === 'dialogue' && Array.isArray(s.lines) && s.lines.length > 0
+            );
+            if (prevDlg) {
+              sec.lines.forEach((kl, idx) => {
+                const koLine = sanitizeKoreanOcrText(String(kl.ko || kl.text || '').trim());
+                if (prevDlg.lines[idx] && koLine && !prevDlg.lines[idx].ko) {
+                  prevDlg.lines[idx].ko = koLine;
+                }
+              });
+              continue;
             }
-            mergedSections.push({
-              type: 'dialogue',
-              title: sec.title || '',
-              lines: (sec.lines || []).map(l => ({ spk: l.spk || '', text: l.text || l.ko || '', ko: '' }))
-            });
-            return;
           }
 
           if (sec.type === 'dialogue' && Array.isArray(sec.lines)) {
-            sec.lines = sec.lines.map(l => Object.assign({}, l, { text: cleanFootnoteStars(l?.text || '') }));
+            sec.lines = sec.lines.map(l => ({
+              spk: String(l?.spk || '').trim(),
+              text: cleanFootnoteStars(String(l?.text || '').trim()),
+              ko: sanitizeKoreanOcrText(String(l?.ko || '').trim())
+            })).filter(l => l.text || l.ko);
+            if (!sec.lines.length) continue;
           } else if (sec.type === 'expr' && Array.isArray(sec.items)) {
-            sec.items = sec.items.map(it => Object.assign({}, it, {
-              head: cleanFootnoteStars(it?.head || ''),
-              ex: Array.isArray(it?.ex) ? it.ex.map(e => Object.assign({}, e, { text: cleanFootnoteStars(e?.text || '') })) : it?.ex
-            }));
+            sec.items.forEach(it => {
+              if (!it) return;
+              if (it.head) it.head = cleanFootnoteStars(String(it.head).trim());
+              if (it.mean) it.mean = sanitizeKoreanOcrText(String(it.mean).trim());
+              if (it.note) it.note = sanitizeKoreanOcrText(String(it.note).trim());
+              if (Array.isArray(it.ex)) {
+                it.ex.forEach(e => {
+                  if (!e) return;
+                  if (e.text) e.text = cleanFootnoteStars(String(e.text).trim());
+                  if (e.ko) e.ko = sanitizeKoreanOcrText(String(e.ko).trim());
+                });
+              }
+            });
+          } else if ((sec.type === 'quiz' || sec.type === 'drill') && Array.isArray(sec.items)) {
+            sec.items.forEach(it => {
+              if (!it) return;
+              if (it.q) it.q = cleanFootnoteStars(String(it.q).trim());
+              if (it.ko) it.ko = sanitizeKoreanOcrText(String(it.ko).trim());
+            });
           }
-          mergedSections.push(sec);
-        });
-      });
 
-      const usedModel = active.find(r => r._usedModel)?._usedModel || cachedWorkingGeminiModel || '';
-      return { mainBadge, mainTitle, mainSub, mergedSections, excludedCount, usedModel };
+          mergedSections.push(sec);
+        }
+      }
+
+      if (!mainTitle) {
+        const anyTitled = (results || []).find(p => p && p.pageRole !== 'toc_intro' && p.title);
+        if (anyTitled) mainTitle = cleanFootnoteStars(String(anyTitled.title).trim());
+      }
+
+      return { mainBadge, mainTitle, mainSub, mergedSections, excludedCount };
     }
 
-    /* 14. Firebase 3-Device Real-Time Sync */
-    async function pushFirebasePatch(patch) {
+    /* 14. Firebase 3-Device Real-Time Sync Helpers */
+    async function pushFirebasePatch(patchObj) {
       const base = normalizeFbUrl(S.firebaseUrl);
-      if (!base) return;
+      if (!base || !patchObj) return;
       try {
         await fetch(`${base}/ebs_studio.json`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(patch)
+          body: JSON.stringify(patchObj)
         });
       } catch (e) {}
     }
 
     function mergeRemoteData(remote) {
-      if (!remote || typeof remote !== 'object') return false;
+      if (!remote || typeof remote !== 'object') return;
       let changed = false;
-
-      if (remote.apiKey && (Number(remote.apiKeyUpdatedAt) || 0) > (Number(S.apiKeyUpdatedAt) || 0)) {
-        S.apiKey = sanitizeApiKey(remote.apiKey);
-        S.apiKeyUpdatedAt = Number(remote.apiKeyUpdatedAt) || Date.now();
-        safeSetStorage(DEDICATED_KEY_STORAGE, S.apiKey);
-        syncApiKeyInputsUI();
-        changed = true;
-      }
 
       if (remote.deletedLessons && typeof remote.deletedLessons === 'object') {
         Object.entries(remote.deletedLessons).forEach(([id, ts]) => {
-          if (!S.deletedLessons[id] || ts > S.deletedLessons[id]) {
-            S.deletedLessons[id] = ts;
+          if (!S.deletedLessons[id] || Number(ts) > Number(S.deletedLessons[id])) {
+            S.deletedLessons[id] = Number(ts) || Date.now();
             changed = true;
           }
         });
       }
 
-      if (remote.lessons && typeof remote.lessons === 'object') {
-        const localMap = new Map((S.lessons || []).map(l => [l.id, l]));
-        Object.values(remote.lessons).forEach(rl => {
+      if (Array.isArray(remote.lessons)) {
+        const map = new Map();
+        (S.lessons || []).forEach(l => {
+          if (l && l.id && !S.deletedLessons[l.id]) map.set(l.id, l);
+        });
+        remote.lessons.forEach(rl => {
           if (!rl || !rl.id || S.deletedLessons[rl.id]) return;
-          const loc = localMap.get(rl.id);
-          if (!loc || (Number(rl.updatedAt) || 0) > (Number(loc.updatedAt) || 0)) {
-            localMap.set(rl.id, normalizeLesson(rl));
+          const loc = map.get(rl.id);
+          if (!loc || Number(rl.updatedAt || 0) > Number(loc.updatedAt || 0)) {
+            map.set(rl.id, normalizeLesson(JSON.parse(JSON.stringify(rl))));
             changed = true;
           }
         });
-        if (changed) S.lessons = Array.from(localMap.values()).filter(l => !S.deletedLessons[l.id]);
+        const nextLessons = Array.from(map.values());
+        if (nextLessons.length !== (S.lessons || []).length) changed = true;
+        S.lessons = nextLessons;
       }
 
-      if (remote.vocab && typeof remote.vocab === 'object') {
-        const vMap = new Map((S.vocab || []).map(v => [v.id, v]));
-        Object.values(remote.vocab).forEach(rv => {
-          if (rv && rv.id && !vMap.has(rv.id)) {
-            vMap.set(rv.id, rv);
+      if (Array.isArray(remote.vocab)) {
+        const seen = new Set((S.vocab || []).map(v => `${v.lang}:${String(v.word || '').toLowerCase()}`));
+        remote.vocab.forEach(rv => {
+          if (!rv || !rv.word) return;
+          const key = `${rv.lang}:${String(rv.word).toLowerCase()}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            S.vocab.push(rv);
             changed = true;
           }
         });
-        S.vocab = Array.from(vMap.values());
       }
 
       if (remote.inks && typeof remote.inks === 'object') {
         Object.entries(remote.inks).forEach(([lid, strokes]) => {
-          if (Array.isArray(strokes) && JSON.stringify(S.inks[lid] || []) !== JSON.stringify(strokes)) {
+          if (Array.isArray(strokes) && (!Array.isArray(S.inks[lid]) || strokes.length > S.inks[lid].length)) {
             S.inks[lid] = strokes;
             changed = true;
           }
@@ -5078,76 +5282,76 @@ Return ONLY valid JSON matching this schema:
 
       if (remote.customDict && typeof remote.customDict === 'object') {
         Object.entries(remote.customDict).forEach(([k, v]) => {
-          if (S.customDict[k] !== v) {
+          if (v && S.customDict[k] !== v) {
             S.customDict[k] = v;
             changed = true;
           }
         });
       }
 
-      if (remote.bandiCfg && typeof remote.bandiCfg === 'object') {
-        const rTs = Number(remote.bandiCfg.updatedAt) || 0;
-        const lTs = Number(S.bandiCfgUpdatedAt) || 0;
-        if (rTs > lTs) {
-          if (remote.bandiCfg.mode) S.bandiMode = remote.bandiCfg.mode;
-          if (remote.bandiCfg.iosMethod) S.bandiIosMethod = remote.bandiCfg.iosMethod;
-          if (remote.bandiCfg.shortcut) S.bandiShortcut = remote.bandiCfg.shortcut;
-          if (remote.bandiCfg.androidMethod) S.bandiAndroidMethod = remote.bandiCfg.androidMethod;
-          if (remote.bandiCfg.url) S.bandiUrl = remote.bandiCfg.url;
-          S.bandiCfgUpdatedAt = rTs;
-          changed = true;
-        }
+      if (remote.apiKey && Number(remote.apiKeyUpdatedAt || 0) > Number(S.apiKeyUpdatedAt || 0)) {
+        S.apiKeyUpdatedAt = Number(remote.apiKeyUpdatedAt);
+        persistApiKeyEverywhere(remote.apiKey, false);
+        changed = true;
+      }
+
+      if (remote.bandiCfg && Number(remote.bandiCfg.updatedAt || 0) > Number(S.bandiCfgUpdatedAt || 0)) {
+        S.bandiMode = remote.bandiCfg.mode || S.bandiMode;
+        S.bandiIosMethod = remote.bandiCfg.iosMethod || S.bandiIosMethod;
+        S.bandiShortcut = remote.bandiCfg.shortcut || S.bandiShortcut;
+        S.bandiAndroidMethod = remote.bandiCfg.androidMethod || S.bandiAndroidMethod;
+        S.bandiUrl = remote.bandiCfg.url || S.bandiUrl;
+        S.bandiCfgUpdatedAt = Number(remote.bandiCfg.updatedAt);
+        changed = true;
       }
 
       if (changed) {
         rebuildLessonLexicon();
         saveState();
-        render();
+        syncApiKeyInputsUI();
+        syncBandiSettingsUI();
+        if (!isDrawingStroke && !photoBusy) render();
       }
-      return changed;
     }
 
     async function syncNow(pushLocal = false, showToast = false) {
       const base = normalizeFbUrl(S.firebaseUrl);
       if (!base) {
-        if (showToast) toast('먼저 Firebase Realtime Database 주소를 입력해 주세요.');
+        if (showToast) toast('먼저 Firebase 주소를 입력·저장해 주세요.');
         return;
       }
       try {
-        const res = await fetch(`${base}/ebs_studio.json`);
-        if (res.ok) {
-          const remote = await res.json();
-          mergeRemoteData(remote);
+        const resp = await fetch(`${base}/ebs_studio.json`);
+        if (resp.ok) {
+          const remote = await resp.json();
+          if (remote) mergeRemoteData(remote);
         }
         if (pushLocal) {
-          const lessonsMap = {};
-          (S.lessons || []).forEach(l => { if (l && l.id && !S.deletedLessons[l.id]) lessonsMap[l.id] = l; });
-          const vocabMap = {};
-          (S.vocab || []).forEach(v => { if (v && v.id) vocabMap[v.id] = v; });
-
-          const patch = {
-            lessons: lessonsMap,
+          const payload = {
+            lessons: S.lessons || [],
             deletedLessons: S.deletedLessons || {},
-            vocab: vocabMap,
+            vocab: S.vocab || [],
             inks: S.inks || {},
             customDict: S.customDict || {},
+            apiKey: S.apiKey || '',
+            apiKeyUpdatedAt: S.apiKeyUpdatedAt || 0,
             bandiCfg: {
               mode: S.bandiMode || 'auto',
               iosMethod: S.bandiIosMethod || 'shortcut',
               shortcut: S.bandiShortcut || '반디',
               androidMethod: S.bandiAndroidMethod || 'intent',
               url: S.bandiUrl || 'bandi://',
-              updatedAt: S.bandiCfgUpdatedAt || Date.now()
+              updatedAt: S.bandiCfgUpdatedAt || 0
             }
           };
-          if (S.apiKey) {
-            patch.apiKey = S.apiKey;
-            patch.apiKeyUpdatedAt = S.apiKeyUpdatedAt || Date.now();
-          }
-          await pushFirebasePatch(patch);
+          await fetch(`${base}/ebs_studio.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
         }
         updateTopNavUI();
-        if (showToast) toast('실시간 동기화가 완료되었습니다.');
+        if (showToast) toast('✅ 실시간 동기화가 완료되었습니다.');
       } catch (e) {
         if (showToast) toast('동기화 연결을 확인해 주세요.');
       }
@@ -5693,14 +5897,17 @@ Return ONLY valid JSON matching this schema:
       async handlePhotoFiles(inp) {
         const files = Array.from(inp?.files || []);
         if (!files.length) return;
-        const maxDim = photoFastMode ? 1500 : 2100;
+        const maxDim = photoFastMode ? 2048 : 2600;
         for (const f of files) {
           try {
             const img = await loadImageElement(f);
             if (photoAutoSplit && img.width > img.height * 1.18) {
               const halfW = Math.floor(img.width / 2);
-              photoQueue.push({ dataUrl: cropImageToDataUrl(img, 0, 0, halfW, img.height, maxDim) });
-              photoQueue.push({ dataUrl: cropImageToDataUrl(img, halfW, 0, img.width - halfW, img.height, maxDim) });
+              const overlap = Math.round(img.width * 0.025);
+              const leftW = Math.min(img.width, halfW + overlap);
+              const rightX = Math.max(0, halfW - overlap);
+              photoQueue.push({ dataUrl: cropImageToDataUrl(img, 0, 0, leftW, img.height, maxDim) });
+              photoQueue.push({ dataUrl: cropImageToDataUrl(img, rightX, 0, img.width - rightX, img.height, maxDim) });
             } else {
               photoQueue.push({ dataUrl: cropImageToDataUrl(img, 0, 0, img.width, img.height, maxDim) });
             }
@@ -5763,6 +5970,8 @@ Return ONLY valid JSON matching this schema:
           };
 
           await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+          await repairPairedDialogueTranslations(results, photoQueue, photoCourse, keyInput, statusEl);
 
           const { mainBadge, mainTitle, mainSub, mergedSections, excludedCount } =
             filterAndMergeConvertedPages(results, photoMode);
@@ -5903,6 +6112,137 @@ Return ONLY valid JSON matching this schema:
         render();
         closeModal('modal-settings');
         toast('전 회차 최신 교재 레이아웃 정리가 완료되었습니다.');
+      },
+      openEditLessonModal() {
+        const lesson = (S.lessons || []).find(l => l.id === S.lessonId && !S.deletedLessons?.[l.id]);
+        if (!lesson) return;
+        editingLessonDraft = JSON.parse(JSON.stringify(lesson));
+        const box = document.getElementById('edit-lesson-body');
+        if (!box) return;
+
+        const secBlocks = (editingLessonDraft.sections || []).map((sec, sIdx) => {
+          const secTitleInp = `
+            <input type="text" data-sec="${sIdx}" data-role="sec-title" value="${esc(sec.title || '')}" placeholder="챕터 제목 (비워 두면 기본값)"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--card)] font-extrabold text-xs" />`;
+
+          if (sec.type === 'dialogue' && Array.isArray(sec.lines)) {
+            const rows = sec.lines.map((ln, lIdx) => `
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--line)] space-y-1.5">
+                <input type="text" data-sec="${sIdx}" data-idx="${lIdx}" data-field="spk" value="${esc(ln.spk || '')}" placeholder="화자"
+                  class="w-28 px-2 py-1 rounded-md border border-[var(--line)] bg-[var(--sub)] font-extrabold text-[11px]" />
+                <textarea rows="2" data-sec="${sIdx}" data-idx="${lIdx}" data-field="text" placeholder="원문 대사"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--sub)] font-semibold text-xs">${esc(ln.text || '')}</textarea>
+                <textarea rows="2" data-sec="${sIdx}" data-idx="${lIdx}" data-field="ko" placeholder="한국어 해석"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--sub)] text-xs">${esc(ln.ko || '')}</textarea>
+              </div>`).join('');
+            return `<div class="p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-2"><div class="text-[11px] font-extrabold text-[var(--acc)]">대화문 챕터 #${sIdx + 1}</div>${secTitleInp}${rows}</div>`;
+          }
+
+          if (sec.type === 'notes' && Array.isArray(sec.items)) {
+            const rows = sec.items.map((it, iIdx) => `
+              <div class="grid grid-cols-2 gap-1.5">
+                <input type="text" data-sec="${sIdx}" data-idx="${iIdx}" data-field="word" value="${esc(it.word || '')}" placeholder="단어"
+                  class="px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--card)] font-bold text-xs" />
+                <input type="text" data-sec="${sIdx}" data-idx="${iIdx}" data-field="mean" value="${esc(it.mean || '')}" placeholder="뜻"
+                  class="px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--card)] text-xs" />
+              </div>`).join('');
+            return `<div class="p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-1.5"><div class="text-[11px] font-extrabold text-[var(--acc)]">핵심 어휘 #${sIdx + 1}</div>${rows}</div>`;
+          }
+
+          if (sec.type === 'expr' && Array.isArray(sec.items)) {
+            const rows = sec.items.map((it, iIdx) => `
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--line)] space-y-1.5">
+                <input type="text" data-sec="${sIdx}" data-idx="${iIdx}" data-field="head" value="${esc(it.head || '')}" placeholder="핵심 표현"
+                  class="w-full px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--sub)] font-extrabold text-xs" />
+                <input type="text" data-sec="${sIdx}" data-idx="${iIdx}" data-field="mean" value="${esc(it.mean || '')}" placeholder="한국어 뜻"
+                  class="w-full px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--sub)] font-bold text-xs" />
+                <textarea rows="2" data-sec="${sIdx}" data-idx="${iIdx}" data-field="note" placeholder="설명 / 뉘앙스"
+                  class="w-full px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--sub)] text-xs">${esc(it.note || it.def || '')}</textarea>
+              </div>`).join('');
+            return `<div class="p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-2"><div class="text-[11px] font-extrabold text-[var(--acc)]">표현 · 해설 #${sIdx + 1}</div>${secTitleInp}${rows}</div>`;
+          }
+
+          if ((sec.type === 'drill' || sec.type === 'quiz') && Array.isArray(sec.items)) {
+            const rows = sec.items.map((it, iIdx) => `
+              <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--line)] space-y-1.5">
+                <textarea rows="2" data-sec="${sIdx}" data-idx="${iIdx}" data-field="q" placeholder="문장 / 문제"
+                  class="w-full px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--sub)] font-semibold text-xs">${esc(it.q || it.text || '')}</textarea>
+                <input type="text" data-sec="${sIdx}" data-idx="${iIdx}" data-field="ko" value="${esc(it.ko || '')}" placeholder="한국어 해석"
+                  class="w-full px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--sub)] text-xs" />
+                ${sec.type === 'quiz' ? `<input type="text" data-sec="${sIdx}" data-idx="${iIdx}" data-field="ansSent" value="${esc(it.ansSent || it.answer || '')}" placeholder="정답 문장 (선택)" class="w-full px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--sub)] text-xs" />` : ''}
+              </div>`).join('');
+            return `<div class="p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-2"><div class="text-[11px] font-extrabold text-[var(--acc)]">${sec.type === 'quiz' ? '연습 문제' : '문형 연습'} #${sIdx + 1}</div>${secTitleInp}${rows}</div>`;
+          }
+
+          return `
+            <div class="p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-1.5">
+              <div class="text-[11px] font-extrabold text-[var(--acc)]">팁 · 본문 #${sIdx + 1}</div>
+              ${secTitleInp}
+              <textarea rows="3" data-sec="${sIdx}" data-role="sec-body"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--card)] text-xs">${esc(sec.body || sec.text || '')}</textarea>
+            </div>`;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-1.5">
+            <div class="text-[11px] font-extrabold text-[var(--acc)]">회차 기본 정보</div>
+            <input id="edit-les-badge" type="text" value="${esc(editingLessonDraft.badge || '')}" placeholder="회차 배지"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--card)] font-bold text-xs" />
+            <input id="edit-les-title" type="text" value="${esc(editingLessonDraft.title || '')}" placeholder="회차 제목"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--card)] font-extrabold text-xs" />
+            <input id="edit-les-sub" type="text" value="${esc(editingLessonDraft.sub || '')}" placeholder="한국어 부제"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--card)] text-xs" />
+          </div>
+          ${secBlocks}`;
+
+        document.getElementById('modal-edit-lesson')?.classList.remove('hidden');
+      },
+      saveEditedLesson() {
+        if (!editingLessonDraft) return;
+        const box = document.getElementById('edit-lesson-body');
+        if (!box) return;
+
+        editingLessonDraft.badge = document.getElementById('edit-les-badge')?.value.trim() || '';
+        editingLessonDraft.title = document.getElementById('edit-les-title')?.value.trim() || '';
+        editingLessonDraft.sub = document.getElementById('edit-les-sub')?.value.trim() || '';
+
+        box.querySelectorAll('[data-sec]').forEach(el => {
+          const sIdx = Number(el.getAttribute('data-sec'));
+          const sec = editingLessonDraft.sections?.[sIdx];
+          if (!sec) return;
+          const role = el.getAttribute('data-role');
+          if (role === 'sec-title') {
+            sec.title = el.value.trim();
+            return;
+          }
+          if (role === 'sec-body') {
+            sec.body = el.value;
+            delete sec.text;
+            return;
+          }
+          const iIdx = Number(el.getAttribute('data-idx'));
+          const field = el.getAttribute('data-field');
+          const list = sec.type === 'dialogue' ? sec.lines : sec.items;
+          if (!Array.isArray(list) || !list[iIdx] || !field) return;
+          list[iIdx][field] = el.value.trim();
+          if (field === 'note') delete list[iIdx].def;
+          if (field === 'ansSent') delete list[iIdx].answer;
+        });
+
+        editingLessonDraft.updatedAt = Date.now();
+        normalizeLesson(editingLessonDraft);
+
+        const targetIdx = (S.lessons || []).findIndex(l => l.id === editingLessonDraft.id);
+        if (targetIdx >= 0) {
+          S.lessons[targetIdx] = editingLessonDraft;
+        }
+        editingLessonDraft = null;
+        rebuildLessonLexicon();
+        saveState();
+        closeModal('modal-edit-lesson');
+        render();
+        if (S.firebaseUrl) void syncNow(true, false);
+        toast('회차 수정 내용이 저장되었습니다.');
       },
       downloadHtmlFile() {
         closeModal('modal-settings');
