@@ -759,12 +759,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 })();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta id="meta-apple-title" name="apple-mobile-web-app-title" content="EBS 오디오 어학당">
   <meta name="application-name" content="EBS 오디오 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
+  <meta id="meta-app-build" name="ebs-app-build" content="1798338837238">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="">
   <meta id="meta-api-key-seed" name="ebs-api-key-seed" content="">
   <meta id="meta-icon-cfg-seed" name="ebs-icon-cfg-seed" content="{&quot;style&quot;:&quot;classic&quot;,&quot;appTitle&quot;:&quot;EBS 오디오 어학당&quot;,&quot;repoPath&quot;:&quot;apple-touch-icon.png&quot;,&quot;customDataUrl&quot;:&quot;&quot;,&quot;updatedAt&quot;:0}">
@@ -1038,15 +1042,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .tb-chapter-body {
       padding: 0.95rem 1.05rem;
     }
-    .tb-chapter-notes {
-      background: var(--ch-notes-bg);
-      border-top: 1.5px solid var(--ch-border);
-      padding: 0.8rem 1.05rem 0.92rem;
+    .tb-inline-notes {
+      margin-top: 0.78rem;
+      padding-top: 0.72rem;
+      border-top: 1px dashed var(--ch-border);
     }
-    .tb-chapter-notes-head {
+    .tb-inline-notes-head {
       display: flex;
       align-items: center;
-      margin-bottom: 0.52rem;
+      margin-bottom: 0.45rem;
+    }
+    .tb-inline-notes-tag {
+      font-size: 0.78em;
+      font-weight: 800;
+      color: var(--ch-muted);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
     }
     .tb-notes-badge {
       display: inline-flex;
@@ -1061,6 +1072,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.25;
+    }
+    @keyframes spinRefresh {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    #btn-hard-refresh.is-spinning span {
+      display: inline-block;
+      animation: spinRefresh 0.65s linear infinite;
     }
     .tb-tip-callout {
       border-left: 3.5px solid var(--course-acc, var(--acc));
@@ -1365,6 +1384,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <button type="button" onclick="app.openSyncModal()" id="btn-sync-pill" class="tb-btn px-2 py-1 text-[11px]">
             <span>🔄</span><span id="sync-label">동기화</span><span id="sync-dot" class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
           </button>
+          <button type="button" onclick="app.hardRefreshApp()" id="btn-hard-refresh" class="tb-btn w-8 h-8 text-sm font-extrabold" title="캐시 비우기 및 최신 버전 새로고침"><span>↻</span></button>
           <button type="button" onclick="app.toggleDark()" id="btn-dark" class="tb-btn w-8 h-8 text-xs" title="다크 모드">🌙</button>
           <button type="button" onclick="app.openSettings()" class="tb-btn w-8 h-8 text-xs" title="앱 설정">⚙️</button>
         </div>
@@ -1870,9 +1890,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- Toast Message -->
-  <div id="toast-msg" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-stone-900/95 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center hidden">초기 화면 상태의 index.html이 다운로드되었습니다.</div>
+  <div id="toast-msg" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-stone-900/95 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center"></div>
 
-  <script>
+  <script id="app-core-script">
   (() => {
     const STORAGE_KEY = 'ebs_lang_studio_v12';
     const DEDICATED_KEY_STORAGE = 'ebs_gemini_api_key_v1';
@@ -2919,6 +2939,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return /^(answers?|정답(?:\s*및\s*해설)?|해답|모범\s*답안)$/i.test(t);
     }
 
+    function isVocabOnlyHeading(title) {
+      const t = stripFurigana(String(title || '')).trim();
+      return /^(?:\d+[\.\)\s-]*)?(?:단어|어휘|핵심\s*어휘|주요\s*단어|새\s*단어|단어장|words?|vocab(?:ulary)?)$/i.test(t);
+    }
+
+    /* Convert Kanji+(hiragana) notation like 桃(もも) into standard ruby bracket 桃[もも] */
+    function normalizeParenFurigana(str) {
+      let s = String(str || '');
+      if (!s) return s;
+      s = s.replace(/([\u4E00-\u9FFF\u3400-\u4DBF々〆ヵヶ]+)\[([^\]]+)\]\s*[\(（]\2[\)）]/g, '$1[$2]');
+      s = s.replace(/([\u4E00-\u9FFF\u3400-\u4DBF々〆ヵヶ]+)\s*[\(（]([\u3041-\u3096\u309D-\u309Fー]+)[\)）]/g, '$1[$2]');
+      return s;
+    }
+
     /* Sanitize Korean translation / subtitle fields against spine-shadow Katakana OCR glitches */
     function sanitizeKoreanOcrText(raw) {
       let s = String(raw ?? '');
@@ -2961,50 +2995,58 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     /* Separate & deduplicate Korean meaning accidentally merged into target word/headword */
     function dedupeWordAndMean(rawWord, rawMean) {
-      let w = String(rawWord || '').trim();
+      let w = normalizeParenFurigana(String(rawWord || '').trim());
       let m = sanitizeKoreanOcrText(String(rawMean || '').trim());
       if (!w) return { word: w, mean: m };
 
       const trimSepLeft = s => s.replace(/[\s:\-–—=·/|]+$/, '').trim();
       const trimSepRight = s => s.replace(/^[\s:\-–—=·/|]+/, '').trim();
+      const hasTargetLangChar = s => /[A-Za-z\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(s);
+      const unwrapOuterParens = s => {
+        const t = String(s || '').trim();
+        const pm = t.match(/^[\(（\[［]([^()（）\[\]［］]+)[\)）\]］]$/);
+        return pm ? pm[1].trim() : t;
+      };
 
-      // 1) Strip trailing duplicate of mean inside word (handles OCR space differences like "맛있 다" vs "맛있다")
+      // 1) Strip trailing duplicate of mean inside word (handles zero-space "桃(もも)복숭아", "맛있 다" vs "맛있다", etc.)
       const mNorm = normMeanCompare(m);
       if (mNorm.length >= 1) {
         for (let i = 1; i < w.length; i++) {
-          if (!/[\s:\-–—=·/|(（\[]/.test(w[i])) continue;
+          if (/[A-Za-z0-9]/.test(w[i - 1]) && /[A-Za-z0-9]/.test(w[i])) continue;
           const left = trimSepLeft(w.slice(0, i));
           const right = trimSepRight(w.slice(i));
-          if (!left || !right || !hasBalancedBrackets(left)) continue;
-          if (!/[A-Za-z\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(left)) continue;
-          if (normMeanCompare(right) === mNorm) {
+          if (!left || !right || !hasBalancedBrackets(left) || !hasTargetLangChar(left)) continue;
+          const rNorm = normMeanCompare(right);
+          if (rNorm === mNorm || rNorm === mNorm + mNorm) {
             w = left;
             break;
           }
         }
       }
 
-      // 2) Split trailing Korean gloss attached after a pure Japanese/English headword
+      // 2) Split trailing Korean gloss attached after a Japanese/English headword (with space, parens, or zero-space concatenation)
       if (/[가-힣]/.test(w)) {
         for (let i = 1; i < w.length; i++) {
-          if (!/[\s:\-–—=·/|(（]/.test(w[i])) continue;
+          if (/[A-Za-z0-9]/.test(w[i - 1]) && /[A-Za-z0-9]/.test(w[i])) continue;
           const left = trimSepLeft(w.slice(0, i));
           const right = trimSepRight(w.slice(i));
           if (!left || !right || !hasBalancedBrackets(left) || !hasBalancedBrackets(right)) continue;
-          if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(left)) continue;
-          if (!/[A-Za-z\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(left)) continue;
+          if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(left) || !hasTargetLangChar(left)) continue;
           if (!/[가-힣]/.test(right)) continue;
           if (/[\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(right)) continue;
+          if (!/^(?:[가-힣]|[~～]\s*[가-힣]|\d+[\.\)]\s*[가-힣]|[\(（\[［][^()（）\[\]［］]*[가-힣])/.test(right)) continue;
           if (/[A-Za-z]{2,}/.test(right)) continue;
 
-          const cleanRight = sanitizeKoreanOcrText(right.replace(/^\(([^()]+)\)$/, '$1').trim());
+          const cleanRight = sanitizeKoreanOcrText(unwrapOuterParens(right));
           w = left;
           if (!m) {
             m = cleanRight;
           } else {
             const rNorm = normMeanCompare(cleanRight);
             const curNorm = normMeanCompare(m);
-            if (rNorm && curNorm && rNorm.includes(curNorm) && rNorm.length > curNorm.length) {
+            if (rNorm && rNorm === curNorm) {
+              if (cleanRight.length < m.length) m = cleanRight;
+            } else if (rNorm && curNorm && rNorm.includes(curNorm) && rNorm.length > curNorm.length) {
               m = cleanRight;
             }
           }
@@ -3014,11 +3056,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       // 3) Strip leading foreign headword if repeated at the beginning of mean
       if (w && m) {
+        const mNormParen = normalizeParenFurigana(m);
         const plainW = stripFurigana(w).trim();
         for (const cand of [w, plainW]) {
           if (!cand) continue;
-          if (m.toLowerCase().startsWith(cand.toLowerCase())) {
-            const rest = trimSepRight(m.slice(cand.length));
+          if (mNormParen.toLowerCase().startsWith(cand.toLowerCase())) {
+            const rest = trimSepRight(mNormParen.slice(cand.length));
             if (rest && /[가-힣]/.test(rest)) {
               m = rest;
               break;
@@ -3037,11 +3080,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           const seen = new Set();
           for (const p of parts) {
             const k = normMeanCompare(p);
-            if (!k || seen.has(k)) continue;
+            if (!k) continue;
+            const prevIdx = uniq.findIndex(u => normMeanCompare(u) === k);
+            if (prevIdx >= 0) {
+              if (p.length < uniq[prevIdx].length) uniq[prevIdx] = p;
+              continue;
+            }
             seen.add(k);
             uniq.push(p);
           }
           if (uniq.length < parts.length) m = uniq.join(joiner);
+        }
+      }
+
+      // 5) Collapse space-duplicated identical meanings inside mean (e.g. "복숭아 복숭아", "맛있 다 맛있다")
+      if (m && /\s/.test(m)) {
+        const MIMETIC_SKIP = new Set(['반짝', '살랑', '두근', '차근', '하나', '조금', '천천', '점점', '하루', '차차']);
+        for (let k = 1; k < m.length - 1; k++) {
+          if (!/\s/.test(m[k])) continue;
+          const h1 = trimSepLeft(m.slice(0, k));
+          const h2 = trimSepRight(m.slice(k));
+          if (!h1 || !h2) continue;
+          const n1 = normMeanCompare(h1);
+          const n2 = normMeanCompare(h2);
+          if (n1 && n1 === n2 && !MIMETIC_SKIP.has(n1)) {
+            m = h1.length <= h2.length ? h1 : h2;
+            break;
+          }
         }
       }
 
@@ -3078,6 +3143,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         if (sec.desc) sec.desc = sanitizeKoreanOcrText(sec.desc);
         if (isEnCourse && sec.title) sec.title = sanitizeKoreanOcrText(sec.title);
+        if (!isEnCourse && sec.title) sec.title = normalizeParenFurigana(sec.title);
+
+        // Convert plain word-list sections accidentally typed as 'expr' under title '단어'/'어휘' into 'notes'
+        if (
+          sec.type === 'expr' &&
+          !sec.kanjiIntro &&
+          isVocabOnlyHeading(sec.title) &&
+          Array.isArray(sec.items) &&
+          sec.items.length > 0 &&
+          sec.items.every(it => !it?.note && !it?.def && (!Array.isArray(it?.ex) || it.ex.length === 0))
+        ) {
+          sec.type = 'notes';
+          sec.items = sec.items.map(it => ({
+            word: it?.head || it?.word || '',
+            mean: it?.mean || ''
+          }));
+        }
 
         // Clean Korean OCR artifacts & recover dropped short pre-parenthesis translations
         if (sec.type === 'dialogue' && Array.isArray(sec.lines)) {
@@ -3241,8 +3323,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         (lesson.sections || []).forEach(sec => {
           if (sec.type === 'notes' && Array.isArray(sec.items)) {
             sec.items.forEach(it => {
-              const rawW = String(it.word || '').trim();
-              const mean = String(it.mean || '').trim();
+              const fixed = dedupeWordAndMean(it?.word || '', it?.mean || '');
+              const rawW = fixed.word;
+              const mean = fixed.mean;
               if (!rawW || !mean) return;
               if (lang === 'en') {
                 LESSON_LEXICON.en[rawW.toLowerCase()] = mean;
@@ -3254,8 +3337,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             });
           } else if (sec.type === 'expr' && Array.isArray(sec.items)) {
             sec.items.forEach(it => {
-              const rawH = String(it.head || '').trim();
-              const mean = String(it.mean || '').trim();
+              const fixed = dedupeWordAndMean(it?.head || '', it?.mean || '');
+              const rawH = fixed.word;
+              const mean = fixed.mean;
               if (!rawH || !mean) return;
               if (lang === 'en') {
                 LESSON_LEXICON.en[rawH.toLowerCase()] = mean;
@@ -4148,19 +4232,26 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function renderNotesGridHtml(items, lang, koCls) {
       if (!Array.isArray(items) || !items.length) return '';
+      const seenRender = new Set();
       const itemsHtml = items.map(it => {
-        const rawW = String(it.word || '');
+        const cleanIt = dedupeWordAndMean(it?.word || it?.head || '', it?.mean || '');
+        const rawW = cleanIt.word;
+        const cleanM = cleanIt.mean;
+        if (!rawW && !cleanM) return '';
+        const dedupeKey = `${stripFurigana(rawW).trim().toLowerCase()}:::${normMeanCompare(cleanM)}`;
+        if (seenRender.has(dedupeKey)) return '';
+        seenRender.add(dedupeKey);
         const plainW = stripFurigana(rawW).replace(/^[～~]+|[～~]+$/g, '').trim();
         const readHint = extractReadingFromRubyNotation(rawW);
-        const wCls = getNoteWidthClass(rawW, it.mean);
+        const wCls = getNoteWidthClass(rawW, cleanM);
         return `
           <div class="note-item${wCls} cursor-pointer hover:border-[var(--acc)] transition"
                data-note-w="${esc(plainW)}" data-note-lang="${lang}" data-note-read="${esc(readHint)}">
             <span class="note-word ${lang === 'ja' ? 'jp-text' : ''}">${renderRubyOnly(rawW)}</span>
-            ${it.mean ? `<span class="note-mean ${koCls}">${esc(it.mean)}</span>` : ''}
+            ${cleanM ? `<span class="note-mean ${koCls}">${esc(cleanM)}</span>` : ''}
           </div>`;
-      }).join('');
-      return `<div class="notes-grid">${itemsHtml}</div>`;
+      }).filter(Boolean).join('');
+      return itemsHtml ? `<div class="notes-grid">${itemsHtml}</div>` : '';
     }
 
     function appendUniqueNotes(targetList, items) {
@@ -4217,19 +4308,29 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       (sections || []).forEach(origSec => {
         if (!origSec || typeof origSec !== 'object') return;
 
-        // 챕터별 단어(notes)는 별도 번호 챕터로 분리하지 않고 해당 챕터의 '단어' 영역으로 귀속
-        if (origSec.type === 'notes') {
-          if (!Array.isArray(origSec.items) || !origSec.items.length) return;
+        const isVocabExpr =
+          origSec.type === 'expr' &&
+          !origSec.kanjiIntro &&
+          isVocabOnlyHeading(origSec.title) &&
+          Array.isArray(origSec.items) &&
+          origSec.items.every(it => !it?.note && !it?.def && (!Array.isArray(it?.ex) || it.ex.length === 0));
+
+        // 챕터별 단어(notes)는 별도 번호나 다른 챕터·칸으로 분리하지 않고 해당 챕터 본문 안쪽에 바로 이어 붙임
+        if (origSec.type === 'notes' || isVocabExpr) {
+          const rawItems = (origSec.items || []).map(it => ({
+            word: it?.word || it?.head || '',
+            mean: it?.mean || ''
+          }));
+          if (!rawItems.length) return;
           if (chapters.length > 0) {
-            appendUniqueNotes(chapters[chapters.length - 1].attachedNotes, origSec.items);
+            appendUniqueNotes(chapters[chapters.length - 1].attachedNotes, rawItems);
           } else {
-            appendUniqueNotes(pendingNotes, origSec.items);
+            appendUniqueNotes(pendingNotes, rawItems);
           }
           return;
         }
 
         let rawTitle = String(origSec.title || '').trim();
-        // 본문 회차 전체 제목이 섹션 제목에 중복 복사된 경우 테마 제목으로 자동 대체
         if (
           rawTitle &&
           normLessonTitle.length > 6 &&
@@ -4238,35 +4339,41 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           rawTitle = '';
         }
 
-        // 두 쪽에 걸쳐 이어지는 동일 테마(제목 없는 연속 페이지)는 앞 챕터에 자연스럽게 병합
-        if (!rawTitle && chapters.length > 0) {
+        // 두 쪽에 걸쳐 이어지는 동일 테마(제목 없는 연속 페이지 또는 동일 테마명 연속 페이지)는 앞 챕터에 하나로 병합
+        if (chapters.length > 0) {
           const prev = chapters[chapters.length - 1];
           const prevSec = prev.sec;
-          if (
-            prevSec.type === 'dialogue' &&
-            origSec.type === 'dialogue' &&
-            Array.isArray(origSec.lines)
-          ) {
-            prevSec.lines = [...(prevSec.lines || []), ...origSec.lines];
-            return;
-          }
-          if (
-            prevSec.type === 'expr' &&
-            origSec.type === 'expr' &&
-            !prevSec.kanjiIntro &&
-            !origSec.kanjiIntro &&
-            Array.isArray(origSec.items)
-          ) {
-            prevSec.items = [...(prevSec.items || []), ...origSec.items];
-            return;
-          }
-          if (
-            (prevSec.type === 'drill' || prevSec.type === 'quiz') &&
-            prevSec.type === origSec.type &&
-            Array.isArray(origSec.items)
-          ) {
-            prevSec.items = [...(prevSec.items || []), ...origSec.items];
-            return;
+          const sameThemeTitle =
+            !rawTitle ||
+            stripFurigana(rawTitle).trim().toLowerCase() === stripFurigana(prev.title || '').trim().toLowerCase();
+
+          if (sameThemeTitle) {
+            if (
+              prevSec.type === 'dialogue' &&
+              origSec.type === 'dialogue' &&
+              Array.isArray(origSec.lines)
+            ) {
+              prevSec.lines = [...(prevSec.lines || []), ...origSec.lines];
+              return;
+            }
+            if (
+              prevSec.type === 'expr' &&
+              origSec.type === 'expr' &&
+              !prevSec.kanjiIntro &&
+              !origSec.kanjiIntro &&
+              Array.isArray(origSec.items)
+            ) {
+              prevSec.items = [...(prevSec.items || []), ...origSec.items];
+              return;
+            }
+            if (
+              (prevSec.type === 'drill' || prevSec.type === 'quiz') &&
+              prevSec.type === origSec.type &&
+              Array.isArray(origSec.items)
+            ) {
+              prevSec.items = [...(prevSec.items || []), ...origSec.items];
+              return;
+            }
           }
         }
 
@@ -4294,12 +4401,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
 
       if (pendingNotes.length > 0) {
-        chapters.push({
-          sec: { type: 'notes', items: [...pendingNotes] },
-          title: '단어',
-          attachedNotes: [],
-          isNotesOnly: true
-        });
+        if (chapters.length > 0) {
+          appendUniqueNotes(chapters[0].attachedNotes, pendingNotes);
+        } else {
+          chapters.push({
+            sec: { type: 'notes', items: [...pendingNotes] },
+            title: '단어',
+            attachedNotes: [],
+            isNotesOnly: true
+          });
+        }
       }
 
       return chapters;
@@ -4333,6 +4444,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
              </div>`
           : '';
         const cards = (sec.items || []).map(it => {
+          const cleanExpr = dedupeWordAndMean(it?.head || '', it?.mean || '');
           const exHtml = Array.isArray(it.ex) && it.ex.length
             ? `<div class="mt-2.5 pt-2.5 border-t border-dashed border-[var(--ch-border)] space-y-1.5">
                  ${it.ex.map(e => `
@@ -4345,8 +4457,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           return `
             <div class="rd-card">
               <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <div class="rd-expr ${lang === 'ja' ? 'jp-text' : ''}">${renderInteractiveWords(it.head || '', lang)}</div>
-                ${it.mean ? `<div class="rd-mean ${koCls}">${esc(it.mean)}</div>` : ''}
+                <div class="rd-expr ${lang === 'ja' ? 'jp-text' : ''}">${renderInteractiveWords(cleanExpr.word, lang)}</div>
+                ${cleanExpr.mean ? `<div class="rd-mean ${koCls}">${esc(cleanExpr.mean)}</div>` : ''}
               </div>
               ${(it.note || it.def) ? `<div class="rd-def">${esc(it.note || it.def)}</div>` : ''}
               ${exHtml}
@@ -4413,18 +4525,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             : '');
 
       const bodyInner = renderChapterInnerBody(sec, lang, koCls);
-      const notesTrayHtml = attachedNotes.length
-        ? `<div class="tb-chapter-notes">
-             <div class="tb-chapter-notes-head"><span class="tb-notes-badge">단어</span></div>
-             ${renderNotesGridHtml(attachedNotes, lang, koCls)}
+      const renderedNotesGrid = attachedNotes.length ? renderNotesGridHtml(attachedNotes, lang, koCls) : '';
+      const inlineNotesHtml = renderedNotesGrid
+        ? `<div class="tb-inline-notes">
+             <div class="tb-inline-notes-head"><span class="tb-inline-notes-tag">단어</span></div>
+             ${renderedNotesGrid}
            </div>`
         : '';
 
       return `
         <section class="tb-chapter${toneCls}">
           ${headHtml}
-          <div class="tb-chapter-body">${bodyInner}</div>
-          ${notesTrayHtml}
+          <div class="tb-chapter-body">${bodyInner}${inlineNotesHtml}</div>
         </section>`;
     }
 
@@ -4451,18 +4563,24 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function renderVocabView() {
       const list = (S.vocab || []).filter(v => vocabFilterLang === 'all' || v.lang === vocabFilterLang);
       const itemsHtml = list.length
-        ? list.map(v => `
-            <div onclick="app.lookupDirect('${esc(v.word)}','${v.lang}','${esc(v.read || '')}')" class="tb-card p-3.5 flex items-center justify-between gap-3 cursor-pointer hover:border-[var(--acc)] transition">
+        ? list.map(v => {
+            const cleanV = dedupeWordAndMean(v.word || '', v.mean || '');
+            const dispWord = stripFurigana(cleanV.word) || v.word;
+            const dispRead = v.read || extractReadingFromRubyNotation(cleanV.word);
+            const dispMean = cleanV.mean;
+            return `
+            <div onclick="app.lookupDirect('${esc(dispWord)}','${v.lang}','${esc(dispRead || '')}')" class="tb-card p-3.5 flex items-center justify-between gap-3 cursor-pointer hover:border-[var(--acc)] transition">
               <div class="min-w-0">
                 <div class="flex items-baseline gap-2 flex-wrap">
-                  <span class="text-base font-extrabold ${v.lang === 'ja' ? 'jp-text' : ''}">${esc(v.word)}</span>
-                  ${v.read ? `<span class="text-xs font-bold text-[var(--acc)]">[${esc(v.read)}]</span>` : ''}
+                  <span class="text-base font-extrabold ${v.lang === 'ja' ? 'jp-text' : ''}">${esc(dispWord)}</span>
+                  ${dispRead ? `<span class="text-xs font-bold text-[var(--acc)]">[${esc(dispRead)}]</span>` : ''}
                   <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[var(--sub)] text-[var(--muted)]">${v.lang === 'ja' ? 'JP' : 'EN'}</span>
                 </div>
-                <div class="text-xs text-[var(--muted)] font-bold mt-1 ${vocabHideMean ? 'blur-sm select-none' : ''}">${esc(v.mean || '뜻 미입력')}</div>
+                <div class="text-xs text-[var(--muted)] font-bold mt-1 ${vocabHideMean ? 'blur-sm select-none' : ''}">${esc(dispMean || '뜻 미입력')}</div>
               </div>
               <button type="button" onclick="event.stopPropagation();app.removeVocabWord('${esc(v.id)}')" class="tb-btn px-2.5 py-1 text-xs text-red-600 shrink-0">삭제</button>
-            </div>`).join('')
+            </div>`;
+          }).join('')
         : `<div class="tb-card p-8 text-center text-xs text-[var(--muted)] font-bold">저장된 단어가 없습니다. 학습 본문에서 단어를 터치해 [+ 단어장]을 눌러 보세요.</div>`;
 
       return `
@@ -5588,10 +5706,16 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
         const seen = new Set((S.vocab || []).map(v => `${v.lang}:${String(v.word || '').toLowerCase()}`));
         remote.vocab.forEach(rv => {
           if (!rv || !rv.word) return;
-          const key = `${rv.lang}:${String(rv.word).toLowerCase()}`;
+          const fixed = dedupeWordAndMean(rv.word, rv.mean || '');
+          const cleanWord = stripFurigana(fixed.word) || rv.word;
+          const key = `${rv.lang}:${String(cleanWord).toLowerCase()}`;
           if (!seen.has(key)) {
             seen.add(key);
-            S.vocab.push(rv);
+            S.vocab.push(Object.assign({}, rv, {
+              word: cleanWord,
+              read: rv.read || extractReadingFromRubyNotation(fixed.word) || '',
+              mean: fixed.mean
+            }));
             changed = true;
           }
         });
@@ -6076,6 +6200,132 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
       try { ok = document.execCommand('copy'); } catch (e) {}
       ta.remove();
       return ok;
+    }
+
+    /* 14-D. iOS / iPadOS Home Screen PWA Cache-Busting Refresh & Auto-Version Updater */
+    let lastVersionCheckAt = 0;
+    let versionCheckBusy = false;
+
+    function isStandaloneHttpPage() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (_) { inIframe = true; }
+      return !inIframe && /^https?:$/i.test(window.location.protocol || '');
+    }
+
+    function fastHashString(str) {
+      let h = 2166136261;
+      const s = String(str || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+
+    function computeDocVersionSignature(doc) {
+      if (!doc) return '';
+      const buildId = doc.getElementById('meta-app-build')?.getAttribute('content') || '';
+      let scriptEl = doc.getElementById('app-core-script');
+      if (!scriptEl) {
+        const inlineScripts = doc.querySelectorAll('script:not([src])');
+        if (inlineScripts.length) scriptEl = inlineScripts[inlineScripts.length - 1];
+      }
+      const scriptTxt = (scriptEl?.textContent || '').trim();
+      if (!scriptTxt) return '';
+      return `${buildId}:${scriptTxt.length}:${fastHashString(scriptTxt)}`;
+    }
+
+    async function clearBrowserCachesAndPrimeUrl(basePath) {
+      try {
+        if ('caches' in window && window.caches) {
+          const keys = await window.caches.keys();
+          await Promise.all(keys.map(k => window.caches.delete(k)));
+        }
+      } catch (_) {}
+      try {
+        if (navigator.serviceWorker?.getRegistrations) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+      } catch (_) {}
+      if (basePath) {
+        await fetch(basePath, {
+          method: 'GET',
+          cache: 'reload',
+          headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
+        }).catch(() => {});
+      }
+    }
+
+    async function performCacheBustingReload(targetSig = '') {
+      saveState();
+      const basePath = window.location.origin + window.location.pathname;
+      if (targetSig) {
+        try { window.sessionStorage?.setItem('ebs_auto_upd_sig', `${targetSig}@${Date.now()}`); } catch (_) {}
+      }
+      await clearBrowserCachesAndPrimeUrl(basePath);
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('_v', String(Date.now()));
+      window.location.replace(nextUrl.toString());
+    }
+
+    function cleanCacheBustQueryParam() {
+      try {
+        if (!/^https?:$/i.test(window.location.protocol || '')) return;
+        const u = new URL(window.location.href);
+        if (u.searchParams.has('_v') || u.searchParams.has('_cb') || u.searchParams.has('_vercheck')) {
+          u.searchParams.delete('_v');
+          u.searchParams.delete('_cb');
+          u.searchParams.delete('_vercheck');
+          window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      } catch (_) {}
+    }
+
+    async function checkForLatestAppVersion(force = false) {
+      if (!isStandaloneHttpPage()) return false;
+      if (navigator.onLine === false || photoBusy || isDrawingStroke || versionCheckBusy) return false;
+      const now = Date.now();
+      if (!force && now - lastVersionCheckAt < 20000) return false;
+      lastVersionCheckAt = now;
+      versionCheckBusy = true;
+
+      try {
+        const localSig = computeDocVersionSignature(document);
+        if (!localSig) return false;
+
+        const basePath = window.location.origin + window.location.pathname;
+        const resp = await fetch(`${basePath}?_vercheck=${now}`, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
+        });
+        if (!resp.ok) return false;
+        const htmlText = await resp.text();
+        if (!htmlText || !htmlText.includes('ebs_lang_studio_v12')) return false;
+
+        const remoteDoc = new DOMParser().parseFromString(htmlText, 'text/html');
+        const remoteSig = computeDocVersionSignature(remoteDoc);
+        if (!remoteSig || remoteSig === localSig) return false;
+
+        // Guard against reload loop if an upstream proxy serves stale content
+        try {
+          const prev = window.sessionStorage?.getItem('ebs_auto_upd_sig') || '';
+          const [prevSig, prevTs] = prev.split('@');
+          if (prevSig === remoteSig && now - Number(prevTs || 0) < 60000) {
+            return false;
+          }
+        } catch (_) {}
+
+        toast('✨ 새 버전이 감지되어 최신 버전으로 자동 갱신합니다...', 2500);
+        await sleepMs(320);
+        await performCacheBustingReload(remoteSig);
+        return true;
+      } catch (_) {
+        return false;
+      } finally {
+        versionCheckBusy = false;
+      }
     }
 
     /* 15. Public Controller Exposed to UI */
@@ -6652,12 +6902,41 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
       syncNow(pushLocal, showToast) {
         return syncNow(pushLocal, showToast);
       },
+      async hardRefreshApp() {
+        const btn = document.getElementById('btn-hard-refresh');
+        btn?.classList.add('is-spinning');
+        saveState();
+
+        if (S.firebaseUrl) {
+          await Promise.race([
+            syncNow(false, false).catch(() => {}),
+            sleepMs(1400)
+          ]);
+        }
+
+        if (isStandaloneHttpPage()) {
+          toast('최신 버전 캐시 갱신 및 새로고침 중...');
+          await performCacheBustingReload('');
+          return;
+        }
+
+        normalizeAllLessonsInPlace();
+        rebuildLessonLexicon();
+        applyThemeAndTypo();
+        applyAppIcon();
+        saveState();
+        render();
+        setTimeout(() => btn?.classList.remove('is-spinning'), 420);
+        toast('✅ 최신 데이터와 레이아웃으로 새로고침되었습니다.');
+      },
       copyPairingLink() {
         if (!S.firebaseUrl) {
           toast('먼저 Firebase 주소를 저장해 주세요.');
           return;
         }
-        const base = window.location.href.split('#')[0];
+        const base = /^https?:$/i.test(window.location.protocol || '')
+          ? `${window.location.origin}${window.location.pathname}`
+          : window.location.href.split('#')[0].split('?')[0];
         const link = `${base}#fb=${encodeURIComponent(S.firebaseUrl)}`;
         copyTextFallback(link);
         toast('다른 기기 연결 링크가 복사되었습니다.');
@@ -6921,6 +7200,8 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
         // 복제본에서 열려 있던 모든 모달·임시 UI·런타임 스타일을 초기화한 뒤 저장
         const clone = document.documentElement.cloneNode(true);
         clone.classList.remove('dark');
+        clone.querySelector('#meta-app-build')?.setAttribute('content', String(Date.now()));
+        clone.querySelector('#btn-hard-refresh')?.classList.remove('is-spinning');
         clone.querySelector('#lnk-manifest')?.removeAttribute('href');
         clone.querySelector('#set-icon-preview-img')?.removeAttribute('src');
         clone.querySelectorAll('.modal-mask').forEach(el => el.classList.add('hidden'));
@@ -7085,6 +7366,20 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
         syncTopDockHeight();
         if (S.lessonId) initInkCanvas();
       });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          void checkForLatestAppVersion(false);
+          if (S.firebaseUrl) void syncNow(false, false);
+        }
+      });
+
+      window.addEventListener('pageshow', ev => {
+        if (ev.persisted) {
+          void checkForLatestAppVersion(true);
+          if (S.firebaseUrl) void syncNow(false, false);
+        }
+      });
     }
 
     function boot() {
@@ -7105,6 +7400,10 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
         syncApiKeyInputsUI();
         syncBandiSettingsUI();
         syncIconSettingsUI();
+        setTimeout(() => {
+          cleanCacheBustQueryParam();
+          void checkForLatestAppVersion(false);
+        }, 550);
         if (S.firebaseUrl) {
           startFirebaseStream();
           void syncNow(repairedOnBoot, false);
