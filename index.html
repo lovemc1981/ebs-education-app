@@ -768,7 +768,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta id="meta-apple-title" name="apple-mobile-web-app-title" content="EBS 오디오 어학당">
   <meta name="application-name" content="EBS 오디오 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="1798361826517">
+  <meta id="meta-app-build" name="ebs-app-build" content="1798368203952">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="">
   <meta id="meta-api-key-seed" name="ebs-api-key-seed" content="">
   <meta id="meta-icon-cfg-seed" name="ebs-icon-cfg-seed" content="{&quot;style&quot;:&quot;classic&quot;,&quot;appTitle&quot;:&quot;EBS 오디오 어학당&quot;,&quot;repoPath&quot;:&quot;apple-touch-icon.png&quot;,&quot;customDataUrl&quot;:&quot;&quot;,&quot;updatedAt&quot;:0}">
@@ -954,13 +954,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       font-size: 0.76em; font-weight: 800; letter-spacing: -0.01em;
     }
     .tb-sec-title {
-      font-size: 1.16em;
-      line-height: 1.42;
+      font-size: 1.26em;
+      line-height: 1.38;
       font-weight: 800;
       color: var(--ink);
     }
     .tb-sec-desc {
-      font-size: 0.85em;
+      font-size: 0.88em;
       line-height: 1.48;
       color: var(--ch-muted, var(--muted));
       margin-top: 0.25rem;
@@ -1120,18 +1120,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .w-tok {
       cursor: pointer;
       border-radius: 0.28rem;
-      padding: 0 0.06rem;
-      transition: background-color 0.12s ease, color 0.12s ease;
+      padding: 0 0.08rem;
+      transition: background-color 0.12s ease;
     }
     .w-tok:hover, .w-tok:active {
-      background: var(--acc-soft);
-      color: var(--acc);
+      background: var(--hi);
     }
     .w-tok.is-saved {
+      background: var(--hi);
       box-shadow: inset 0 -2px 0 var(--acc);
     }
 
-    /* Key Expressions & Points (Larger than body text like real textbook) */
+    /* Key Expressions & Points (Topic larger & bolder, example content smaller & clean) */
     .rd-card {
       border: 1px solid var(--ch-border, var(--line));
       border-radius: 0.95rem;
@@ -1140,25 +1140,36 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
     .rd-expr {
-      font-size: 1.42em;
-      line-height: calc(var(--line-scale) * 0.82);
+      font-size: 1.36em;
+      line-height: calc(var(--line-scale) * 0.86);
       font-weight: 800;
       letter-spacing: calc(-0.015em + var(--letter-scale));
       color: var(--ink);
       word-break: keep-all;
+      overflow-wrap: anywhere;
     }
     .rd-mean {
-      font-size: 1.08em;
+      font-size: 1.06em;
       line-height: calc(var(--line-scale) * 0.88);
-      font-weight: 700;
+      font-weight: 800;
       color: var(--acc);
     }
     .rd-def {
-      font-size: 0.92em;
+      font-size: 0.90em;
       line-height: calc(var(--line-scale) * 0.94);
       color: var(--ch-muted, var(--muted));
-      margin-top: 0.38rem;
+      margin-top: 0.36rem;
       white-space: pre-line;
+    }
+    .rd-ex-text {
+      font-size: 0.96em;
+      line-height: var(--line-scale);
+      font-weight: 600;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .rd-card .dlg-ko {
+      font-size: 0.85em;
     }
     .rd-num {
       color: var(--course-acc, var(--acc));
@@ -1491,7 +1502,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
     </div>
   </div>
-  <div id="top-dock-spacer" aria-hidden="true" style="height: 49px;"></div>
+  <div id="top-dock-spacer" aria-hidden="true" style="height: 88px;"></div>
 
   <!-- Main Content Container -->
   <main id="app-main" class="max-w-4xl mx-auto px-3 pt-3.5 pb-12"></main>
@@ -1927,7 +1938,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- Toast Message -->
-  <div id="toast-msg" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-stone-900/95 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center hidden">✅ 최신 데이터와 레이아웃으로 새로고침되었습니다.</div>
+  <div id="toast-msg" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-stone-900/95 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center"></div>
 
   <script id="app-core-script">
   (() => {
@@ -3155,6 +3166,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return s;
     }
 
+    /* Remove stray OCR kerning spaces inside Japanese kanji/furigana words & sentences (e.g. 強 力 打 線 -> 強力打線, 中 止 -> 中止) */
+    function cleanJapaneseOcrSpacing(raw) {
+      let s = String(raw ?? '');
+      if (!s || /[가-힣]/.test(s) || /[A-Za-z]{2,}/.test(s)) return s;
+      s = s.replace(/([、。])[ \t]+(?=[\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF々])/g, '$1');
+      const re = /([\u3041-\u3096\u30A1-\u30FA\u30FC\u4E00-\u9FFF\u3400-\u4DBF々\]])[ \t]+(?=[\u3041-\u3096\u30A1-\u30FA\u30FC\u4E00-\u9FFF\u3400-\u4DBF々])/g;
+      const pass = str => str.replace(re, (m, leftCh, offset, full) => {
+        if (/[課章回部編巻]/.test(leftCh)) {
+          const before = full.slice(Math.max(0, offset - 4), offset + 1);
+          if (/(?:第|[0-9０-９一二三四五六七八九十])[課章回部編巻]$/.test(before)) return m;
+        }
+        return leftCh;
+      });
+      return pass(pass(s));
+    }
+
     function hasBalancedBrackets(str) {
       let sq = 0, rd = 0;
       for (const ch of String(str || '')) {
@@ -3172,6 +3199,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         .toLowerCase();
     }
 
+    function unwrapOuterParensBalanced(str) {
+      const t = String(str || '').trim();
+      if (t.length < 2) return t;
+      const open = t[0];
+      const close = t[t.length - 1];
+      const validPair =
+        ((open === '(' || open === '（') && (close === ')' || close === '）')) ||
+        ((open === '[' || open === '［') && (close === ']' || close === '］'));
+      if (!validPair) return t;
+      let depth = 0;
+      for (let i = 0; i < t.length; i++) {
+        const ch = t[i];
+        if (ch === '(' || ch === '（' || ch === '[' || ch === '［') depth++;
+        else if (ch === ')' || ch === '）' || ch === ']' || ch === '］') {
+          depth--;
+          if (depth === 0 && i < t.length - 1) return t;
+          if (depth < 0) return t;
+        }
+      }
+      return depth === 0 ? t.slice(1, -1).trim() : t;
+    }
+
     /* Separate & deduplicate Korean meaning accidentally merged into target word/headword */
     function dedupeWordAndMean(rawWord, rawMean) {
       let w = normalizeParenFurigana(String(rawWord || '').trim());
@@ -3181,11 +3230,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const trimSepLeft = s => s.replace(/[\s:\-–—=·/|]+$/, '').trim();
       const trimSepRight = s => s.replace(/^[\s:\-–—=·/|]+/, '').trim();
       const hasTargetLangChar = s => /[A-Za-z\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(s);
-      const unwrapOuterParens = s => {
-        const t = String(s || '').trim();
-        const pm = t.match(/^[\(（\[［]([^()（）\[\]［］]+)[\)）\]］]$/);
-        return pm ? pm[1].trim() : t;
-      };
 
       // 1) Strip trailing duplicate of mean inside word (handles zero-space "桃(もも)복숭아", "맛있 다" vs "맛있다", etc.)
       const mNorm = normMeanCompare(m);
@@ -3213,10 +3257,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(left) || !hasTargetLangChar(left)) continue;
           if (!/[가-힣]/.test(right)) continue;
           if (/[\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(right)) continue;
-          if (!/^(?:[가-힣]|[~～]\s*[가-힣]|\d+[\.\)]\s*[가-힣]|[\(（\[［][^()（）\[\]［］]*[가-힣])/.test(right)) continue;
+          if (!/^(?:[가-힣]|[~～]\s*[가-힣]|\d+[\.\)]\s*[가-힣]|[\(（\[［]+\s*[가-힣])/.test(right)) continue;
           if (/[A-Za-z]{2,}/.test(right)) continue;
 
-          const cleanRight = sanitizeKoreanOcrText(unwrapOuterParens(right));
+          const cleanRight = sanitizeKoreanOcrText(unwrapOuterParensBalanced(right));
           w = left;
           if (!m) {
             m = cleanRight;
@@ -3315,7 +3359,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function isKnownCornerTitle(title) {
       const plain = stripFurigana(String(title || '')).trim();
       if (!plain) return false;
-      return /(?:日常語|일상어|생활\s*어휘|100선|어감의\s*온도|表現のポイント|표현의\s*포인트|今日の漢字|오늘의\s*한자|口に馴染ませる|筆写|필사|오늘의\s*회화|문화\s*노트|연습\s*문제|문형|POWER\s+(?:Warm|Expressions?|Dialog|Note|Vocab|Tip|Practice|Pattern)|Pattern\s+Practice)/i.test(plain);
+      return /(?:日常語|일상어|생활\s*어휘|100선|어감의\s*온도|表現のポイント|표현의\s*포인트|핵심\s*표현|今日の漢字|오늘의\s*한자|필수\s*한자|口に馴染ませる|입에\s*익히|筆写|필사|오늘의\s*회화|今日の会話|실전\s*회화|문화\s*노트|연습\s*문제|확인\s*문제|문형|말하기\s*연습|POWER\s+(?:Warm|Expressions?|Dialog|Note|Vocab|Tip|Practice|Pattern|Thinking|Article)|(?:Warm-Up|Key\s+Expressions?|Dialog\s+Practice|Pattern\s+(?:Practice|Drill)))/i.test(plain);
     }
 
     function normalizeSpeakerCode(rawSpk) {
@@ -3421,22 +3465,175 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       });
 
-      // Recover A / B labels for 2-turn dialogue examples where speaker letters were omitted in earlier OCR
-      if (out.length === 2 && !out[0].spk && !out[1].spk && out[0].text && out[1].text) {
-        const t0 = stripFurigana(out[0].text).trim();
-        const t1 = stripFurigana(out[1].text).trim();
-        const isBullet = /^[•·\-*▪▶]/.test(t0) || /^[•·\-*▪▶]/.test(t1);
-        const isQA = /[?？][」』"”'’)]*\s*$/.test(t0) && !/[?？][」』"”'’)]*\s*$/.test(t1);
-        const isJaChatPair =
-          /(?:るの|なの|かな|だね|よね|でしょ|でしょう|ですか|ますか|ない|かい)[。！？!?」』)]*\s*$/.test(t0) &&
-          /(?:だよ|だね|よね|そう|んだ|よ|ね|わ|かも|たい|です|ます)[。！？!?」』)]*\s*$/.test(t1);
-        if (!isBullet && (forceABForPairs || isQA || isJaChatPair)) {
-          out[0].spk = 'A';
-          out[1].spk = 'B';
+      // Recover alternating A / B labels for 2~5 turn conversational examples when speaker letters were omitted in OCR
+      if (out.length >= 2 && out.length <= 5 && out.every(e => !e.spk && e.text)) {
+        const plainTurns = out.map(e => stripFurigana(e.text).trim());
+        const hasBullet = plainTurns.some(t => /^(?:[•·\-*▪▶]|\d+[\.\)])/.test(t));
+        const hasQuestion = plainTurns.slice(0, -1).some(t => /[?？][」』"”'’)]*\s*$/.test(t));
+        const jaChatEndings = plainTurns.filter(t =>
+          /(?:るの|なの|かな|だね|よね|でしょ|でしょう|ですか|ますか|ない|かい|だよ|そう|んだ|よ|ね|わ|かも|たい|です|ます)[。！？!?」』)]*\s*$/.test(t)
+        ).length;
+        if (!hasBullet && (forceABForPairs || hasQuestion || jaChatEndings >= 2)) {
+          out.forEach((e, idx) => { e.spk = idx % 2 === 0 ? 'A' : 'B'; });
         }
       }
 
       return out;
+    }
+
+    function isSentenceLikeExampleText(raw) {
+      const p = stripFurigana(String(raw || '')).trim();
+      if (!p) return false;
+      if (/[.!?。！？][」』"”'’)]*\s*$/.test(p)) return true;
+      if (/[、,]/.test(p) && p.length >= 12) return true;
+      if (/\s/.test(p) && p.split(/\s+/).length >= 5) return true;
+      return p.length >= 18;
+    }
+
+    function splitTopicHeaderAndDesc(rawTopicText, rawExtraDesc, isEnCourse) {
+      const lines = [rawTopicText, rawExtraDesc]
+        .map(s => String(s || '').trim())
+        .filter(Boolean)
+        .join('\n')
+        .split(/\n+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (!lines.length) return { head: '', mean: '', note: '' };
+
+      let first = normalizeParenFurigana(lines[0]);
+      if (!isEnCourse) first = cleanJapaneseOcrSpacing(first);
+      let head = '';
+      let mean = '';
+      const noteParts = [];
+
+      // Check "expression (Korean meaning) optional extra note" on first line
+      const parenMatch = first.match(/^(.+?)\s*[\(（]([^()（）]*[가-힣][^()（）]*)[\)）]\s*(.*)$/);
+      if (
+        parenMatch &&
+        !/[가-힣]/.test(parenMatch[1]) &&
+        /[A-Za-z\u3040-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(parenMatch[1])
+      ) {
+        head = parenMatch[1].trim();
+        mean = sanitizeKoreanOcrText(parenMatch[2].trim());
+        if (parenMatch[3] && parenMatch[3].trim()) noteParts.push(sanitizeKoreanOcrText(parenMatch[3].trim()));
+      } else {
+        const deduped = dedupeWordAndMean(first, '');
+        head = deduped.word;
+        mean = deduped.mean;
+      }
+
+      for (let i = 1; i < lines.length; i++) {
+        const ln = sanitizeKoreanOcrText(lines[i]);
+        const unwrapped = unwrapOuterParensBalanced(ln);
+        if (!mean && /[가-힣]/.test(unwrapped) && !/[\u3040-\u30FF\u4E00-\u9FFF]/.test(unwrapped)) {
+          mean = unwrapped;
+        } else if (normMeanCompare(unwrapped) !== normMeanCompare(mean)) {
+          noteParts.push(ln);
+        }
+      }
+
+      if (!isEnCourse && head) head = cleanJapaneseOcrSpacing(head);
+      return { head, mean, note: noteParts.join('\n').trim() };
+    }
+
+    /* Detect & normalize a single numbered expression section (e.g. title="1", desc="あいにく (공교롭게도...)", items=[example sentences]) */
+    function tryNormalizeNumberedExprSubSection(sec, isEnCourse) {
+      if (!sec || (sec.type !== 'expr' && sec.type !== 'dialogue' && sec.type !== 'drill')) return null;
+      if (sec.kanjiIntro || isKanjiSectionTitle(sec.title)) return null;
+
+      const rawTitle = normalizeParenFurigana(String(sec.title || '').trim());
+      if (!rawTitle || isKnownCornerTitle(rawTitle) || isVocabOnlyHeading(rawTitle)) return null;
+
+      let num = '';
+      let titleRem = '';
+      const pureNumMatch = rawTitle.match(/^\s*(?:0*(\d{1,3})\s*[\.\)）:：]?|([①-⑳]))\s*$/);
+      if (pureNumMatch) {
+        num = pureNumMatch[1] || CIRCLED_NUM_MAP[pureNumMatch[2]] || '';
+      } else {
+        const parsed = extractExprNumAndHead(rawTitle, '');
+        if (parsed.num && parsed.head && !isKnownCornerTitle(parsed.head)) {
+          num = parsed.num;
+          titleRem = parsed.head;
+        }
+      }
+
+      const rawList = sec.type === 'dialogue' ? (sec.lines || []) : (sec.items || []);
+      const allItemsAreExampleSentences =
+        sec.type === 'expr' &&
+        rawList.length >= 2 &&
+        rawList.every(it =>
+          (!Array.isArray(it?.ex) || it.ex.length === 0) &&
+          isSentenceLikeExampleText(it?.head || it?.text || '')
+        );
+
+      // Allow unnumbered topic-in-title section ONLY when every item in sec.items is clearly a full example sentence
+      if (!num) {
+        if (!allItemsAreExampleSentences) return null;
+        titleRem = rawTitle;
+      }
+
+      // Case A: Section already holds 1 proper expression item with its own .ex list, and title was just "1" or "1. head"
+      if (
+        sec.type === 'expr' &&
+        rawList.length === 1 &&
+        Array.isArray(rawList[0]?.ex) &&
+        rawList[0].ex.length > 0
+      ) {
+        const it = JSON.parse(JSON.stringify(rawList[0]));
+        const parsedIt = extractExprNumAndHead(it.head || titleRem || '', it.num || num);
+        const deduped = dedupeWordAndMean(parsedIt.head, it.mean || sec.desc || '');
+        return {
+          num: parsedIt.num || num,
+          head: isEnCourse ? deduped.word : cleanJapaneseOcrSpacing(deduped.word),
+          mean: deduped.mean,
+          note: sanitizeKoreanOcrText(String(it.note || it.def || '').trim()),
+          ex: normalizeExprExamples(it.ex, !isEnCourse)
+        };
+      }
+
+      // Case B: Expression topic is in titleRem and/or sec.desc, while sec.items / sec.lines are the example dialogue sentences
+      let topic = splitTopicHeaderAndDesc(titleRem, sec.desc || '', isEnCourse);
+      let exSource = rawList;
+
+      // Fallback if title was pure "1" and sec.desc was empty, with items[0] = topic headword and items[1..] = example sentences
+      if (!topic.head && rawList.length >= 2) {
+        const firstHead = String(rawList[0]?.head || rawList[0]?.text || '').trim();
+        const restAreSentences = rawList.slice(1).every(it => isSentenceLikeExampleText(it?.head || it?.text || ''));
+        if (firstHead && !isSentenceLikeExampleText(firstHead) && restAreSentences) {
+          const deduped = dedupeWordAndMean(firstHead, rawList[0]?.mean || rawList[0]?.ko || '');
+          topic = {
+            head: isEnCourse ? deduped.word : cleanJapaneseOcrSpacing(deduped.word),
+            mean: deduped.mean,
+            note: sanitizeKoreanOcrText(String(rawList[0]?.note || rawList[0]?.def || '').trim())
+          };
+          exSource = rawList.slice(1);
+        }
+      }
+
+      if (!topic.head || !exSource.length) return null;
+
+      // Guard against converting a multi-expression section where items are distinct short idioms rather than example sentences
+      if (
+        sec.type === 'expr' &&
+        exSource.some(it => Array.isArray(it?.ex) && it.ex.length > 0)
+      ) {
+        return null;
+      }
+
+      const rawEx = exSource.map(it => {
+        let txt = String(it?.text || it?.head || it?.q || it?.word || '').trim();
+        if (!isEnCourse) txt = cleanJapaneseOcrSpacing(txt);
+        const ko = sanitizeKoreanOcrText(String(it?.ko || it?.mean || '').trim());
+        return { spk: it?.spk || '', text: txt, ko };
+      }).filter(e => e.text || e.ko);
+
+      return {
+        num,
+        head: topic.head,
+        mean: topic.mean,
+        note: topic.note,
+        ex: normalizeExprExamples(rawEx, !isEnCourse)
+      };
     }
 
     /* Convert a dialogue section into an expr section if it actually holds numbered expression headers + A/B example dialogues */
@@ -3535,9 +3732,55 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         if (sec.desc) sec.desc = sanitizeKoreanOcrText(sec.desc);
         if (isEnCourse && sec.title) sec.title = sanitizeKoreanOcrText(sec.title);
-        if (!isEnCourse && sec.title) sec.title = normalizeParenFurigana(sec.title);
+        if (!isEnCourse && sec.title) sec.title = cleanJapaneseOcrSpacing(normalizeParenFurigana(sec.title));
 
-        // 0) Convert dialogue sections that actually contain numbered expression headers + A/B mini-dialogues into expr cards
+        // 0-A) Reconstruct & merge split numbered expression sections (e.g. "07 1" + "08 2" -> single "いつもの日常[にちじょう]語[ご]" chapter)
+        const subExprItem = tryNormalizeNumberedExprSubSection(sec, isEnCourse);
+        if (subExprItem) {
+          if (!subExprItem.num) subExprItem.num = '1';
+          // Find preceding merged target (even across an intervening page-bottom 'notes' section)
+          let targetExprSec = null;
+          for (let b = cleaned.length - 1; b >= 0; b--) {
+            if (cleaned[b].type === 'notes') continue;
+            if (cleaned[b]._mergedNumberedCorner) {
+              targetExprSec = cleaned[b];
+            } else if (
+              isKnownCornerTitle(cleaned[b].title) &&
+              ((cleaned[b].type === 'expr' && (!Array.isArray(cleaned[b].items) || cleaned[b].items.length === 0)) ||
+               ((cleaned[b].type === 'tip' || cleaned[b].type === 'text') && !String(cleaned[b].body || cleaned[b].text || '').trim()))
+            ) {
+              // Upgrade empty corner header banner right before item #1 into the unified expr container
+              cleaned[b] = {
+                type: 'expr',
+                title: cleaned[b].title,
+                desc: cleaned[b].desc || '',
+                items: [],
+                _mergedNumberedCorner: true
+              };
+              targetExprSec = cleaned[b];
+            }
+            break;
+          }
+
+          if (targetExprSec) {
+            if (!subExprItem.num) subExprItem.num = String(targetExprSec.items.length + 1);
+            targetExprSec.items.push(subExprItem);
+          } else {
+            const defaultCornerTitle = isEnCourse
+              ? 'POWER Note'
+              : (isKnownCornerTitle(lesson.title) ? lesson.title : 'いつもの日常[にちじょう]語[ご]');
+            cleaned.push({
+              type: 'expr',
+              title: defaultCornerTitle,
+              desc: '',
+              items: [subExprItem],
+              _mergedNumberedCorner: true
+            });
+          }
+          continue;
+        }
+
+        // 0-B) Convert dialogue sections that actually contain numbered expression headers + A/B mini-dialogues into expr cards
         const convertedExpr = tryConvertNumberedDialogueToExpr(sec, isEnCourse);
         if (convertedExpr) {
           sec = convertedExpr;
@@ -3588,14 +3831,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             word: it?.head || it?.word || '',
             mean: it?.mean || ''
           }));
+          delete sec.desc;
         }
 
-        // Clean Korean OCR artifacts & recover dropped short pre-parenthesis translations
+        // Clean Korean OCR artifacts, Japanese inter-kanji OCR spaces, & recover dropped short pre-parenthesis translations
         if (sec.type === 'dialogue' && Array.isArray(sec.lines)) {
           sec.lines.forEach(line => {
             if (!line) return;
             if (isEnCourse && line.spk) line.spk = sanitizeKoreanOcrText(line.spk);
             if (isEnCourse && line.text) line.text = sanitizeKoreanOcrText(line.text);
+            if (!isEnCourse && line.text) line.text = cleanJapaneseOcrSpacing(normalizeParenFurigana(line.text));
             if (line.ko) line.ko = sanitizeKoreanOcrText(line.ko);
             if (
               isEnCourse &&
@@ -3619,25 +3864,26 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               it.num = numAndHead.num;
               if (it.mean) it.mean = sanitizeKoreanOcrText(it.mean);
               const deduped = dedupeWordAndMean(numAndHead.head, it.mean || '');
-              it.head = deduped.word;
+              it.head = isEnCourse ? deduped.word : cleanJapaneseOcrSpacing(deduped.word);
               it.mean = deduped.mean;
               if (it.note) it.note = sanitizeKoreanOcrText(it.note);
               if (it.def) it.def = sanitizeKoreanOcrText(it.def);
               if (Array.isArray(it.ex)) {
                 it.ex = normalizeExprExamples(it.ex, isDailyABCorner && !sec.kanjiIntro);
+                if (!isEnCourse) {
+                  it.ex.forEach(e => { if (e && e.text) e.text = cleanJapaneseOcrSpacing(normalizeParenFurigana(e.text)); });
+                }
               }
             });
-            // If any item in a non-Kanji multi-expression corner already has an A/B 2-turn dialogue, align sibling 2-turn conversational items to A/B as well
+            // If any item in a non-Kanji multi-expression corner already has an A/B dialogue, align sibling conversational items to alternating A/B
             if (!sec.kanjiIntro && sec.items.length >= 2) {
-              const anyABPair = sec.items.some(it => Array.isArray(it?.ex) && it.ex.length === 2 && it.ex[0].spk === 'A' && it.ex[1].spk === 'B');
+              const anyABPair = sec.items.some(it => Array.isArray(it?.ex) && it.ex.length >= 2 && it.ex[0].spk === 'A' && it.ex[1].spk === 'B');
               if (anyABPair) {
                 sec.items.forEach(it => {
-                  if (Array.isArray(it?.ex) && it.ex.length === 2 && !it.ex[0].spk && !it.ex[1].spk) {
-                    const t0 = stripFurigana(it.ex[0].text || '').trim();
-                    const t1 = stripFurigana(it.ex[1].text || '').trim();
-                    if (!/^[•·\-*▪▶]/.test(t0) && !/^[•·\-*▪▶]/.test(t1)) {
-                      it.ex[0].spk = 'A';
-                      it.ex[1].spk = 'B';
+                  if (Array.isArray(it?.ex) && it.ex.length >= 2 && it.ex.length <= 5 && it.ex.every(e => !e.spk)) {
+                    const hasBullet = it.ex.some(e => /^[•·\-*▪▶]/.test(stripFurigana(e.text || '').trim()));
+                    if (!hasBullet) {
+                      it.ex.forEach((e, idx) => { e.spk = idx % 2 === 0 ? 'A' : 'B'; });
                     }
                   }
                 });
@@ -3649,6 +3895,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             if (!it) return;
             if (it.ko) it.ko = sanitizeKoreanOcrText(it.ko);
             if (isEnCourse && it.q) it.q = sanitizeKoreanOcrText(it.q);
+            if (!isEnCourse && it.q) it.q = cleanJapaneseOcrSpacing(normalizeParenFurigana(it.q));
           });
         } else if ((sec.type === 'tip' || sec.type === 'text') && isEnCourse) {
           if (sec.body) sec.body = sanitizeKoreanOcrText(sec.body);
@@ -3688,6 +3935,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           const seenPairs = new Set();
           const pushCleanNote = (rawW, rawM) => {
             const fixed = dedupeWordAndMean(rawW, rawM);
+            if (!isEnCourse && fixed.word) fixed.word = cleanJapaneseOcrSpacing(fixed.word);
             if (!fixed.word && !fixed.mean) return;
             const pairKey = `${fixed.word.toLowerCase()}:::${normMeanCompare(fixed.mean)}`;
             if (seenPairs.has(pairKey)) return;
@@ -3737,6 +3985,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         cleaned.push(sec);
       }
 
+      cleaned.forEach(s => { if (s && s._mergedNumberedCorner) delete s._mergedNumberedCorner; });
       lesson.sections = cleaned;
       return lesson;
     }
@@ -4740,6 +4989,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (tracker.exprCount === 1 || (Array.isArray(sec.items) && sec.items.length > 1)) return 'POWER Note';
           return 'POWER Vocab';
         }
+        const hasABConversationalEx =
+          Array.isArray(sec.items) &&
+          sec.items.length >= 2 &&
+          sec.items.some(it => Array.isArray(it?.ex) && it.ex.some(e => Boolean(e?.spk)));
+        if (hasABConversationalEx) return 'いつもの日常[にちじょう]語[ご]';
         return tracker.exprCount === 1 ? '핵심 표현 · 어감' : '어감의 온도 · 표현';
       }
       if (type === 'drill') {
@@ -4924,12 +5178,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                    <div class="rd-ex-turn">
                      <span class="rd-ex-spk ${lang === 'ja' ? 'jp-text' : ''}">${esc(e.spk)}</span>
                      <div class="min-w-0 flex-1">
-                       <div class="${lang === 'ja' ? 'jp-text' : ''} font-semibold">${renderInteractiveWords(e.text || '', lang)}</div>
+                       <div class="rd-ex-text ${lang === 'ja' ? 'jp-text' : ''}">${renderInteractiveWords(e.text || '', lang)}</div>
                        ${e.ko ? `<div class="dlg-ko ko-line ${koCls}">${esc(e.ko)}</div>` : ''}
                      </div>
                    </div>` : `
                    <div>
-                     <div class="${lang === 'ja' ? 'jp-text' : ''} font-semibold">${renderInteractiveWords(e.text || '', lang)}</div>
+                     <div class="rd-ex-text ${lang === 'ja' ? 'jp-text' : ''}">${renderInteractiveWords(e.text || '', lang)}</div>
                      ${e.ko ? `<div class="dlg-ko ko-line ${koCls}">${esc(e.ko)}</div>` : ''}
                    </div>`).join('')}
                </div>`
@@ -5000,7 +5254,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                      ${hasLeadingNum ? '' : `<span class="tb-chapter-pill">${chNum}</span>`}
                      <h3 class="tb-sec-title ${lang === 'ja' ? 'jp-text' : ''}">${renderRubyOnly(title)}</h3>
                    </div>` : ''}
-                 ${sec.desc ? `<p class="tb-sec-desc">${esc(sec.desc)}</p>` : ''}
+                 ${sec.desc ? `<p class="tb-sec-desc ${lang === 'ja' ? 'jp-text' : ''}">${renderRubyOnly(sec.desc)}</p>` : ''}
                </div>`
             : '');
 
@@ -5825,7 +6079,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 - Preserve Japanese Kanji with furigana in exact bracket notation: 漢字[かんじ] (e.g. 丸[まる]ごと, 採[と]れる, 鬼[おに]に金棒[かなぼう]).
 - JAPANESE SHINJITAI & SPACING RULE: Always transcribe Japanese sentences using standard Japanese Shinjitai kanji as printed in the textbook (e.g. 外国人, 昆虫, 学生, 会社, 体, 気 — NEVER replace them with Korean Traditional Hanja like 外國人 or 昆蟲), and do NOT insert spaces between Japanese words or inside kanji compounds.
 - THEME / CORNER TITLE EXTRACTION RULE (CRITICAL): Read the stylized corner banner, ribbon, badge, or box heading printed on each section and put that exact theme name into sections[].title (for example: "오늘의 회화", "いつもの日常[にちじょう]語[ご] · 아주 보통의 생활 어휘 100선", "어감의 온도", "表現[ひょうげん]のポイント" / "표현의 포인트", "口[くち]に馴染[なじ]ませる", "今日[きょう]の漢字[かんじ]" / "오늘의 한자", "筆写[ひっしゃ]で味[あじ]わう対話[たいわ]", "문화 노트", "연습 문제", etc.). If a corner banner has both a Japanese title (e.g. "いつもの日常語") and a Korean subtitle (e.g. "아주 보통의 생활 어휘 100선"), include both in sections[].title separated by " · ". Do NOT copy the main lesson headline into sections[].title. Leave sections[].title as "" ONLY when a section is the direct 2nd-page continuation of the previous page's exact same corner and no new corner banner is printed on this page. For page vocabulary lists ("notes"), set "title": "단어".
-- NUMBERED EXPRESSIONS WITH A·B MINI-DIALOGUES RULE (CRITICAL): When a corner (such as "いつもの日常[にちじょう]語[ご] · 아주 보통의 생활 어휘 100선", "어감의 온도", "表現[ひょうげん]のポイント", etc.) presents multiple numbered or listed expressions/idioms (1, 2, 3... or 01, 02...) and each expression has its own Korean meaning, optional explanation, and an individual A·B mini-dialogue (or example sentences), ALWAYS output the corner as "type": "expr" — NEVER output it as "type": "dialogue" and NEVER merge multiple expressions' A·B dialogues into one conversation! Put each expression as a separate item in "items" with "num": "1", "2", etc. (the printed item number), "head" (expression only, without the number or Korean meaning), "mean" (Korean meaning), "note" (Korean explanation/nuance if printed), and "ex" containing that expression's own A and B turns: [{ "spk": "A", "text": "...", "ko": "..." }, { "spk": "B", "text": "...", "ko": "..." }]. Use "type": "dialogue" ONLY for a continuous main conversation between characters (such as 오늘의 회화).
+- NUMBERED EXPRESSIONS WITH A·B MINI-DIALOGUES RULE (CRITICAL): When a corner (such as "いつもの日常[にちじょう]語[ご]", "어감의 온도", "表現[ひょうげん]のポイント", etc.) presents multiple numbered or listed expressions/idioms (1, 2, 3... or 01, 02...) and each expression has its own Korean meaning, optional explanation, and an individual 2- or 3-turn example dialogue, ALWAYS group ALL expressions on that page into ONE single "expr" section titled with the corner name (e.g. "いつもの日常[にちじょう]語[ご]"). NEVER split item 1 and item 2 into separate sections with "title": "1" and "title": "2", NEVER put the expression topic into "desc", and NEVER put example dialogue sentences into "items[].head"! Instead, put each expression as an item in "items" with "num": "1", "2", etc., "head" (expression topic only, e.g. "あいにく", "鬼[おに]に金[かな]棒[ぼう]"), "mean" (Korean meaning of the expression), "note" (explanation if printed), and put all example dialogue sentences inside that item's "ex" array: [{ "spk": "A", "text": "...", "ko": "..." }, { "spk": "B", "text": "...", "ko": "..." }].
 - KANJI CORNER RULE ("今日の漢字" / "오늘의 한자", CRITICAL): When a section is the Kanji corner ("今日[きょう]の漢字[かんじ]" or "오늘의 한자"), output it as type "expr" and populate "kanjiIntro" with the exact keys { "char": "Single featured Kanji (e.g. 採)", "ko": "Korean Hun-Eum meaning (e.g. 캘 채)", "on": "On-yomi in Katakana (e.g. サイ, or - if none)", "kun": "Kun-yomi in Hiragana (e.g. と(る), or - if none)" }, and put each example vocabulary word and its sentences into "items". For all non-Kanji sections, set "kanjiIntro": null.
 - VOCABULARY & EXPRESSION SEPARATION RULE (CRITICAL): In "notes" items ({ "word", "mean" }) and "expr" items ({ "num", "head", "mean" }), put ONLY the Japanese word or expression (with furigana 漢字[かんじ]) in "word" / "head", and put the Korean meaning ONLY in "mean". NEVER include or repeat the item number or Korean meaning inside "word" or "head" (for example, write {"word": "桃[もも]", "mean": "복숭아"}, NEVER {"word": "桃[もも] 복숭아", "mean": "복숭아"}).
 - COMPLETE DIALOGUE & TRANSLATION RULE (CRITICAL): Transcribe EVERY SINGLE SENTENCE, short opening response, and parenthetical stage direction in each speaker's turn completely from the very first character right after the speaker name (even near the center book-spine shadow) to the very end. NEVER omit short sentences printed before or after parentheses!
@@ -6097,8 +6351,13 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
 
           if (!appliedCornerFallback && cornerHeaderFallback && sec.type !== 'notes' && sec.type !== 'dialogue_ko') {
             const curSecTitle = String(sec.title || '').trim();
+            const isBareNumberTitle = /^\s*(?:0*\d{1,3}\s*[\.\)）:：]?|[①-⑳])\s*$/.test(curSecTitle);
             if (!curSecTitle) {
               sec.title = cornerHeaderFallback;
+              appliedCornerFallback = true;
+            } else if (isBareNumberTitle) {
+              mergedSections.push({ type: 'expr', title: cornerHeaderFallback, desc: '', items: [] });
+              appliedCornerFallback = true;
             } else if (
               rawPageSub &&
               stripFurigana(curSecTitle).toLowerCase() === stripFurigana(rawPageTitle).toLowerCase() &&
@@ -6106,8 +6365,8 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
               !sec.desc
             ) {
               sec.title = `${curSecTitle} · ${rawPageSub}`;
+              appliedCornerFallback = true;
             }
-            appliedCornerFallback = true;
           }
 
           const isKoCounterpart =
