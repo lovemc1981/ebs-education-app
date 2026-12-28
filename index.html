@@ -768,7 +768,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta id="meta-apple-title" name="apple-mobile-web-app-title" content="EBS 오디오 어학당">
   <meta name="application-name" content="EBS 오디오 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261228.2">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261228.4">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="">
   <meta id="meta-api-key-seed" name="ebs-api-key-seed" content="">
   <meta id="meta-icon-cfg-seed" name="ebs-icon-cfg-seed" content="{&quot;style&quot;:&quot;classic&quot;,&quot;appTitle&quot;:&quot;EBS 오디오 어학당&quot;,&quot;repoPath&quot;:&quot;apple-touch-icon.png&quot;,&quot;customDataUrl&quot;:&quot;&quot;,&quot;updatedAt&quot;:0}">
@@ -1786,7 +1786,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261228.2</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261228.4</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -2740,6 +2740,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         tab: 'home',
         courseId: null,
         lessonId: null,
+        tplEngineVer: 0,
         sortDesc: true,
         showKo: true,
         dark: false,
@@ -3377,11 +3378,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       '⑪': '11', '⑫': '12', '⑬': '13', '⑭': '14', '⑮': '15',
       '⑯': '16', '⑰': '17', '⑱': '18', '⑲': '19', '⑳': '20'
     };
+    const CIRCLED_NUM_LIST = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳'];
 
     function isKnownCornerTitle(title) {
       const plain = stripFurigana(String(title || '')).trim();
       if (!plain) return false;
-      return /(?:日常語|일상어|생활\s*어휘|100선|어감의\s*온도|表現のポイント|표현의\s*포인트|핵심\s*표현|今日の漢字|오늘의\s*한자|필수\s*한자|口に馴染ませる|입에\s*익히|筆写|필사|오늘의\s*회화|今日の会話|실전\s*회화|문화\s*노트|연습\s*문제|확인\s*문제|문형|말하기\s*연습|POWER\s+(?:Warm|Expressions?|Dialog|Note|Vocab|Tip|Practice|Pattern|Thinking|Article)|(?:Warm-Up|Key\s+Expressions?|Dialog\s+Practice|Pattern\s+(?:Practice|Drill)))/i.test(plain);
+      return /(?:징검다리|첫걸음|워밍업|ウォーミングアップ|日常語|일상어|생활\s*어휘|100선|어감의\s*온도|表現のポイント|표현의\s*포인트|핵심\s*표현|今日の漢字|오늘의\s*한자|필수\s*한자|口に馴染ませる|입에\s*익히|筆写|필사|오늘의\s*회화|今日の会話|실전\s*회화|문화\s*노트|토요\s*돋보기|연습\s*문제|확인\s*문제|문형|말하기\s*연습|POWER\s+(?:Warm|Expressions?|Dialog|Note|Vocab|Tip|Practice|Pattern|Thinking|Article)|(?:Warm-Up|Key\s+Expressions?|Dialog\s+Practice|Pattern\s+(?:Practice|Drill)))/i.test(plain);
     }
 
     function normalizeSpeakerCode(rawSpk) {
@@ -3878,6 +3880,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       if (lesson.sub) lesson.sub = sanitizeKoreanOcrText(lesson.sub);
       if (isEnCourse && lesson.title) lesson.title = sanitizeKoreanOcrText(lesson.title);
+      if (!isEnCourse && lesson.title) lesson.title = cleanJapaneseOcrSpacing(normalizeParenFurigana(lesson.title));
 
       const rawSecs = lesson.sections.filter(Boolean);
       const cleaned = [];
@@ -3898,12 +3901,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           let targetExprSec = null;
           for (let b = cleaned.length - 1; b >= 0; b--) {
             if (cleaned[b].type === 'notes') continue;
+            const prevPlainTitle = stripFurigana(String(cleaned[b].title || '')).trim();
+            const isDailyOrUntitledPrev = !prevPlainTitle || /(?:日常語|일상어|생활\s*어휘|100선|power\s*note)/i.test(prevPlainTitle);
             if (cleaned[b]._mergedNumberedCorner) {
               targetExprSec = cleaned[b];
             } else if (
               cleaned[b].type === 'expr' &&
               !cleaned[b].kanjiIntro &&
               !isKanjiSectionTitle(cleaned[b].title) &&
+              isDailyOrUntitledPrev &&
               Number(subExprItem.num) >= 2 &&
               Array.isArray(cleaned[b].items) &&
               cleaned[b].items.length > 0
@@ -4213,11 +4219,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function extractExplicitLessonNumHint(badgeStr) {
       const s = toAsciiDigits(String(badgeStr || '').trim());
       if (!s) return null;
-      let m = s.match(/\b(?:DAY|LESSON|UNIT|STEP)\s*0*(\d{1,2})\b/i);
+      let m = s.match(/^\s*0*(\d{1,4})\s*[>＞]/);
       if (m) return Number(m[1]);
-      m = s.match(/第\s*0*(\d{1,2})\s*[課回章]/);
+      m = s.match(/\b(?:DAY|LESSON|UNIT|STEP)\s*0*(\d{1,3})\b/i);
       if (m) return Number(m[1]);
-      m = s.match(/(?:제\s*)?0*(\d{1,2})\s*(?:과|회|강)/);
+      m = s.match(/第\s*0*(\d{1,3})\s*[課回章講]/);
+      if (m) return Number(m[1]);
+      m = s.match(/(?:제\s*)?0*(\d{1,3})\s*(?:과|회|강|차)/);
       if (m) return Number(m[1]);
       m = s.match(/(?:^|[^\d/.-])0*(\d{1,2})\s+(?:MON|TUE|WED|THU|FRI|SAT|SUN)\b/i);
       if (m) return Number(m[1]);
@@ -4337,7 +4345,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       // If Lesson 1's badge had no digits at all, check if Lesson 1's title starts with a lesson/date prefix like "1과(12/3) ..."
       if (refBadge && !/\d/.test(refBadge)) {
         const titleStr = toAsciiDigits(String(firstLesson?.title || '').trim());
-        const leadMatch = titleStr.match(/^((?:第?\d{1,2}[課과회]|DAY\s*\d{1,2}|\d{1,2}\s+(?:MON|TUE|WED|THU|FRI|SAT))(?:\s*[\(（]\d{1,2}[/.]\d{1,2}[^)）]*[\)）])?)\s+(.+)$/i);
+        const leadMatch = titleStr.match(/^((?:0*\d{1,4}\s*[>＞]|第?\d{1,3}[課과회]|DAY\s*\d{1,3}|\d{1,2}\s+(?:MON|TUE|WED|THU|FRI|SAT))(?:\s*[\(（]?\d{2,4}[/.]\d{1,2}(?:[/.]\d{1,2})?[^)）\s]*[\)）]?)?)\s+(.+)$/i);
         if (leadMatch) {
           refBadge = leadMatch[1].trim();
         }
@@ -4363,6 +4371,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       let parsedWd = -1;
       let baseSeqNum = 1;
       let numIsDayOfMonth = false;
+      let seqLeadToken = '';
 
       // 1) Week token (e.g. "WEEK 1", "Week 1", "1주차")
       let m = refBadge.match(/\b(week\s*)(\d{1,2})\b/i) || refBadge.match(/(\d{1,2})(\s*주차)/);
@@ -4376,13 +4385,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
       }
 
-      // 2) Explicit Month+Day Date token
-      const ymdRe = /(\d{4})\s*([./-])\s*(\d{1,2})\s*\2\s*(\d{1,2})/;
-      const koMdRe = /(\d{1,2})(\s*월\s*)(\d{1,2})(\s*일)/;
+      // 2) Explicit Date token (4-digit year YYYY.MM.DD, 2-digit year YY.MM.DD like "26.07.02.목", Korean date, English date, or MM/DD)
+      const y4mdRe = /(20\d{2})\s*([./-])\s*(\d{1,2})\s*\2\s*(\d{1,2})(?!\d)/;
+      const y2mdRe = /(^|[^0-9])(\d{2})\s*([./-])\s*(\d{1,2})\s*\3\s*(\d{1,2})(?!\d)/;
+      const koYmdRe = /(?:(\d{2,4})(\s*년\s*))?(\d{1,2})(\s*월\s*)(\d{1,2})(\s*일)/;
       const enMdRe = /\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)(\.?\s+)(\d{1,2})\b/i;
-      const numMdRe = /(^|[^0-9])(\d{1,2})([/.])(\d{1,2})(?![0-9.])/;
+      const numMdRe = /(^|[^0-9./-])(\d{1,2})([/.])(\d{1,2})(?!\d|[/.]\d)/;
 
-      let dm = refBadge.match(ymdRe);
+      let dm = refBadge.match(y4mdRe);
       if (dm && dm.index !== undefined) {
         const y = Number(dm[1]), mo = Number(dm[3]), da = Number(dm[4]);
         if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
@@ -4396,17 +4406,44 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       }
       if (explicitMonth0 === null) {
-        dm = refBadge.match(koMdRe);
+        dm = refBadge.match(y2mdRe);
         if (dm && dm.index !== undefined) {
-          const mo = Number(dm[1]), da = Number(dm[3]);
+          const leadLen = dm[1].length;
+          const sPos = dm.index + leadLen;
+          const tokenStr = dm[0].slice(leadLen);
+          const yy = Number(dm[2]), mo = Number(dm[4]), da = Number(dm[5]);
+          if (yy >= 20 && yy <= 45 && mo >= 1 && mo <= 12 && da >= 1 && da <= 31 && !overlaps(sPos, sPos + tokenStr.length)) {
+            explicitYear = 2000 + yy; explicitMonth0 = mo - 1; explicitDay = da;
+            const sep = dm[3], padM = dm[4].length >= 2, padD = dm[5].length >= 2;
+            addSpan({
+              start: sPos,
+              end: sPos + tokenStr.length,
+              render: ctx => `${String(ctx.date.getFullYear() % 100).padStart(2, '0')}${sep}${String(ctx.date.getMonth() + 1).padStart(padM ? 2 : 1, '0')}${sep}${String(ctx.date.getDate()).padStart(padD ? 2 : 1, '0')}`
+            });
+          }
+        }
+      }
+      if (explicitMonth0 === null) {
+        dm = refBadge.match(koYmdRe);
+        if (dm && dm.index !== undefined) {
+          const rawY = dm[1] ? Number(dm[1]) : null;
+          const mo = Number(dm[3]), da = Number(dm[5]);
           if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+            if (rawY !== null) explicitYear = rawY < 100 ? 2000 + rawY : rawY;
             explicitMonth0 = mo - 1; explicitDay = da;
-            const padM = dm[1].startsWith('0') && dm[1].length === 2;
-            const padD = dm[3].startsWith('0') && dm[3].length === 2;
+            const hasY = Boolean(dm[1]);
+            const is2DigitY = hasY && dm[1].length === 2;
+            const padM = dm[3].startsWith('0') && dm[3].length === 2;
+            const padD = dm[5].startsWith('0') && dm[5].length === 2;
             addSpan({
               start: dm.index,
               end: dm.index + dm[0].length,
-              render: ctx => `${String(ctx.date.getMonth() + 1).padStart(padM ? 2 : 1, '0')}${dm[2]}${String(ctx.date.getDate()).padStart(padD ? 2 : 1, '0')}${dm[4]}`
+              render: ctx => {
+                const yPart = hasY
+                  ? `${is2DigitY ? String(ctx.date.getFullYear() % 100).padStart(2, '0') : ctx.date.getFullYear()}${dm[2]}`
+                  : '';
+                return `${yPart}${String(ctx.date.getMonth() + 1).padStart(padM ? 2 : 1, '0')}${dm[4]}${String(ctx.date.getDate()).padStart(padD ? 2 : 1, '0')}${dm[6]}`;
+              }
             });
           }
         }
@@ -4454,14 +4491,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       }
 
-      // 3) Weekday token
+      // 3) Weekday token (handles ".목" in "26.07.02.목", "(목)", "목요일", "THU", "(木)", etc.)
       const wdPatterns = [
         { re: /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i, fn: (tok, d) => tok === tok.toUpperCase() ? EN_WD_FULL[d.getDay()].toUpperCase() : EN_WD_FULL[d.getDay()] },
         { re: /\b(MON|TUE|WED|THU|FRI|SAT|SUN)\b/i, fn: (tok, d) => tok === tok.toUpperCase() ? EN_WD_SHORT[d.getDay()] : EN_WD_TITLE[d.getDay()] },
         { re: /([월화수목금토일])요일/, fn: (_, d) => `${KO_WD_SHORT[d.getDay()]}요일` },
-        { re: /([月火水木金土日])(曜日?)/, fn: (tok, d) => `${JA_WD_SHORT[d.getDay()]}${tok.slice(1)}` },
+        { re: /([月火水木金土日])(曜日)/, fn: (tok, d) => `${JA_WD_SHORT[d.getDay()]}${tok.slice(1)}` },
         { re: /([\(（\[])\s*([월화수목금토일月火水木金土日])\s*([\)）\]])/, fn: (tok, d, grp) => `${grp[1]}${/[월화수목금토일]/.test(grp[2]) ? KO_WD_SHORT[d.getDay()] : JA_WD_SHORT[d.getDay()]}${grp[3]}` },
-        { re: /(?:·|\||\/|-|\s)([월화수목금토일])(?=\s*$|\s*[·|)\]])/, fn: null, custom: true }
+        { re: /(?:^|[.\s·|/\->:：,(\[（])([월화수목금토일])(?=$|[.\s·|/\->)\],）])/, fn: null, custom: true }
       ];
       for (const wp of wdPatterns) {
         const wm = refBadge.match(wp.re);
@@ -4485,12 +4522,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       }
 
-      // 4) Lesson Number / Day-of-Month Number token
+      // 4) Lesson Number / Day-of-Month Number token (supports 1~4 digits including "001>", "DAY 01", "1과", "第1課")
       const numPatterns = [
-        { re: /\b(DAY\s*|Day\s*|day\s*|LESSON\s*|Lesson\s*|lesson\s*|UNIT\s*|Unit\s*|STEP\s*|Step\s*)(\d{1,3})\b/, pre: 1, num: 2, post: 0 },
-        { re: /(第\s*)(\d{1,3})(\s*[課回章])/, pre: 1, num: 2, post: 3 },
-        { re: /((?:제\s*)?)(\d{1,3})(\s*(?:과|회|강))/, pre: 1, num: 2, post: 3 },
-        { re: /(#)(\d{1,3})\b/, pre: 1, num: 2, post: 0 }
+        { re: /^(\s*)(\d{1,4})(\s*[>＞])/, pre: 1, num: 2, post: 3 },
+        { re: /\b(DAY\s*|LESSON\s*|UNIT\s*|STEP\s*|EP\.?\s*|NO\.?\s*)(\d{1,4})\b/i, pre: 1, num: 2, post: 0 },
+        { re: /(第\s*)(\d{1,4})(\s*[課回章講])/, pre: 1, num: 2, post: 3 },
+        { re: /((?:제\s*)?)(\d{1,4})(\s*(?:과|회|강|차))/, pre: 1, num: 2, post: 3 },
+        { re: /(#\s*)(\d{1,4})\b/, pre: 1, num: 2, post: 0 }
       ];
       let matchedNumSpan = false;
       for (const np of numPatterns) {
@@ -4501,6 +4539,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           const postStr = np.post ? (nm[np.post] || '') : '';
           const padLen = numStr.startsWith('0') ? numStr.length : 1;
           baseSeqNum = Number(numStr) || 1;
+          seqLeadToken = `${preStr}${numStr}${postStr}`.trim();
           addSpan({
             start: nm.index,
             end: nm.index + nm[0].length,
@@ -4512,8 +4551,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       if (!matchedNumSpan) {
-        // Search standalone 1~2 digit number outside existing spans
-        const bareRe = /\d{1,2}/g;
+        // Search standalone 1~4 digit number outside existing date/week spans
+        const bareRe = /\d{1,4}/g;
         let bm;
         while ((bm = bareRe.exec(refBadge)) !== null) {
           const s = bm.index, e = s + bm[0].length;
@@ -4522,9 +4561,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (/\d/.test(prevCh) || /\d/.test(nextCh)) continue;
           if (!overlaps(s, e)) {
             const numVal = Number(bm[0]) || 1;
-            const padLen = bm[0].length >= 2 ? 2 : 1;
+            const padLen = bm[0].startsWith('0') ? bm[0].length : (bm[0].length === 2 && courseId === 'en' ? 2 : 1);
             // In POWER ENGLISH, "01 TUE" / "01 FRI" without separate MM/DD date uses Day-of-Month numbering
-            if (courseId === 'en' && explicitMonth0 === null && parsedWd >= 0 && numVal >= 1 && numVal <= 31) {
+            if (courseId === 'en' && explicitMonth0 === null && parsedWd >= 0 && bm[0].length <= 2 && numVal >= 1 && numVal <= 31) {
               numIsDayOfMonth = true;
               baseSeqNum = 1;
               addSpan({
@@ -4534,6 +4573,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               });
             } else {
               baseSeqNum = numVal;
+              seqLeadToken = bm[0];
               addSpan({
                 start: s,
                 end: e,
@@ -4581,6 +4621,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       return {
         rawRefBadge: refBadge,
+        seqLeadToken,
         spans,
         prefixFallback,
         baseDate,
@@ -4598,9 +4639,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       let ocrSeq = null;
       const prefMatch =
-        raw.match(/\b(?:DAY|LESSON|UNIT|STEP)\s*0*(\d{1,2})\b/i) ||
-        raw.match(/第\s*0*(\d{1,2})\s*[課回章]/) ||
-        raw.match(/(?:제\s*)?0*(\d{1,2})\s*(?:과|회|강)/);
+        raw.match(/^\s*0*(\d{1,4})\s*[>＞]/) ||
+        raw.match(/\b(?:DAY|LESSON|UNIT|STEP)\s*0*(\d{1,3})\b/i) ||
+        raw.match(/第\s*0*(\d{1,3})\s*[課回章講]/) ||
+        raw.match(/(?:제\s*)?0*(\d{1,3})\s*(?:과|회|강|차)/);
       if (prefMatch) {
         const n = Number(prefMatch[1]);
         if (n > prevSeqNum && n <= prevSeqNum + 6) ocrSeq = n;
@@ -4611,12 +4653,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       let candDate = null;
       const y = prevDate.getFullYear();
 
-      // Check explicit M/D or M월 D일 or Month D
+      const y4md = raw.match(/(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?!\d)/);
+      const y2md = raw.match(/(?:^|[^0-9])(\d{2})\s*([./-])\s*(\d{1,2})\s*\2\s*(\d{1,2})(?!\d)/);
       const mdKo = raw.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
       const mdEn = raw.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2})\b/i);
-      const mdNum = raw.match(/(?:^|[^0-9])(\d{1,2})[/.](\d{1,2})(?![0-9.])/);
+      const mdNum = raw.match(/(?:^|[^0-9./-])(\d{1,2})[/.](\d{1,2})(?!\d|[/.]\d)/);
 
-      if (mdKo) {
+      if (y4md) {
+        candDate = makeLocalNoonDate(Number(y4md[1]), Number(y4md[2]) - 1, Number(y4md[3]));
+      } else if (y2md) {
+        candDate = makeLocalNoonDate(2000 + Number(y2md[1]), Number(y2md[3]) - 1, Number(y2md[4]));
+      } else if (mdKo) {
         const mo = Number(mdKo[1]) - 1, da = Number(mdKo[2]);
         candDate = makeLocalNoonDate(mo < prevDate.getMonth() - 6 ? y + 1 : y, mo, da);
       } else if (mdEn) {
@@ -4641,6 +4688,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               break;
             }
           }
+        }
+      }
+
+      // If raw badge also contains an explicit weekday, verify calendar weekday matches
+      if (candDate) {
+        const koWdM = raw.match(/(?:^|[.\s·|/\->:：,(\[（])([월화수목금토일])(?:요일)?(?=$|[.\s·|/\->)\],）])/);
+        if (koWdM) {
+          const expectedWd = parseWeekdayIndex(koWdM[1]);
+          if (expectedWd >= 0 && candDate.getDay() !== expectedWd) candDate = null;
         }
       }
 
@@ -4685,20 +4741,68 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return s.replace(/^\s*(?:0*\d{1,2}\s*[\.\)）:：\-–]\s*|step\s*0*\d{1,2}\s*[:.\-–]?\s*|ch(?:apter)?\.?\s*0*\d{1,2}\s*[:.\-–]?\s*)/i, '').trim();
     }
 
+    function normalizeCornerMatchStr(rawTitle) {
+      const plain = stripLeadingSectionIndex(stripFurigana(String(rawTitle || ''))).trim();
+      const full = plain.replace(/[\s·•|:\-–—()（）\[\]「」『』'".,!?]+/g, '').toLowerCase();
+      const primaryPart = plain.split(/\s*[·•|]\s*/)[0] || plain;
+      const primary = primaryPart.replace(/[\s·•|:\-–—()（）\[\]「」『』'".,!?]+/g, '').toLowerCase();
+      return { full, primary };
+    }
+
+    function analyzeTipBodyFormat(rawBody) {
+      const body = String(rawBody || '').trim();
+      if (!body) return { numStyle: 'none', lineJoiner: '\n', headSep: ' ' };
+      const lines = body.split(/\n/).map(s => s.trim());
+      const nonEmpty = lines.filter(Boolean);
+      const hasBlankLine = /\n\s*\n/.test(body);
+
+      let numStyle = 'none';
+      if (nonEmpty.some(l => /^[①-⑳]/.test(l))) numStyle = 'circled';
+      else if (nonEmpty.filter(l => /^\d{1,2}\s*[\.\)]/.test(l)).length >= 2) numStyle = 'dot';
+      else if (nonEmpty.filter(l => /^\(\d{1,2}\)/.test(l)).length >= 2) numStyle = 'paren';
+      else if (nonEmpty.filter(l => /^[•·\-▪▶]/.test(l)).length >= 2) numStyle = 'bullet';
+
+      let headSep = numStyle === 'none' ? ' — ' : ' ';
+      const sampleLine = nonEmpty[0] || '';
+      if (/\s+:\s+/.test(sampleLine)) headSep = ' : ';
+      else if (/\s+[—–-]\s+/.test(sampleLine)) headSep = ' — ';
+
+      return {
+        numStyle,
+        lineJoiner: (hasBlankLine && numStyle === 'none') ? '\n\n' : '\n',
+        headSep
+      };
+    }
+
+    function formatTipItemPrefix(idx, numStyle) {
+      if (numStyle === 'circled') return `${CIRCLED_NUM_LIST[idx] || `${idx + 1}.`} `;
+      if (numStyle === 'dot') return `${idx + 1}. `;
+      if (numStyle === 'paren') return `(${idx + 1}) `;
+      if (numStyle === 'bullet') return '• ';
+      return '';
+    }
+
+    function stripLeadingListMarker(str) {
+      return String(str || '')
+        .replace(/^\s*(?:[①-⑳]|\(\d{1,2}\)|0*\d{1,2}\s*[\.\)）]|[•·\-▪▶])\s*/, '')
+        .trim();
+    }
+
     function classifyCanonicalCornerKey(rawTitle, sec, courseId) {
       const plain = stripLeadingSectionIndex(stripFurigana(String(rawTitle || ''))).trim();
       const compact = plain.replace(/\s+/g, '').toLowerCase();
 
       if (courseId === 'ja') {
-        if (sec?.kanjiIntro || /(?:今日の漢字|오늘의한자|필수한자|핵심한자|^漢字$|^한자$)/i.test(compact)) return 'ja_kanji';
+        if (sec?.kanjiIntro || /(?:今日の漢字|오늘의한자|필수한자|핵심한자|한자익히기|^漢字$|^한자$)/i.test(compact)) return 'ja_kanji';
+        if (/(?:징검다리|첫걸음|워밍업|ウォーミングアップ|warmup|warm-up|도입|인트로|미리보기)/i.test(compact)) return 'ja_stepping';
         if (/(?:日常語|일상어|생활어휘|100선)/i.test(compact)) return 'ja_daily';
-        if (/(?:ウォーミングアップ|warmup|warm-up|도입|인트로)/i.test(compact)) return 'ja_warmup';
         if (/(?:今日の会話|오늘의회화|본문회화|실전회화|대화문|^会話$|^회화$)/i.test(compact)) return 'ja_dialog';
-        if (/(?:表現のポイント|표현의포인트|핵심표현|주요표현)/i.test(compact)) return 'ja_point';
-        if (/(?:口に馴染ませる|입에익히|문형연습|말하기연습|패턴연습)/i.test(compact)) return 'ja_drill';
-        if (/(?:어감의온도|語感の温度|뉘앙스)/i.test(compact)) return 'ja_nuance';
-        if (/(?:筆写|필사|연습문제|확인문제|체크업)/i.test(compact)) return 'ja_hissha';
-        if (/(?:土曜|토요돋보기|돋보기|문화노트|읽기자료)/i.test(compact)) return 'ja_reading';
+        if (/(?:表現のポイント|표현의포인트|표현포인트|핵심표현|주요표현|문형포인트|오늘의표현)/i.test(compact)) return 'ja_point';
+        if (/(?:口に馴染ませる|입에익히|입에붙이|문형연습|말하기연습|패턴연습|회화연습)/i.test(compact)) return 'ja_drill';
+        if (/(?:어감의온도|語感の温度|뉘앙스|표현의온도)/i.test(compact)) return 'ja_nuance';
+        if (/(?:筆写|필사|연습문제|확인문제|체크업|받아쓰기)/i.test(compact)) return 'ja_hissha';
+        if (/(?:문화노트|일본문화|문화산책|트렌드)/i.test(compact)) return 'ja_culture';
+        if (/(?:土曜|토요돋보기|돋보기|읽기자료|독해)/i.test(compact)) return 'ja_reading';
 
         // Infer untitled standalone sections by unmistakable structural signature
         if (!plain && sec) {
@@ -4718,9 +4822,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       // POWER ENGLISH ('en')
-      if (/(?:warmup|warm-up|today'stopic|도입)/i.test(compact)) return 'en_warmup';
+      if (/(?:warmup|warm-up|today'stopic|도입|워밍업|징검다리)/i.test(compact)) return 'en_warmup';
       if (/(?:powerdialog|powerdialogue|^dialog$|^dialogue$|today'sdialog|본문대화)/i.test(compact)) return 'en_dialog';
-      if (/(?:powerexpressions?|^keyexpressions?$)/i.test(compact)) return 'en_expr';
+      if (/(?:powerexpressions?|^keyexpressions?$|^expressions?$)/i.test(compact)) return 'en_expr';
       if (/(?:powernotes?|languagenotes?|expressionnotes?)/i.test(compact)) return 'en_note';
       if (/(?:powerpatterns?|^patterns?$|patternpractice|patterndrill)/i.test(compact)) return 'en_pattern';
       if (/(?:powervocab|powervocabulary|wordpower)/i.test(compact)) return 'en_vocab';
@@ -4750,34 +4854,85 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function buildCourseSectionTemplate(firstLesson, courseId) {
       const byKey = {};
+      const byFullTitle = {};
+      const byPrimaryTitle = {};
       const orderedSlots = [];
-      if (!firstLesson || !Array.isArray(firstLesson.sections)) return { byKey, orderedSlots };
+      if (!firstLesson || !Array.isArray(firstLesson.sections)) {
+        return { byKey, byFullTitle, byPrimaryTitle, orderedSlots, refHasLeadingNum: false };
+      }
 
       const refHasLeadingNum = firstLesson.sections.some(s =>
         s && s.type !== 'notes' && /^\s*0*\d{1,2}\s*[\.\)]/.test(stripFurigana(s.title || ''))
       );
 
       firstLesson.sections.forEach(sec => {
-        if (!sec || sec.type === 'notes') return;
+        if (!sec) return;
         const rawTitle = String(sec.title || '').trim();
-        const key = classifyCanonicalCornerKey(rawTitle, sec, courseId);
-        if (!key) return;
+        // Skip attached footnote word lists ("단어"/"어휘"/untitled notes), but KEEP standalone named chapters in Lesson 1
+        if (sec.type === 'notes' && (!rawTitle || isVocabOnlyHeading(rawTitle))) return;
+
         const cleanTitle = refHasLeadingNum ? rawTitle : (stripLeadingSectionIndex(rawTitle) || rawTitle);
-        if (!byKey[key]) {
-          const slot = {
-            key,
-            exactTitle: cleanTitle,
-            targetType: sec.type,
-            hasPatternHead: sec.type === 'drill' ? Boolean(sec.head || inferDrillPatternInfo(sec, courseId !== 'ja').head) : false,
-            hasNumberedItems: sec.type === 'expr' && Array.isArray(sec.items) ? sec.items.some(it => Boolean(it?.num)) : false,
-            orderIndex: orderedSlots.length
-          };
-          byKey[key] = slot;
-          orderedSlots.push(slot);
-        }
+        const norm = normalizeCornerMatchStr(cleanTitle);
+        const cKey = classifyCanonicalCornerKey(rawTitle, sec, courseId);
+        const slotKey = cKey || (norm.full ? `exact:${norm.full}` : `pos:${orderedSlots.length}:${sec.type}`);
+
+        if (byKey[slotKey]) return;
+
+        const slot = {
+          key: slotKey,
+          canonicalKey: cKey,
+          normFull: norm.full,
+          normPrimary: norm.primary,
+          exactTitle: cleanTitle,
+          targetType: sec.type === 'text' ? 'tip' : sec.type,
+          tipFormat: (sec.type === 'tip' || sec.type === 'text') ? analyzeTipBodyFormat(sec.body || sec.text || '') : null,
+          hasPatternHead: sec.type === 'drill' ? Boolean(sec.head || inferDrillPatternInfo(sec, courseId !== 'ja').head) : false,
+          hasKanjiIntro: Boolean(sec.kanjiIntro || isKanjiSectionTitle(rawTitle)),
+          hasNumberedItems: sec.type === 'expr' && Array.isArray(sec.items) ? sec.items.some(it => Boolean(it?.num)) : false,
+          orderIndex: orderedSlots.length
+        };
+
+        byKey[slotKey] = slot;
+        if (cKey && !byKey[cKey]) byKey[cKey] = slot;
+        if (norm.full && !byFullTitle[norm.full]) byFullTitle[norm.full] = slot;
+        if (norm.primary && norm.primary.length >= 2 && !byPrimaryTitle[norm.primary]) byPrimaryTitle[norm.primary] = slot;
+        orderedSlots.push(slot);
       });
 
-      return { byKey, orderedSlots, refHasLeadingNum };
+      return { byKey, byFullTitle, byPrimaryTitle, orderedSlots, refHasLeadingNum };
+    }
+
+    function findMatchingTemplateSlot(sec, secIdx, allSecs, secTpl, courseId) {
+      if (!sec || !secTpl) return null;
+      const rawTitle = String(sec.title || '').trim();
+      const norm = normalizeCornerMatchStr(rawTitle);
+
+      // 1) Exact normalized full title match (handles "오늘의 징검다리" and any custom corner title in Lesson 1!)
+      if (norm.full && secTpl.byFullTitle[norm.full]) {
+        return secTpl.byFullTitle[norm.full];
+      }
+      // 2) Primary title match before " · " subtitle
+      if (norm.primary && norm.primary.length >= 2 && secTpl.byPrimaryTitle[norm.primary]) {
+        return secTpl.byPrimaryTitle[norm.primary];
+      }
+      // 3) Canonical corner synonym match
+      const cKey = classifyCanonicalCornerKey(rawTitle, sec, courseId);
+      if (cKey && secTpl.byKey[cKey]) {
+        return secTpl.byKey[cKey];
+      }
+      // 4) Positional pre-dialogue warm-up / stepping-stone box fallback (when page 1's opening box before main dialogue had no title or generic "단어")
+      if (
+        secIdx === 0 &&
+        (!rawTitle || isVocabOnlyHeading(rawTitle)) &&
+        secTpl.orderedSlots.length >= 2 &&
+        (secTpl.orderedSlots[0].canonicalKey === 'ja_stepping' || secTpl.orderedSlots[0].canonicalKey === 'en_warmup') &&
+        (secTpl.orderedSlots[1].canonicalKey === 'ja_dialog' || secTpl.orderedSlots[1].canonicalKey === 'en_dialog') &&
+        allSecs.length >= 2 &&
+        (classifyCanonicalCornerKey(allSecs[1]?.title, allSecs[1], courseId) === secTpl.orderedSlots[1].canonicalKey || allSecs[1]?.type === 'dialogue')
+      ) {
+        return secTpl.orderedSlots[0];
+      }
+      return null;
     }
 
     /* Split embedded corner blocks if OCR merged two corners (e.g. POWER Pattern + POWER Vocab) into one section */
@@ -4788,7 +4943,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       const EMBEDDED_HEADER_RE = isEn
         ? /^\s*(?:0*\d{1,2}[\.\)\s]+)?(POWER\s+(?:Warm-?Up|Expressions?|Dialog(?:ue)?|Notes?|Patterns?|Vocab(?:ulary)?|Thinking|Tips?|Practice))\s*[:\-–]?\s*$/i
-        : /^\s*(?:0*\d{1,2}[\.\)\s]+)?(오늘의\s*회화|今日の会話|表現(?:\[[^\]]+\])?のポイント|표현의\s*포인트|口(?:\[[^\]]+\])?に馴染(?:\[[^\]]+\])?ませる|筆写(?:\[[^\]]+\])?で味(?:\[[^\]]+\])?わう対話(?:\[[^\]]+\])?|今日(?:\[[^\]]+\])?の漢字(?:\[[^\]]+\])?|오늘의\s*한자|いつもの日常(?:\[[^\]]+\])?語(?:\[[^\]]+\])?|어감의\s*온도)\s*$/i;
+        : /^\s*(?:0*\d{1,2}[\.\)\s]+)?(오늘의\s*징검다리|오늘의\s*회화|今日の会話|表現(?:\[[^\]]+\])?のポイント|표현의\s*포인트|口(?:\[[^\]]+\])?に馴染(?:\[[^\]]+\])?ませる|筆写(?:\[[^\]]+\])?で味(?:\[[^\]]+\])?わう対話(?:\[[^\]]+\])?|今日(?:\[[^\]]+\])?の漢字(?:\[[^\]]+\])?|오늘의\s*한자|いつもの日常(?:\[[^\]]+\])?語(?:\[[^\]]+\])?|어감의\s*온도)\s*$/i;
 
       const hasVocabSecAlready = sections.some(s => classifyCanonicalCornerKey(s?.title, s, courseId) === 'en_vocab');
 
@@ -4857,133 +5012,273 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     /* Convert a section's type & structure so its card layout and font sizes match Lesson 1's targetType */
     function convertSectionToTemplateType(sec, slot, isEnCourse) {
-      if (!sec || !slot || !slot.targetType || sec.type === slot.targetType) return sec;
+      if (!sec || !slot || !slot.targetType) return sec;
+      const curType = sec.type === 'text' ? 'tip' : sec.type;
       const target = slot.targetType;
+      if (curType === target) {
+        if (sec.type === 'text') sec.type = 'tip';
+        return sec;
+      }
 
-      // Convert tip/text -> expr (.rd-card with 1.36em headword + 1.06em meaning + 0.90em note)
-      if ((sec.type === 'tip' || sec.type === 'text') && target === 'expr') {
-        const rawBody = String(sec.body || sec.text || '').trim();
-        if (!rawBody) return sec;
-        const lines = rawBody.split(/\n+/).map(s => s.trim()).filter(Boolean);
-        const firstLine = lines[0] || '';
-        // Only convert to headword card if line 1 is a short headword/expression (not a long paragraph)
-        if (stripFurigana(firstLine).length <= 54 && lines.length >= 2) {
-          const topic = splitTopicHeaderAndDesc(firstLine, '', isEnCourse);
-          const restLines = lines.slice(1);
-          let mean = topic.mean;
-          let noteStart = 0;
-          if (!mean && restLines.length && /[가-힣]/.test(restLines[0]) && restLines[0].length <= 36 && !/[.!?。]$/.test(restLines[0])) {
-            mean = sanitizeKoreanOcrText(restLines[0]);
-            noteStart = 1;
+      const tipFmt = slot.tipFormat || { numStyle: 'none', lineJoiner: '\n', headSep: ' ' };
+
+      // A) Convert expr / notes / drill / quiz -> tip (.tb-tip-callout 0.96em, preserving Lesson 1's ① ② ③ ④ / numbering / spacing!)
+      if (target === 'tip' && !sec.kanjiIntro) {
+        if (curType === 'expr' && Array.isArray(sec.items) && sec.items.length > 0) {
+          const effNumStyle = (tipFmt.numStyle !== 'none' || sec.items.some(it => it?.num))
+            ? (tipFmt.numStyle !== 'none' ? tipFmt.numStyle : 'circled')
+            : 'none';
+          const sep = tipFmt.headSep || ' ';
+          const lines = sec.items.map((it, idx) => {
+            const cleanHead = stripLeadingListMarker(it?.head || it?.word || '');
+            const cleanMean = String(it?.mean || '').trim();
+            const cleanNote = String(it?.note || it?.def || '').trim();
+            const prefix = (sec.items.length >= 2 || tipFmt.numStyle !== 'none')
+              ? formatTipItemPrefix(idx, effNumStyle)
+              : '';
+            let mainLine = `${prefix}${cleanHead}`;
+            if (cleanMean) mainLine += (cleanHead ? sep : '') + cleanMean;
+            if (cleanNote) {
+              mainLine += (cleanNote.length <= 42 && !cleanNote.includes('\n')) ? ` ${cleanNote}` : `\n${cleanNote}`;
+            }
+            const exLines = (it?.ex || []).map(e => {
+              const spkPre = e?.spk ? `${e.spk}: ` : '';
+              return [e?.text ? `${spkPre}${e.text}` : '', e?.ko || ''].filter(Boolean).join(' ');
+            }).filter(Boolean);
+            return [mainLine, ...exLines].filter(Boolean).join('\n');
+          }).filter(Boolean);
+          if (lines.length) {
+            return { type: 'tip', title: sec.title, desc: sec.desc || '', body: lines.join(tipFmt.lineJoiner || '\n') };
+          }
+        }
+
+        if (curType === 'notes' && Array.isArray(sec.items) && sec.items.length > 0) {
+          const effNumStyle = tipFmt.numStyle !== 'none' ? tipFmt.numStyle : 'circled';
+          const sep = tipFmt.headSep || ' ';
+          const lines = sec.items.map((it, idx) => {
+            const w = stripLeadingListMarker(it?.word || it?.head || '');
+            const m = String(it?.mean || '').trim();
+            const prefix = formatTipItemPrefix(idx, effNumStyle);
+            return `${prefix}${w}${w && m ? sep : ''}${m}`.trim();
+          }).filter(Boolean);
+          if (lines.length) {
+            return { type: 'tip', title: sec.title, desc: sec.desc || '', body: lines.join(tipFmt.lineJoiner || '\n') };
+          }
+        }
+
+        if ((curType === 'drill' || curType === 'quiz') && Array.isArray(sec.items) && sec.items.length > 0) {
+          const effNumStyle = tipFmt.numStyle;
+          const sep = tipFmt.headSep || ' ';
+          const lines = sec.items.map((it, idx) => {
+            const q = stripDrillMarkup(stripLeadingListMarker(it?.q || it?.text || ''));
+            const ko = String(it?.ko || '').trim();
+            const prefix = formatTipItemPrefix(idx, effNumStyle);
+            const joinWithSpace = stripFurigana(q).length <= 24 && !/[.!?。！？]$/.test(q);
+            return joinWithSpace
+              ? `${prefix}${q}${q && ko ? sep : ''}${ko}`.trim()
+              : [q ? `${prefix}${q}` : '', ko].filter(Boolean).join('\n');
+          }).filter(Boolean);
+          if (lines.length) {
+            return { type: 'tip', title: sec.title, desc: sec.desc || '', body: lines.join(tipFmt.lineJoiner || '\n') };
+          }
+        }
+      }
+
+      // B) Convert tip / notes / drill -> expr (.rd-card with 1.36em headword + 1.06em meaning + 0.90em note)
+      if (target === 'expr') {
+        if (curType === 'tip') {
+          const rawBody = String(sec.body || sec.text || '').trim();
+          if (!rawBody) return sec;
+          const lines = rawBody.split(/\n+/).map(s => s.trim()).filter(Boolean);
+          // Multi-item numbered list inside tip (e.g. ① word mean / 1. word mean)
+          const numberedMarkers = lines.filter(l => /^(?:[①-⑳]|\(\d{1,2}\)|0*\d{1,2}\s*[\.\)）])\s*\S/.test(l));
+          if (numberedMarkers.length >= 2 && numberedMarkers.length === lines.length) {
+            const items = lines.map((ln, idx) => {
+              const stripped = stripLeadingListMarker(ln);
+              const topic = splitTopicHeaderAndDesc(stripped, '', isEnCourse);
+              return {
+                num: slot.hasNumberedItems ? String(idx + 1) : '',
+                head: topic.head || stripped,
+                mean: topic.mean || '',
+                note: topic.note || '',
+                ex: []
+              };
+            });
+            return { type: 'expr', title: sec.title, desc: sec.desc || '', items };
+          }
+          // Single headword + explanation card (e.g. POWER Vocab)
+          const firstLine = lines[0] || '';
+          if (stripFurigana(firstLine).length <= 58 && lines.length >= 2) {
+            const topic = splitTopicHeaderAndDesc(firstLine, '', isEnCourse);
+            const restLines = lines.slice(1);
+            let mean = topic.mean;
+            let noteStart = 0;
+            if (!mean && restLines.length && /[가-힣]/.test(restLines[0]) && restLines[0].length <= 36 && !/[.!?。]$/.test(restLines[0])) {
+              mean = sanitizeKoreanOcrText(restLines[0]);
+              noteStart = 1;
+            }
+            return {
+              type: 'expr',
+              title: sec.title,
+              desc: sec.desc || '',
+              items: [{
+                head: topic.head || firstLine,
+                mean: mean || '',
+                note: restLines.slice(noteStart).join('\n').trim(),
+                ex: []
+              }]
+            };
+          }
+          return sec;
+        }
+
+        if (curType === 'notes' && Array.isArray(sec.items) && sec.items.length > 0) {
+          return {
+            type: 'expr',
+            title: sec.title,
+            desc: sec.desc || '',
+            items: sec.items.map((it, idx) => ({
+              num: slot.hasNumberedItems ? String(idx + 1) : '',
+              head: it?.word || it?.head || '',
+              mean: it?.mean || '',
+              note: it?.note || '',
+              ex: []
+            }))
+          };
+        }
+
+        if (curType === 'drill' && Array.isArray(sec.items) && sec.items.length > 0) {
+          if (sec.head) {
+            return {
+              type: 'expr',
+              title: sec.title,
+              desc: sec.desc || '',
+              items: [{
+                head: sec.head,
+                mean: sec.mean || '',
+                note: sec.note || '',
+                ex: sec.items.map(it => ({ spk: '', text: stripDrillMarkup(it?.q || it?.text || ''), ko: it?.ko || '' }))
+              }]
+            };
           }
           return {
             type: 'expr',
             title: sec.title,
             desc: sec.desc || '',
-            items: [{
-              head: topic.head || firstLine,
-              mean: mean || '',
-              note: restLines.slice(noteStart).join('\n').trim(),
-              ex: []
-            }]
+            items: sec.items.map((it, idx) => {
+              const parsed = extractExprNumAndHead(stripDrillMarkup(it?.q || it?.text || ''), '');
+              return {
+                num: parsed.num || (slot.hasNumberedItems ? String(idx + 1) : ''),
+                head: parsed.head,
+                mean: it?.ko || '',
+                note: '',
+                ex: []
+              };
+            })
           };
         }
-        return sec;
       }
 
-      // Convert expr -> tip (when Lesson 1 uses 0.96em callout tip box, e.g. for Warm-Up / Thinking)
-      if (sec.type === 'expr' && !sec.kanjiIntro && target === 'tip' && Array.isArray(sec.items) && sec.items.length > 0) {
-        const hasComplexEx = sec.items.some(it => Array.isArray(it?.ex) && it.ex.length >= 2);
-        if (!hasComplexEx) {
-          const blocks = sec.items.map(it => {
-            const top = [it?.head, it?.mean].filter(Boolean).join(' — ');
-            const note = String(it?.note || it?.def || '').trim();
-            const exStr = (it?.ex || []).map(e => [e?.text, e?.ko].filter(Boolean).join('\n')).join('\n');
-            return [top, note, exStr].filter(Boolean).join('\n');
-          }).filter(Boolean);
-          if (blocks.length) {
-            return { type: 'tip', title: sec.title, desc: sec.desc || '', body: blocks.join('\n\n') };
+      // C) Convert expr / tip / quiz -> drill
+      if (target === 'drill') {
+        if (curType === 'expr' && !sec.kanjiIntro && Array.isArray(sec.items) && sec.items.length > 0) {
+          if (sec.items.length === 1 && Array.isArray(sec.items[0]?.ex) && sec.items[0].ex.length > 0) {
+            const it0 = sec.items[0];
+            return {
+              type: 'drill',
+              title: sec.title,
+              desc: sec.desc || '',
+              head: it0.head || '',
+              mean: it0.mean || '',
+              note: it0.note || it0.def || '',
+              items: it0.ex.map(e => ({
+                q: e.spk ? `${e.spk}: ${e.text || ''}` : (e.text || ''),
+                ko: e.ko || ''
+              }))
+            };
           }
-        }
-      }
-
-      // Convert expr -> drill (when Lesson 1 uses drill, e.g. POWER Pattern / 口に馴染ませる)
-      if (sec.type === 'expr' && !sec.kanjiIntro && target === 'drill' && Array.isArray(sec.items) && sec.items.length > 0) {
-        if (sec.items.length === 1 && Array.isArray(sec.items[0]?.ex) && sec.items[0].ex.length > 0) {
-          const it0 = sec.items[0];
-          return {
-            type: 'drill',
-            title: sec.title,
-            desc: sec.desc || '',
-            head: it0.head || '',
-            mean: it0.mean || '',
-            note: it0.note || it0.def || '',
-            items: it0.ex.map(e => ({
-              q: e.spk ? `${e.spk}: ${e.text || ''}` : (e.text || ''),
-              ko: e.ko || ''
-            }))
-          };
-        }
-        if (sec.items.every(it => !it?.note && (!Array.isArray(it?.ex) || it.ex.length === 0))) {
+          const flatItems = [];
+          sec.items.forEach((it, idx) => {
+            if (Array.isArray(it?.ex) && it.ex.length > 0) {
+              it.ex.forEach(e => flatItems.push({ q: e.spk ? `${e.spk}: ${e.text || ''}` : (e.text || ''), ko: e.ko || '' }));
+            } else {
+              const numPre = it?.num ? `${it.num}. ` : (sec.items.length >= 2 ? `${idx + 1}. ` : '');
+              flatItems.push({ q: `${numPre}${it?.head || it?.word || ''}`.trim(), ko: it?.mean || '' });
+            }
+          });
           const converted = {
             type: 'drill',
             title: sec.title,
             desc: sec.desc || '',
             head: sec.head || '',
             mean: sec.mean || '',
-            items: sec.items.map(it => ({ q: it?.head || it?.word || '', ko: it?.mean || '' }))
+            items: flatItems
           };
-          const patInfo = inferDrillPatternInfo(converted, isEnCourse);
-          if (patInfo.consumeFirstItem) converted.items = converted.items.slice(1);
-          if (patInfo.head) converted.head = patInfo.head;
-          if (patInfo.mean && !converted.mean) converted.mean = patInfo.mean;
+          if (slot.hasPatternHead) {
+            const patInfo = inferDrillPatternInfo(converted, isEnCourse);
+            if (patInfo.consumeFirstItem) converted.items = converted.items.slice(1);
+            if (patInfo.head) converted.head = patInfo.head;
+            if (patInfo.mean && !converted.mean) converted.mean = patInfo.mean;
+          }
           return converted;
         }
-      }
 
-      // Convert drill -> expr (when Lesson 1 uses expr cards)
-      if (sec.type === 'drill' && target === 'expr' && Array.isArray(sec.items) && sec.items.length > 0) {
-        if (sec.head) {
+        if (curType === 'quiz' && Array.isArray(sec.items) && sec.items.length > 0) {
           return {
-            type: 'expr',
+            type: 'drill',
             title: sec.title,
             desc: sec.desc || '',
-            items: [{
-              head: sec.head,
-              mean: sec.mean || '',
-              note: sec.note || '',
-              ex: sec.items.map(it => ({ spk: '', text: stripDrillMarkup(it?.q || it?.text || ''), ko: it?.ko || '' }))
-            }]
+            head: sec.head || '',
+            mean: sec.mean || '',
+            items: sec.items.map(it => ({
+              q: String(it?.q || it?.text || '').replace(/\{\{([^}]+)\}\}/g, '**$1**'),
+              ko: it?.ko || ''
+            }))
           };
+        }
+
+        if (curType === 'tip') {
+          const lines = String(sec.body || sec.text || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+          if (lines.length >= 2) {
+            let head = '';
+            let idx = 0;
+            if (slot.hasPatternHead && lines.length % 2 === 1 && !/[가-힣]/.test(lines[0]) && lines[0].length <= 48) {
+              head = lines[0];
+              idx = 1;
+            }
+            const items = [];
+            while (idx < lines.length) {
+              const q = lines[idx++];
+              let ko = '';
+              if (idx < lines.length && /[가-힣]/.test(lines[idx]) && !/^(?:[0-9]+[\.\)]|[①-⑳])/.test(lines[idx])) {
+                ko = lines[idx++];
+              }
+              items.push({ q, ko });
+            }
+            if (items.length) {
+              const drillSec = { type: 'drill', title: sec.title, desc: sec.desc || '', head, items };
+              if (slot.hasPatternHead) {
+                const patInfo = inferDrillPatternInfo(drillSec, isEnCourse);
+                if (patInfo.head && !drillSec.head) drillSec.head = patInfo.head;
+              }
+              return drillSec;
+            }
+          }
         }
       }
 
-      // Convert tip/text -> drill (when Lesson 1 uses drill for POWER Pattern / 口に馴染ませる)
-      if ((sec.type === 'tip' || sec.type === 'text') && target === 'drill') {
-        const lines = String(sec.body || sec.text || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
-        if (lines.length >= 2) {
-          let head = '';
-          let idx = 0;
-          if (lines.length % 2 === 1 && !/[가-힣]/.test(lines[0]) && lines[0].length <= 48) {
-            head = lines[0];
-            idx = 1;
-          }
-          const items = [];
-          while (idx < lines.length) {
-            const q = lines[idx++];
-            let ko = '';
-            if (idx < lines.length && /[가-힣]/.test(lines[idx]) && !/^[0-9]+[\.\)]/.test(lines[idx])) {
-              ko = lines[idx++];
-            }
-            items.push({ q, ko });
-          }
-          if (items.length) {
-            const drillSec = { type: 'drill', title: sec.title, desc: sec.desc || '', head, items };
-            const patInfo = inferDrillPatternInfo(drillSec, isEnCourse);
-            if (patInfo.head && !drillSec.head) drillSec.head = patInfo.head;
-            return drillSec;
-          }
-        }
+      // D) Convert drill -> quiz
+      if (target === 'quiz' && curType === 'drill' && Array.isArray(sec.items) && sec.items.length > 0) {
+        return {
+          type: 'quiz',
+          title: sec.title,
+          desc: sec.desc || '',
+          items: sec.items.map(it => ({
+            q: String(it?.q || it?.text || '').replace(/\*\*([^*]+)\*\*/g, '{{$1}}'),
+            ko: it?.ko || '',
+            ansSent: it?.ansSent || ''
+          }))
+        };
       }
 
       return sec;
@@ -4996,23 +5291,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       // Step 1: Split any merged multi-corner sections
       let secs = splitMergedCornersInSectionList(lesson.sections, secTpl, courseId);
 
-      // Step 2: Strip redundant leading section digits, standardize canonical corner titles & convert mismatched types
-      secs = secs.map(origSec => {
+      // Step 2: Strip redundant leading section digits, standardize corner titles & convert mismatched types to match Lesson 1
+      secs = secs.map((origSec, secIdx) => {
         if (!origSec) return origSec;
+
+        const matchedSlot = findMatchingTemplateSlot(origSec, secIdx, secs, secTpl, courseId);
+
         if (origSec.type === 'notes') {
-          // If a titled section matching an 'expr' corner in Lesson 1 was mistakenly saved as 'notes' (e.g. POWER Vocab)
-          const noteKey = classifyCanonicalCornerKey(origSec.title, origSec, courseId);
-          const noteSlot = noteKey ? secTpl.byKey[noteKey] : null;
-          if (noteSlot && noteSlot.targetType === 'expr' && !isVocabOnlyHeading(origSec.title) && Array.isArray(origSec.items) && origSec.items.length > 0) {
-            return {
-              type: 'expr',
-              title: noteSlot.exactTitle,
-              items: origSec.items.map(it => ({
-                head: it?.word || it?.head || '',
-                mean: it?.mean || '',
-                note: it?.note || ''
-              }))
-            };
+          // Only keep as footnote 'notes' if it did NOT match a standalone chapter in Lesson 1 (such as "오늘의 징검다리" or "POWER Vocab")
+          if (matchedSlot && matchedSlot.targetType !== 'notes') {
+            let promoted = JSON.parse(JSON.stringify(origSec));
+            promoted.title = matchedSlot.exactTitle;
+            return convertSectionToTemplateType(promoted, matchedSlot, isEn);
           }
           return origSec;
         }
@@ -5022,56 +5312,62 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           sec.title = stripLeadingSectionIndex(sec.title);
         }
 
-        const key = classifyCanonicalCornerKey(sec.title, sec, courseId);
-        const slot = key ? secTpl.byKey[key] : null;
-
-        if (slot) {
+        if (matchedSlot) {
           // Apply Lesson 1's exact corner title (including furigana / subtitle / casing)
-          sec.title = slot.exactTitle;
+          sec.title = matchedSlot.exactTitle;
           // Apply Lesson 1's exact section type & font-size card structure
-          sec = convertSectionToTemplateType(sec, slot, isEn);
-          if (sec.type === 'drill' && slot.hasPatternHead && !sec.head) {
+          sec = convertSectionToTemplateType(sec, matchedSlot, isEn);
+          if (sec.type === 'drill' && matchedSlot.hasPatternHead && !sec.head) {
             const patInfo = inferDrillPatternInfo(sec, isEn);
             if (patInfo.consumeFirstItem) sec.items = (sec.items || []).slice(1);
             if (patInfo.head) sec.head = patInfo.head;
             if (patInfo.mean && !sec.mean) sec.mean = patInfo.mean;
           }
-        } else if (!sec.title && key) {
-          // Untitled section recognized as a known corner even if absent in Lesson 1
-          const fallbackTitles = {
-            en_vocab: 'POWER Vocab',
-            en_pattern: 'POWER Pattern',
-            en_dialog: 'POWER Dialog',
-            en_practice: 'POWER Practice',
-            ja_kanji: '今日[きょう]の漢字[かんじ]',
-            ja_daily: 'いつもの日常[にちじょう]語[ご]',
-            ja_dialog: '오늘의 회화',
-            ja_drill: '口[くち]に馴染[なじ]ませる',
-            ja_hissha: '筆写[ひっしゃ]で味[あじ]わう対話[たいわ]'
-          };
-          if (fallbackTitles[key]) sec.title = fallbackTitles[key];
+        } else {
+          const key = classifyCanonicalCornerKey(sec.title, sec, courseId);
+          if (!sec.title && key) {
+            const fallbackTitles = {
+              en_vocab: 'POWER Vocab',
+              en_pattern: 'POWER Pattern',
+              en_dialog: 'POWER Dialog',
+              en_practice: 'POWER Practice',
+              ja_stepping: '오늘의 징검다리',
+              ja_kanji: '今日[きょう]の漢字[かんじ]',
+              ja_daily: 'いつもの日常[にちじょう]語[ご]',
+              ja_dialog: '오늘의 회화',
+              ja_drill: '口[くち]に馴染[なじ]ませる',
+              ja_hissha: '筆写[ひっしゃ]で味[あじ]わう対話[たいわ]'
+            };
+            if (fallbackTitles[key]) sec.title = fallbackTitles[key];
+          }
         }
 
         return sec;
       });
 
-      // Step 3: Merge consecutive sections that map to the EXACT same canonical corner in Lesson 1 (even across intervening page-bottom 'notes')
+      // Step 3: Merge consecutive sections that map to the EXACT same Lesson-1 slot (even across intervening page-bottom 'notes')
       const consolidated = [];
       for (let i = 0; i < secs.length; i++) {
         const cur = secs[i];
         if (!cur) continue;
-        if (cur.type === 'notes') {
+        if (cur.type === 'notes' && (!cur.title || isVocabOnlyHeading(cur.title))) {
           consolidated.push(cur);
           continue;
         }
-        const curKey = classifyCanonicalCornerKey(cur.title, cur, courseId);
+        const curSlot = findMatchingTemplateSlot(cur, i, secs, secTpl, courseId);
+        const curKey = curSlot ? curSlot.key : classifyCanonicalCornerKey(cur.title, cur, courseId);
         let prevMainIdx = -1;
         for (let b = consolidated.length - 1; b >= 0; b--) {
-          if (consolidated[b].type !== 'notes') { prevMainIdx = b; break; }
+          const cand = consolidated[b];
+          if (!(cand.type === 'notes' && (!cand.title || isVocabOnlyHeading(cand.title)))) {
+            prevMainIdx = b;
+            break;
+          }
         }
         if (prevMainIdx >= 0 && curKey) {
           const prevMain = consolidated[prevMainIdx];
-          const prevKey = classifyCanonicalCornerKey(prevMain.title, prevMain, courseId);
+          const prevSlot = findMatchingTemplateSlot(prevMain, prevMainIdx, consolidated, secTpl, courseId);
+          const prevKey = prevSlot ? prevSlot.key : classifyCanonicalCornerKey(prevMain.title, prevMain, courseId);
           if (prevKey === curKey && prevMain.type === cur.type) {
             if (cur.type === 'expr' && !cur.kanjiIntro && !prevMain.kanjiIntro) {
               prevMain.items = [...(prevMain.items || []), ...(cur.items || [])];
@@ -5079,6 +5375,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
             if (cur.type === 'dialogue') {
               prevMain.lines = [...(prevMain.lines || []), ...(cur.lines || [])];
+              continue;
+            }
+            if (cur.type === 'tip') {
+              const joiner = curSlot?.tipFormat?.lineJoiner || '\n';
+              prevMain.body = [String(prevMain.body || prevMain.text || '').trim(), String(cur.body || cur.text || '').trim()].filter(Boolean).join(joiner);
               continue;
             }
             if (
@@ -5105,7 +5406,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const badgeTpl = parseBadgeTemplate(firstLesson, courseId);
       const secTpl = buildCourseSectionTemplate(firstLesson, courseId);
 
-      // Ensure Lesson 1 itself has clean leading-number-free section titles if applicable
       let changedAny = false;
       let prevDate = badgeTpl.baseDate;
       let prevSeqNum = badgeTpl.baseSeqNum;
@@ -5130,8 +5430,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const curSeqNum = verified.seqNum !== null ? verified.seqNum : (prevSeqNum + 1);
         const curDate = verified.date || (prevDate ? stepNextBroadcastDate(prevDate, badgeTpl.allowedDays) : null);
 
-        if (forceAllBadges || !les.badgeManualLock) {
-          if (forceAllBadges) delete les.badgeManualLock;
+        // Auto-unlock if a non-first lesson accidentally duplicated Lesson 1's exact sequence lead token (e.g. both start with "001>")
+        const hasDuplicateFirstSeq = Boolean(
+          badgeTpl.seqLeadToken &&
+          String(les.badge || '').trim().startsWith(badgeTpl.seqLeadToken)
+        );
+
+        if (forceAllBadges || !les.badgeManualLock || hasDuplicateFirstSeq) {
+          if (forceAllBadges || hasDuplicateFirstSeq) delete les.badgeManualLock;
           const formattedBadge = renderBadgeWithTemplate(badgeTpl, curSeqNum, curDate);
           if (formattedBadge) les.badge = formattedBadge;
         }
@@ -5168,7 +5474,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (!secTpl.orderedSlots.length && !firstLesson.badge) return '';
 
       const slotDesc = secTpl.orderedSlots.map((sl, i) => {
-        const extra = sl.targetType === 'drill' && sl.hasPatternHead ? ' (put featured top pattern phrase in "head")' : '';
+        let extra = '';
+        if (sl.targetType === 'drill' && sl.hasPatternHead) {
+          extra = ' (put featured top pattern phrase in "head")';
+        } else if (sl.targetType === 'tip' && sl.tipFormat?.numStyle === 'circled') {
+          extra = ' (format "body" lines with circled numbers ①, ②, ③, ④ separated by "\\n", e.g. "① 単語[たんご] 한국어 뜻")';
+        }
         return `${i + 1}) "${sl.exactTitle}" -> type: "${sl.targetType}"${extra}`;
       }).join('; ');
 
@@ -5717,31 +6028,37 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return renderAtomsToRubyHtml(parseRubyAtoms(text));
     }
 
-    const JA_DICT_KEYS_SORTED = (() => {
-      const s = new Set([...Object.keys(BUILTIN_JA_DICT)]);
-      return Array.from(s).sort((a, b) => b.length - a.length);
-    })();
+    function renderTextWithOptionalRuby(text) {
+      const s = String(text ?? '');
+      if (/[\u4E00-\u9FFF\u3400-\u4DBF々〆ヵヶ]\s*\[[\u3040-\u30FFー]+\]/.test(s)) {
+        return renderRubyOnly(s);
+      }
+      return esc(s);
+    }
 
-    const JA_PARTICLES = new Set(['は', 'が', 'を', 'に', 'で', 'と', 'も', 'の', 'へ', 'や', 'ね', 'よ', 'か', 'な']);
-    const JA_PUNCT_RE = /^[。、．，！？!?「」『』（）()［］\[\]・…―～~\s0-9０-９A-Za-z.]+$/;
+    const JA_PARTICLES = new Set([
+      'は', 'が', 'を', 'に', 'で', 'と', 'も', 'の', 'へ', 'や',
+      'か', 'ね', 'よ', 'わ', 'ぞ', 'ぜ', 'な', 'さ'
+    ]);
+    const JA_DICT_KEYS_SORTED = Object.keys(BUILTIN_JA_DICT).sort((a, b) => b.length - a.length);
 
     function tokenizeJapaneseAtoms(atoms) {
-      const plainArr = atoms.map(a => a.text);
-      const fullPlain = plainArr.join('');
-      // Map character index in fullPlain -> atom index
-      const charToAtom = [];
-      atoms.forEach((a, idx) => {
-        for (let c = 0; c < a.text.length; c++) charToAtom.push(idx);
-      });
-
+      if (!Array.isArray(atoms) || !atoms.length) return [];
       const tokens = [];
+      let fullPlain = '';
+      const charToAtom = [];
+      for (let i = 0; i < atoms.length; i++) {
+        const t = String(atoms[i]?.text || '');
+        for (let c = 0; c < t.length; c++) charToAtom.push(i);
+        fullPlain += t;
+      }
+
       let aIdx = 0;
-
       while (aIdx < atoms.length) {
-        const curText = atoms[aIdx].text;
+        const curText = String(atoms[aIdx]?.text || '');
 
-        // 1) Punctuation / spaces / numbers -> non-clickable
-        if (JA_PUNCT_RE.test(curText)) {
+        // 1) Punctuation, whitespace, symbols, or non-Japanese characters -> non-clickable
+        if (!curText || !hasJapaneseChar(curText) || /^[、。！？「」『』（）()［］\[\]・…―～~\s]+$/.test(curText)) {
           tokens.push({ atoms: [atoms[aIdx]], clickable: false });
           aIdx++;
           continue;
@@ -6286,8 +6603,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           Array.isArray(origSec.items) &&
           origSec.items.every(it => !it?.note && !it?.def && (!Array.isArray(it?.ex) || it.ex.length === 0));
 
-        // 챕터별 단어(notes)는 별도 번호나 다른 챕터·칸으로 분리하지 않고 해당 챕터 본문 안쪽에 바로 이어 붙임
-        if (origSec.type === 'notes' || isVocabExpr) {
+        const isAttachedFootnoteWords =
+          (origSec.type === 'notes' && (!origSec.title || isVocabOnlyHeading(origSec.title))) ||
+          isVocabExpr;
+
+        // 챕터별 하단 단어(notes)는 별도 번호나 다른 챕터로 분리하지 않고 해당 챕터 본문 안쪽에 바로 이어 붙임 (단, '오늘의 징검다리' 등 고유 제목이 있는 섹션은 독립 챕터 유지)
+        if (isAttachedFootnoteWords) {
           const rawItems = (origSec.items || []).map(it => ({
             word: it?.word || it?.head || '',
             mean: it?.mean || ''
@@ -6472,9 +6793,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div class="rd-card">
               <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <div class="rd-expr ${lang === 'ja' ? 'jp-text' : ''}">${dispNum ? `<span class="rd-num">${esc(dispNum)}.</span>` : ''}${renderInteractiveWords(cleanExpr.word, lang)}</div>
-                ${cleanExpr.mean ? `<div class="rd-mean ${koCls}">${esc(cleanExpr.mean)}</div>` : ''}
+                ${cleanExpr.mean ? `<div class="rd-mean ${koCls}">${renderTextWithOptionalRuby(cleanExpr.mean)}</div>` : ''}
               </div>
-              ${(it.note || it.def) ? `<div class="rd-def">${esc(it.note || it.def)}</div>` : ''}
+              ${(it.note || it.def) ? `<div class="rd-def">${renderTextWithOptionalRuby(it.note || it.def)}</div>` : ''}
               ${exHtml}
             </div>`;
         }).join('');
@@ -7900,7 +8221,13 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
           const remote = await resp.json();
           if (remote) mergeRemoteData(remote);
         }
-        if (pushLocal) {
+        const localAligned = normalizeAllLessonsInPlace(false);
+        if (localAligned) {
+          rebuildLessonLexicon();
+          saveState();
+          if (!isDrawingStroke && !photoBusy) render();
+        }
+        if (pushLocal || localAligned) {
           const payload = {
             lessons: S.lessons || [],
             deletedLessons: S.deletedLessons || {},
@@ -7927,7 +8254,7 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
           });
         }
         updateTopNavUI();
-        if (showToast) toast('✅ 실시간 동기화가 완료되었습니다.');
+        if (showToast) toast('✅ 실시간 동기화 및 1회차 기준 서식 적용이 완료되었습니다.');
       } catch (e) {
         if (showToast) toast('동기화 연결을 확인해 주세요.');
       }
@@ -9660,8 +9987,19 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
 
       cleanCacheBustQueryParam();
       loadState();
-      const repaired = normalizeAllLessonsInPlace();
-      rebuildLessonLexicon();
+      let needsTemplateMigration = false;
+      let repaired = false;
+      try {
+        needsTemplateMigration = Number(S.tplEngineVer || 0) < 3;
+        repaired = normalizeAllLessonsInPlace(needsTemplateMigration);
+        if (needsTemplateMigration) {
+          S.tplEngineVer = 3;
+          saveState();
+        }
+        rebuildLessonLexicon();
+      } catch (e) {
+        console.error('Normalization error:', e);
+      }
       applyThemeAndTypo();
       applyAppIcon();
       syncApiKeyInputsUI();
@@ -9673,7 +10011,7 @@ Re-read EVERY Korean turn on the image carefully from the very first syllable ri
 
       if (S.firebaseUrl) {
         startFirebaseStream();
-        void syncNow(repaired, false);
+        void syncNow(repaired || needsTemplateMigration, false);
       }
 
       if (isStandaloneHttpPage()) {
