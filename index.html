@@ -1273,9 +1273,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <div class="max-w-4xl mx-auto px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
       <!-- Navigation Tabs -->
       <nav class="flex items-center gap-1 flex-wrap">
-        <button type="button" id="tab-home" onclick="app.setTab('home')" class="tb-btn px-2.5 py-1.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">🏠 홈</button>
+        <button type="button" id="tab-home" onclick="app.setTab('home')" class="tb-btn px-2.5 py-1.5 text-xs" style="">🏠 홈</button>
         <button type="button" id="tab-en" onclick="app.openCourse('en')" class="tb-btn px-2.5 py-1.5 text-xs">영어</button>
-        <button type="button" id="tab-ja" onclick="app.openCourse('ja')" class="tb-btn px-2.5 py-1.5 text-xs" style="">일본어</button>
+        <button type="button" id="tab-ja" onclick="app.openCourse('ja')" class="tb-btn px-2.5 py-1.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">일본어</button>
         <button type="button" id="tab-vocab" onclick="app.setTab('vocab')" class="tb-btn px-2.5 py-1.5 text-xs">단어장</button>
         <button type="button" id="tab-dict" onclick="app.setTab('dict')" class="tb-btn px-2.5 py-1.5 text-xs" style="">사전</button>
       </nav>
@@ -1338,7 +1338,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <main id="main-view" class="flex-1 max-w-4xl w-full mx-auto px-3 py-4"></main>
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs font-extrabold shadow-lg"></div>
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs font-extrabold shadow-lg hidden">index.html 다운로드를 시작합니다.</div>
 
   <!-- Word Lookup Modal -->
   <div id="modal-word" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-word')">
