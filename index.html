@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261229.21">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261229.22">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1221,26 +1221,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       background: rgba(255, 255, 255, 0.09);
       border-color: rgba(255, 255, 255, 0.14);
     }
-    .home-wide-badge {
-      flex: 1;
-      min-width: 0;
-      padding: 0.52rem 0.85rem;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-align: center;
-      color: var(--ink);
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    html.dark .home-wide-badge {
-      background: rgba(15, 23, 42, 0.38);
-      border-color: rgba(255, 255, 255, 0.1);
-    }
 
     /* Modals */
     .modal-mask {
@@ -1348,7 +1328,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <main id="main-view" class="flex-1 max-w-4xl w-full mx-auto px-3 py-4"></main>
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs font-extrabold shadow-lg hidden">index.html 다운로드를 시작합니다.</div>
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs font-extrabold shadow-lg"></div>
 
   <!-- Word Lookup Modal -->
   <div id="modal-word" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-word')">
@@ -1361,17 +1341,24 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.21</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.22</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
 
       <div class="p-3 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-2 text-xs">
-        <label class="font-extrabold block">🔑 Gemini API 키 (교재 사진 AI 변환용)</label>
-        <input id="set-api-key" type="password" placeholder="AIza..." class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--card)] font-mono text-xs">
         <div class="flex items-center justify-between gap-2">
-          <button type="button" onclick="app.toggleTheme()" class="tb-btn px-3 py-2 text-xs">🌓 다크/라이트 모드 전환</button>
-          <button type="button" onclick="app.saveSettingsApiKey()" class="tb-btn-acc px-3.5 py-2 text-xs">API 키 저장</button>
+          <label class="font-extrabold block">🔑 Gemini API 키 (AIza / AQ 인증키 지원)</label>
+          <button type="button" onclick="app.toggleApiKeyVisibility()" id="btn-toggle-key-vis" class="text-[11px] font-extrabold text-[var(--muted)] underline">키 보기</button>
+        </div>
+        <input id="set-api-key" type="password" placeholder="AIza... 또는 AQ.Ab8..." autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--card)] font-mono text-xs">
+        <div id="set-api-test-msg" class="text-[11px] font-bold text-[var(--muted)] leading-relaxed"></div>
+        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+          <button type="button" onclick="app.toggleTheme()" class="tb-btn px-2.5 py-2 text-xs">🌓 음영 전환</button>
+          <div class="flex items-center gap-1.5 ml-auto">
+            <button type="button" id="btn-test-api-key" onclick="app.testApiKeyNow()" class="tb-btn px-3 py-2 text-xs">🔌 키 연결 확인</button>
+            <button type="button" onclick="app.saveSettingsApiKey()" class="tb-btn-acc px-3.5 py-2 text-xs">API 키 저장</button>
+          </div>
         </div>
       </div>
 
@@ -1550,7 +1537,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <input id="photo-file-inp" type="file" accept="image/*" multiple="" class="sr-only" onchange="app.onPhotoFilesSelected(this)">
       </label>
       <div id="photo-preview-grid" class="grid grid-cols-3 gap-2"></div>
-      <div id="photo-progress-msg" class="text-xs font-extrabold text-[var(--acc)]"></div>
+      <div id="photo-progress-msg" class="text-xs font-extrabold text-[var(--acc)] leading-relaxed"></div>
       <div class="flex items-center gap-2 pt-1">
         <button type="button" onclick="app.closeModal('modal-photo')" class="tb-btn px-4 py-2.5 text-xs">취소</button>
         <button type="button" id="photo-run-btn" onclick="app.processPhotoQueue()" class="tb-btn-acc flex-1 py-2.5 text-xs">AI 교재 변환 시작</button>
@@ -1574,7 +1561,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        1. Constants, Course Metadata & Starter Reference Lessons
        ========================================================================= */
-    const APP_BUILD = '20261229.21';
+    const APP_BUILD = '20261229.22';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
@@ -1596,7 +1583,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         accSoftDark: 'rgba(125, 211, 252, 0.16)',
         numBg: '#1D4E78',
         numBgDark: '#2563EB',
-        weekdays: [1, 2, 3, 4, 5, 6] // Mon ~ Sat
+        weekdays: [1, 2, 3, 4, 5, 6]
       },
       ja: {
         id: 'ja',
@@ -1614,7 +1601,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         accSoftDark: 'rgba(253, 186, 116, 0.16)',
         numBg: '#8C2D12',
         numBgDark: '#C2410C',
-        weekdays: [4, 5, 6] // Thu ~ Sat
+        weekdays: [4, 5, 6]
       }
     };
 
@@ -1638,7 +1625,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const EN_DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 
     const EN_IRREGULAR = {
-      went: 'go', gone: 'go', Saw: 'see', saw: 'see', seen: 'see',
+      went: 'go', gone: 'go', saw: 'see', seen: 'see',
       took: 'take', taken: 'take', gave: 'give', given: 'give',
       made: 'make', bought: 'buy', brought: 'bring', thought: 'think',
       taught: 'teach', caught: 'catch', fought: 'fight', sought: 'seek',
@@ -1651,7 +1638,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       ate: 'eat', eaten: 'eat', fell: 'fall', fallen: 'fall', flew: 'fly',
       forgot: 'forget', forgotten: 'forget', froze: 'freeze', frozen: 'freeze',
       got: 'get', gotten: 'get', grew: 'grow', grown: 'grow', hid: 'hide',
-      hidden: 'hide', knew: 'know', known: 'know', led: 'lead',amura: 'amura',
+      hidden: 'hide', knew: 'know', known: 'know', led: 'lead',
       ran: 'run', began: 'begin', begun: 'begin', drank: 'drink', drunk: 'drink',
       sang: 'sing', sung: 'sing', swam: 'swim', swum: 'swim', wore: 'wear',
       worn: 'wear', tore: 'tear', torn: 'tear', threw: 'throw', thrown: 'throw'
@@ -1935,14 +1922,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         jaFont: "'Noto Sans JP', 'Noto Sans KR', sans-serif"
       },
       apiKey: '',
+      _verifiedRoute: null, // Cached { apiKey, gateway, apiVer, transport, modelId, label }
       fbUrl: '',
-      syncState: 'idle',   // 'idle' | 'ok' | 'err' | 'syncing'
+      syncState: 'idle',
       lastSyncAt: 0,
       lessons: { en: [], ja: [] },
-      deletedIds: {},      // { lessonId: timestamp }
+      deletedIds: {},
       lessonOrderAt: { en: 0, ja: 0 },
-      vocab: [],           // [{ id, word, reading, ko, lang, addedAt }]
-      inks: {},            // { lessonId: [ { mode, color, width, pts: [[xRatio, yRatio], ...] } ] }
+      vocab: [],
+      inks: {},
       inkUI: {
         active: false,
         collapsed: false,
@@ -1964,7 +1952,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       photoTargetLessonId: null
     };
 
-    // Runtime Dictionary Indices (Lesson auto-index + Uploaded .txt packs)
     const runtimeDict = {
       lessonEn: new Map(),
       lessonJa: new Map(),
@@ -1972,7 +1959,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       extEn: new Map(),
       extJa: new Map(),
       extKanji: new Map(),
-      packsMeta: [] // [{ id, name, count, addedAt }]
+      packsMeta: []
     };
 
     function readEmbeddedSeed() {
@@ -1996,7 +1983,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (parsed.typo && typeof parsed.typo === 'object') {
             state.typo = Object.assign({}, state.typo, parsed.typo);
           }
-          if (typeof parsed.apiKey === 'string') state.apiKey = parsed.apiKey;
+          if (typeof parsed.apiKey === 'string') state.apiKey = sanitizeApiKey(parsed.apiKey);
           if (typeof parsed.fbUrl === 'string') state.fbUrl = parsed.fbUrl;
           if (parsed.lessons && typeof parsed.lessons === 'object') {
             state.lessons.en = Array.isArray(parsed.lessons.en) && parsed.lessons.en.length ? parsed.lessons.en : starters.en;
@@ -2022,7 +2009,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       const seed = readEmbeddedSeed();
       if (seed) {
-        if (!state.apiKey && seed.apiKey) state.apiKey = seed.apiKey;
+        if (!state.apiKey && seed.apiKey) state.apiKey = sanitizeApiKey(seed.apiKey);
         if (!state.fbUrl && seed.fbUrl) state.fbUrl = seed.fbUrl;
       }
     }
@@ -2059,7 +2046,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function applyThemeAndTypo() {
       document.documentElement.classList.toggle('dark', !!state.dark);
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.content = state.dark ? '#14171A' : '#F6F3EC';
+      if (metaTheme) metaTheme.content = state.dark ? '#121518' : '#F6F3EC';
       const themeBtn = document.getElementById('btn-theme-toggle');
       if (themeBtn) {
         themeBtn.textContent = state.dark ? '☀️' : '🌙';
@@ -2085,7 +2072,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       box.textContent = msg;
       box.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
     }
 
     function openConfirmModal(title, msg, onOk) {
@@ -2112,7 +2099,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         .replace(/'/g, '&#39;');
     }
 
-    // Never return "[object Object]" from arbitrary values
     function safeStr(val) {
       if (val == null) return '';
       if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
@@ -2160,7 +2146,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
        4. Rich Text Formatter (Ruby Furigana, Blanks, Emphasis & Word Tokens)
        ========================================================================= */
     function rubyPieceToHtml(raw, enableLookup) {
-      // Convert 漢字[かんじ] and existing <ruby> tags safely
       let text = safeStr(raw);
       if (!text) return '';
       const tokens = [];
@@ -2170,7 +2155,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return key;
       };
 
-      // Handle existing <ruby>base<rt>reading</rt></ruby>
       text = text.replace(/<ruby>\s*([^<]+?)\s*<rt>([^<]+?)<\/rt>\s*<\/ruby>/gi, (_, base, rt) => {
         const bClean = base.trim();
         const rClean = rt.trim();
@@ -2179,7 +2163,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return stash(`<span class="w-tok" onclick="event.stopPropagation();app.lookupWord('${escapeHtml(bClean)}','ja')">${inner}</span>`);
       });
 
-      // Handle Kanji[furigana]
       text = text.replace(/([一-龯々ヶ]+)\[([^\]]+)\]/g, (_, base, rt) => {
         const bClean = base.trim();
         const rClean = rt.trim();
@@ -2188,14 +2171,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return stash(`<span class="w-tok" onclick="event.stopPropagation();app.lookupWord('${escapeHtml(bClean)}','ja')">${inner}</span>`);
       });
 
-      // Tokenize remaining plain words for lookup
       let escaped = escapeHtml(text);
       if (enableLookup) {
-        // English words
         escaped = escaped.replace(/\b([A-Za-z]{2,}(?:'[A-Za-z]+)?)\b/g, (m) => {
           return `<span class="w-tok" onclick="event.stopPropagation();app.lookupWord('${m.replace(/'/g, "\\'")}','en')">${m}</span>`;
         });
-        // Remaining standalone Kanji / Katakana words (2+ chars or single Kanji)
         escaped = escaped.replace(/([一-龯々ヶ]+|[ァ-ヴー]{2,})/g, (m) => {
           return `<span class="w-tok" onclick="event.stopPropagation();app.lookupWord('${m}','ja')">${m}</span>`;
         });
@@ -2216,36 +2196,26 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return key;
       };
 
-      // 1. Quiz blanks: {{answer}} or [[answer]] (supports nested [furigana] inside [[...]] or {{...}})
       if (enableBlanks) {
         s = s.replace(/\{\{([\s\S]+?)\}\}/g, (_, ans) => {
           const inner = rubyPieceToHtml(ans.trim(), false);
           return hold(`<button type="button" class="quiz-blank" onclick="event.stopPropagation();app.toggleBlank(this)"><span class="qb-ans">${inner}</span></button>`);
         });
         s = s.replace(/\[\[([\s\S]+?)\]\](?!\])/g, (_, ans) => {
-          // Handle edge case where answer ends with [furigana], e.g. [[採点[さいてん]]]
           const inner = rubyPieceToHtml(ans.trim(), false);
           return hold(`<button type="button" class="quiz-blank" onclick="event.stopPropagation();app.toggleBlank(this)"><span class="qb-ans">${inner}</span></button>`);
         });
-        // Fix any trailing ']' if regex matched [[[...]]]
-        s = s.replace(/(\u0001H\d+\u0001)\]/g, (_, k) => {
-          const idx = Number(k.replace(/\D/g, ''));
-          // Re-parse if inner missed closing bracket of furigana
-          return k;
-        });
+        s = s.replace(/(\u0001H\d+\u0001)\]/g, (_, k) => k);
       }
 
-      // 2. Bold / pattern emphasis **...**
       s = s.replace(/\*\*([^*]+)\*\*/g, (_, em) => {
         return hold(`<span class="drill-em">${rubyPieceToHtml(em, enableLookup)}</span>`);
       });
 
-      // 3. Format remaining text
       const mainHtml = rubyPieceToHtml(s, enableLookup);
       return mainHtml.replace(/\u0001H(\d+)\u0001/g, (_, idx) => holders[Number(idx)] || '');
     }
 
-    // Dedicated safer blank parser that handles nested brackets like [[採[と]れたて]]
     function replaceNestedDoubleBracketBlanks(str) {
       let s = safeStr(str);
       if (!s.includes('[[')) return s;
@@ -2325,7 +2295,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const targetMap = cid === 'en' ? runtimeDict.lessonEn : runtimeDict.lessonJa;
         list.forEach((les) => {
           (les.sections || []).forEach((sec) => {
-            // Inline notes
             const noteArr = [].concat(sec.notes || [], sec.vocab || [], sec.words || []);
             noteArr.forEach((n) => {
               const rawW = safeStr(n.word || n.term || n.ja || n.en || n.expr);
@@ -2338,7 +2307,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               }
             });
 
-            // Section items (expressions, notes, patterns, kanji, stepping stones)
             (sec.items || []).forEach((it) => {
               const rawW = safeStr(it.expr || it.word || it.term || it.pattern || it.ja || it.en);
               const plainW = stripFurigana(rawW);
@@ -2349,7 +2317,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               }
             });
 
-            // Kanji hero
             if (sec.kanji && safeStr(sec.hun || sec.meaning)) {
               const kChar = stripFurigana(sec.kanji).trim().charAt(0);
               if (kChar) {
@@ -2398,7 +2365,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const isJaOrKanji = /[一-龯ぁ-んァ-ヴ]/.test(head);
 
         if (isJaOrKanji && parts.length >= 4 && head.length === 1 && /[一-龯]/.test(head)) {
-          // Kanji format -> 한자:훈음:음독:훈독
           const hun = parts[1];
           const on = isPlaceholderDash(parts[2]) ? '' : parts[2];
           const kun = isPlaceholderDash(parts[3]) ? '' : parts[3];
@@ -2407,14 +2373,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           mergeDictEntry(runtimeDict.extJa, head, { reading: [on, kun].filter(Boolean).join(' / '), ko: koSummary });
           count++;
         } else if (isJaOrKanji && parts.length >= 3) {
-          // Japanese format -> 일본어:후리가나:뜻
           const furi = parts[1];
           const ko = parts.slice(2).join(': ').trim();
           mergeDictEntry(runtimeDict.extJa, stripFurigana(head), { reading: furi, ko });
           if (furi) mergeDictEntry(runtimeDict.extJa, furi, { reading: stripFurigana(head), ko });
           count++;
         } else {
-          // 2-part format -> 단어:뜻
           const ko = parts.slice(1).join(': ').trim();
           if (isJaOrKanji) {
             mergeDictEntry(runtimeDict.extJa, stripFurigana(head), { reading: extractFuriganaReading(head), ko });
@@ -2497,7 +2461,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
         return { word: clean, queried: clean, reading: '', ko: '', extra: '', lang: 'en' };
       } else {
-        // Japanese lookup + basic verb/adjective stem de-inflection candidates
         const cands = [clean];
         const suffixes = [
           ['ました', 'る'], ['ました', 'う'], ['ました', 'く'], ['ました', 'す'], ['ました', 'つ'], ['ました', 'む'], ['ました', 'ぶ'],
@@ -2553,9 +2516,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (!sec || typeof sec !== 'object') return false;
       const t = safeStr(sec.type).toLowerCase();
       const title = stripFurigana(sec.title || sec.heading || sec.name || '').trim();
-      // Do NOT merge reading/pronunciation quizzes (e.g. "다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요")
       if (/읽어|발음|써\s*보|쓰고|연습|빈칸|연결|practice|quiz/i.test(title)) return false;
-      // Keep POWER Expressions as its own numbered section in POWER ENGLISH
       if (courseId === 'en' && (t === 'expressions' || /power\s*expressions/i.test(title))) return false;
       if (['vocab', 'words', 'wordlist', 'notes'].includes(t)) return true;
       if (/^(단어|어휘|핵심\s*어휘|오늘의\s*단어|오늘의\s*어휘|새\s*단어|어휘\s*정리|vocabulary|words)$/i.test(title)) return true;
@@ -2594,7 +2555,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (t === 'culture' || t === 'tip') return courseId === 'en' ? 'POWER Tip' : '문화 플러스';
       if (t === 'grammar' || t === 'note' || t === 'power_note') return courseId === 'en' ? 'POWER Note' : '핵심 표현 · 문법';
 
-      // Inspect items to deduce
       const first = Array.isArray(sec.items) && sec.items[0] ? sec.items[0] : null;
       if (first) {
         if (first.pattern) return courseId === 'en' ? 'POWER Pattern' : '핵심 문형 패턴';
@@ -2614,7 +2574,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (isStandaloneVocabSection(sec, courseId)) {
           const pills = extractVocabPillsFromSection(sec);
           if (out.length > 0) {
-            // Attach to the nearest preceding dialog/reading/content section
             let target = out[out.length - 1];
             for (let i = out.length - 1; i >= 0; i--) {
               const tt = safeStr(out[i].type).toLowerCase();
@@ -2650,7 +2609,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return out;
     }
 
-    // Normalize arbitrary example arrays/objects so "[object Object]" NEVER occurs
     function normalizeExampleItems(item) {
       if (!item || typeof item !== 'object') return [];
       const rawSources = [
@@ -2667,7 +2625,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           rawList.push(src.trim());
         }
       }
-      // Also check if item.body is an array of example objects
       if (!rawList.length && Array.isArray(item.body)) {
         rawList = rawList.concat(item.body);
       }
@@ -2692,7 +2649,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             entry.dialog.forEach(pushObj);
             return;
           }
-          // Handle A/B pair object { a: '...', b: '...', koA: '...', koB: '...' }
           if (entry.A || entry.B) {
             if (entry.A) rows.push({ spk: 'A', main: safeStr(entry.A), ko: safeStr(entry.koA || '') });
             if (entry.B) rows.push({ spk: 'B', main: safeStr(entry.B), ko: safeStr(entry.koB || entry.ko || '') });
@@ -2755,7 +2711,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function renderKanjiSection(sec, lang) {
       const rawItems = Array.isArray(sec.items) ? sec.items : [];
-      // 1. Determine single representative 1-char Kanji
       let heroChar = stripFurigana(sec.kanji || sec.char || sec.heroKanji || '').trim().charAt(0);
       let hun = safeStr(sec.hun || sec.huneum || sec.meaning || sec.sub || '');
       let on = isPlaceholderDash(sec.onyomi || sec.on) ? '' : safeStr(sec.onyomi || sec.on);
@@ -2771,13 +2726,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           kun = kun || (isPlaceholderDash(wordItems[0].kunyomi || wordItems[0].kun) ? '' : safeStr(wordItems[0].kunyomi || wordItems[0].kun));
           wordItems = wordItems.slice(1);
         } else if (firstW) {
-          // Find common kanji char across items or take first kanji char
           const kanjis = firstW.match(/[一-龯]/g) || [];
           heroChar = kanjis[0] || firstW.charAt(0);
         }
       }
 
-      // Enrich missing reading/hun from dictionary if available
       const meta = heroChar ? lookupKanjiMeta(heroChar) : null;
       if (meta) {
         if (!hun && meta.hun) hun = meta.hun;
@@ -2785,7 +2738,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (!kun && meta.kun && !isPlaceholderDash(meta.kun)) kun = meta.kun;
       }
 
-      // 2. Render Top Representative 1-Character Kanji Hero
       const heroHtml = heroChar ? `
         <div class="kanji-hero-box mb-3">
           <div class="kanji-hero-char cursor-pointer" onclick="app.lookupWord('${escapeHtml(heroChar)}','ja')">${escapeHtml(heroChar)}</div>
@@ -2799,7 +2751,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       ` : '';
 
-      // 3. Render Bottom Related Vocabulary Words (without repeating the big single-char kanji box!)
       const wordsHtml = wordItems.map((it) => {
         let w = safeStr(it.word || it.term || it.ja || it.jp || it.vocab || it.expr || '');
         const rawK = safeStr(it.kanji || '');
@@ -2809,7 +2760,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const ko = safeStr(it.ko || it.kr || it.mean || it.meaning || '');
         const exs = normalizeExampleItems(it);
 
-        // Recover compound word from example sentence if saved JSON only stored single-char `kanji: '採'`
         if ((!w || stripFurigana(w) === heroChar) && heroChar && exs.length && exs[0].main) {
           const mRuby = exs[0].main.match(new RegExp(`[一-龯]*${heroChar}[一-龯]*(?:\\[[^\\]]+\\])?[ぁ-ん]*`));
           if (mRuby && stripFurigana(mRuby[0]).length > 1) {
@@ -2853,7 +2803,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               `;
             }
 
-            // Extract prompt and answer across all possible schemas
             let rawPrompt = safeStr(it.q || it.question || it.prompt || it.word || it.term || '');
             let rawKo = safeStr(it.ko || it.kr || it.mean || it.meaning || it.sub || '');
             let rawAns = safeStr(
@@ -2862,7 +2811,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               (Array.isArray(it.blanks) ? it.blanks.join(', ') : it.blank) || ''
             );
 
-            // Handle cases where prompt is in `ko` and target sentence is in `en`/`ja`/`text`
             const targetCand = safeStr(it.en || it.ja || it.jp || it.sentence || it.text || '');
             if (!rawPrompt && rawKo && targetCand) {
               rawPrompt = rawKo;
@@ -2872,7 +2820,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               rawAns = targetCand;
             }
 
-            // Reading quiz fallback: extract reading from [furigana] or dictionary lookup!
             if (isReadingQuiz) {
               if (!rawAns) {
                 const emb = extractFuriganaReading(rawPrompt || targetCand);
@@ -2882,11 +2829,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   if (lk && lk.reading) rawAns = lk.reading;
                 }
               }
-              // Strip furigana from prompt so reading answer isn't given away
               rawPrompt = stripFurigana(rawPrompt || targetCand);
             }
 
-            // Case A: Prompt already contains inline {{...}} or [[...]] blanks
             const hasInlineMarker = /\{\{[\s\S]+?\}\}|\[\[[\s\S]+?\]\]/.test(rawPrompt);
             if (hasInlineMarker) {
               return `
@@ -2900,7 +2845,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               `;
             }
 
-            // Case B: Prompt contains ( ___ ) or ___ placeholder and separate rawAns
             if (/_{2,}|\(\s*\)/.test(rawPrompt) && rawAns) {
               const merged = rawPrompt.replace(/\(\s*_{2,}\s*\)|_{2,}|\(\s*\)/, `{{${rawAns}}}`);
               return `
@@ -2914,7 +2858,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               `;
             }
 
-            // Case C: Prompt + Clickable Answer Blank Box (Reading quiz / Composition quiz)
             const blankHtml = rawAns
               ? `<button type="button" class="quiz-blank ${rawAns.length > 10 ? 'quiz-blank-wide' : ''}" onclick="event.stopPropagation();app.toggleBlank(this)"><span class="qb-ans ${langCls}">${formatStudyLine(rawAns, lang, { lookup: false, blanks: false })}</span></button>`
               : '';
@@ -2943,19 +2886,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const title = stripFurigana(sec._resolvedTitle || sec.title || '');
       let html = '';
 
-      // 1. Kanji Section
       if (t === 'kanji' || /오늘의\s*한자/.test(title)) {
         html = renderKanjiSection(sec, lang);
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // 2. Quiz / Practice Section
       if (['quiz', 'practice', 'blank', 'drill'].includes(t) || /power\s*practice|발음을?\s*적어|문장을.*쓰고|연습문제|빈칸/.test(title.toLowerCase())) {
         html = renderQuizSection(sec, lang);
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // 3. Stepping Stones (오늘의 징검다리 ① ② ③ ④)
       if (t === 'stepping' || /징검다리/.test(title)) {
         const circles = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
         const items = Array.isArray(sec.items) ? sec.items : (Array.isArray(sec.lines) ? sec.lines : []);
@@ -2979,7 +2919,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // 4. Warm-up / Reading Paragraph
       if (t === 'warmup' || t === 'reading' || t === 'article' || (/warm-up/i.test(title) && !Array.isArray(sec.items))) {
         const main = safeStr(sec.en || sec.ja || sec.text || sec.body);
         const ko = safeStr(sec.ko || sec.kr || sec.trans);
@@ -3001,7 +2940,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // 5. Dialog / Conversation
       if (t === 'dialog' || t === 'conversation' || Array.isArray(sec.lines)) {
         const lines = Array.isArray(sec.lines) ? sec.lines : (Array.isArray(sec.items) ? sec.items : []);
         html = `
@@ -3025,7 +2963,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // 6. POWER Pattern (Prominent top banner + drill examples)
       if (t === 'pattern' || t === 'patterns' || /power\s*pattern|문형\s*패턴/i.test(title)) {
         const items = Array.isArray(sec.items) ? sec.items : [];
         html = `
@@ -3049,7 +2986,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // 7. POWER Expressions (Card list of key expressions)
       if (t === 'expressions' || /power\s*expressions/i.test(title)) {
         const items = Array.isArray(sec.items) ? sec.items : [];
         html = `
@@ -3074,7 +3010,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // 8. General Note / Grammar / Idiom / Culture Section (POWER Note, 핵심 표현·문법, いつもの日常語)
       const items = Array.isArray(sec.items) ? sec.items : [];
       if (items.length) {
         html = `
@@ -3104,7 +3039,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return html + renderInlineNotesHtml(sec._mergedNotes, lang);
       }
 
-      // Fallback text/body
       const fallbackBody = safeStr(sec.body || sec.text || sec.ko || sec.desc);
       html = fallbackBody ? `<div class="inner-box body-line">${formatStudyLine(fallbackBody, lang)}</div>` : '';
       return html + renderInlineNotesHtml(sec._mergedNotes, lang);
@@ -3280,7 +3214,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       return `
         <div class="space-y-3 course-theme-${cid}" style="${getCourseThemeStyle(cid)}">
-          <!-- Top Lesson Action Bar -->
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <button type="button" onclick="app.openCourse('${cid}')" class="tb-btn px-3 py-1.5 text-xs">← 목록</button>
             <div class="flex items-center gap-1.5 flex-wrap">
@@ -3293,11 +3226,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
 
-          <!-- Study Content + Ink Canvas Overlay Wrapper -->
           <div id="lesson-canvas-wrap" class="study-root ${state.hideKo ? 'hide-ko' : ''} space-y-4">
             <canvas id="ink-canvas" class="${state.inkUI.active ? 'ink-active' : ''}"></canvas>
 
-            <!-- Episode Hero Card -->
             <div class="tb-card p-4 sm:p-5 space-y-1.5">
               <button type="button" onclick="app.openEditMetaModal('${cid}','${escapeHtml(les.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--sub)] course-acc-text hover:border-[var(--acc)] border border-transparent" title="순번·날짜 수정">
                 <span>${escapeHtml(les.badge || '001')}</span>
@@ -3309,7 +3240,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               ${les.sub ? `<div class="ko-line ko-trans font-bold">${escapeHtml(les.sub)}</div>` : ''}
             </div>
 
-            <!-- Numbered Chapters / Corners -->
             ${preparedSections.map((sec, sIdx) => {
               const numStr = String(sIdx + 1).padStart(2, '0');
               const sTitle = sec._resolvedTitle || '';
@@ -3384,7 +3314,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         for (const [, entry] of map.entries()) {
           if (results.length >= 120) break;
           if (!q || entry.word.toLowerCase().includes(q) || (entry.reading && entry.reading.toLowerCase().includes(q)) || (entry.ko && entry.ko.toLowerCase().includes(q))) {
-            // Avoid showing duplicate kana-key mirror entries
             if (entry.reading && entry.word === entry.reading) continue;
             results.push({ ...entry, lang, sourceLabel });
           }
@@ -3465,7 +3394,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     /* =========================================================================
-       8. Date Format Unification & Sorting Utilities (WebKit Safe RegExp)
+       8. Date Format Unification & Sorting Utilities
        ========================================================================= */
     function extractDateAndSeqFromBadge(badge, fallbackSeq) {
       const s = safeStr(badge);
@@ -3503,7 +3432,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const tpl = safeStr(tplStr) || '001> 26.07.02.목';
       let out = tpl;
 
-      // 1. Replace leading sequence digits if template starts with sequence
       const mLead = out.match(/^(\d{1,4})(\s*[>·.\-)\]]|\s+[A-Za-z])/);
       if (mLead) {
         const padLen = mLead[1].length;
@@ -3711,7 +3639,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     /* =========================================================================
-       10. Firebase 3-Device Bidirectional Merge Sync & Gemini Photo OCR
+       10. Firebase 3-Device Bidirectional Merge Sync & Universal AQ/AIza Gemini Client
        ========================================================================= */
     function updateSyncDot() {
       const dot = document.getElementById('sync-dot');
@@ -3743,11 +3671,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const remote = (await res.json()) || {};
 
-        // Merge deleted tombstones
         const mergedDeleted = Object.assign({}, remote.deletedIds || {}, state.deletedIds || {});
         state.deletedIds = mergedDeleted;
 
-        // Merge lessons per course preserving user manual order via lessonOrderAt
         const remoteOrderAt = remote.lessonOrderAt || { en: 0, ja: 0 };
         ['en', 'ja'].forEach((cid) => {
           const localArr = state.lessons[cid] || [];
@@ -3777,7 +3703,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           state.lessonOrderAt[cid] = Math.max(state.lessonOrderAt[cid] || 0, remoteOrderAt[cid] || 0);
         });
 
-        // Merge vocab
         const vocabMap = new Map();
         [].concat(remote.vocab || [], state.vocab || []).forEach((v) => {
           if (v && v.id) vocabMap.set(v.id, v);
@@ -3812,8 +3737,29 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     }
 
+    // Preserves AQ.Ab8... dots, hyphens, underscores, base64 chars while removing accidental Bearer/header prefixes & invisible whitespace
     function sanitizeApiKey(raw) {
-      return String(raw || '').replace(/[\s"'“”‘’\u200B-\u200D\uFEFF]+/g, '');
+      let s = String(raw || '').trim();
+      s = s.replace(/^["'“”‘’`]+|["'“”‘’`]+$/g, '').trim();
+      s = s.replace(/^(?:Authorization\s*:\s*)?(?:Bearer\s+|x-goog-api-key\s*[:=]\s*|api[_-]?key\s*[:=]\s*|key\s*=\s*)/i, '');
+      s = s.replace(/[\s"'“”‘’`\u200B-\u200D\uFEFF]+/g, '');
+      return s;
+    }
+
+    function validateApiKeyFormat(key) {
+      if (!key) {
+        return { ok: false, msg: 'API 키가 비어 있습니다. ⚙️ 설정에서 API 키를 입력해 주세요.' };
+      }
+      if (key.includes('...') || key.includes('…') || key.includes('*')) {
+        return { ok: false, msg: 'API 키 중간에 생략 기호(... 또는 *)가 포함되어 있습니다. Google AI Studio / Cloud에서 [복사] 아이콘으로 전체 키를 복사해 주세요.' };
+      }
+      if (/[^\x21-\x7E]/.test(key)) {
+        return { ok: false, msg: 'API 키에 한글이나 허용되지 않는 특수문자가 섞여 있습니다. 영문·숫자·기호(AQ. 또는 AIza...)만 입력해 주세요.' };
+      }
+      if (key.length < 20) {
+        return { ok: false, msg: 'API 키 길이가 너무 짧습니다. 키가 끝까지 복사되었는지 확인해 주세요.' };
+      }
+      return { ok: true };
     }
 
     function normalizeImageMime(mime) {
@@ -3823,8 +3769,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return 'image/jpeg';
     }
 
-    // Resize & normalize textbook photos (including iOS HEIC / high-res 12~48MP photos)
-    // to crisp JPEG so multi-page uploads never exceed Gemini's 20MB inline payload limit.
     function readFileAsBase64(file, maxDim = 1750, quality = 0.84) {
       return new Promise((resolve, reject) => {
         const fallbackRead = () => {
@@ -3864,7 +3808,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               ctx.fillRect(0, 0, dstW, dstH);
               ctx.drawImage(img, 0, 0, dstW, dstH);
               const dataUrl = cvs.toDataURL('image/jpeg', quality);
-              // Release iOS Safari canvas memory immediately
               cvs.width = 0;
               cvs.height = 0;
               URL.revokeObjectURL(objUrl);
@@ -3948,27 +3891,32 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     }
 
-    async function callGeminiVisionJson(apiKey, parts, onStatus) {
-      const candidates = [
-        'gemini-3.8-flash',
-        'gemini-3.6-flash',
-        'gemini-3.5-flash-lite',
-        'gemini-flash-latest',
-        'gemini-2.5-flash-lite',
-        'gemini-2.5-flash'
-      ];
+    // Build endpoint URL & headers supporting BOTH Google AI Studio (generativelanguage) AND Vertex AI Express (aiplatform),
+    // and BOTH x-goog-api-key header transport (recommended for AQ. Auth keys) AND ?key= query transport.
+    function buildGeminiFetchSpec(route, apiKey) {
+      const headers = { 'Content-Type': 'application/json' };
+      let base = '';
+      if (route.gateway === 'vertex') {
+        base = `https://aiplatform.googleapis.com/${route.apiVer}/publishers/google/models/${encodeURIComponent(route.modelId)}:generateContent`;
+      } else {
+        base = `https://generativelanguage.googleapis.com/${route.apiVer}/models/${encodeURIComponent(route.modelId)}:generateContent`;
+      }
+      if (route.transport === 'header') {
+        headers['x-goog-api-key'] = apiKey;
+        return { url: base, headers };
+      }
+      return {
+        url: `${base}?key=${encodeURIComponent(apiKey)}`,
+        headers
+      };
+    }
 
-      const trySingleModel = async (modelId, useJsonMime) => {
-        const bodyObj = {
-          contents: [{ role: 'user', parts }]
-        };
-        if (useJsonMime) {
-          bodyObj.generationConfig = { responseMimeType: 'application/json' };
-        }
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const resp = await fetch(url, {
+    async function invokeGeminiRoute(route, apiKey, bodyObj) {
+      const spec = buildGeminiFetchSpec(route, apiKey);
+      try {
+        const resp = await fetch(spec.url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: spec.headers,
           body: JSON.stringify(bodyObj)
         });
         let data = null;
@@ -3977,83 +3925,152 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         } catch (e) {
           data = null;
         }
-        return { ok: resp.ok, status: resp.status, data };
+        return { ok: resp.ok, status: resp.status, data, netErr: '' };
+      } catch (err) {
+        return { ok: false, status: 0, data: null, netErr: safeStr(err && err.message) || 'Network error' };
+      }
+    }
+
+    function getCandidateRoutesForKey(apiKey) {
+      const isAq = /^AQ/i.test(apiKey);
+      if (isAq) {
+        // AQ. keys can be either Google AI Studio Auth Keys OR Vertex AI / Agent Platform Express Keys!
+        // Prioritize header auth (`x-goog-api-key`) across both gateways, then query param fallbacks.
+        return [
+          { gateway: 'vertex', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash', label: 'Vertex AI Express · gemini-2.5-flash' },
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
+          { gateway: 'vertex', apiVer: 'v1', transport: 'query', modelId: 'gemini-2.5-flash', label: 'Vertex AI Express · gemini-2.5-flash' },
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
+          { gateway: 'vertex', apiVer: 'v1beta1', transport: 'header', modelId: 'gemini-3-flash-preview', label: 'Vertex AI Express · gemini-3-flash' },
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3-flash-preview', label: 'AI Studio · gemini-3-flash' },
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.6-flash', label: 'AI Studio · gemini-3.6-flash' },
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.5-flash', label: 'AI Studio · gemini-3.5-flash' },
+          { gateway: 'vertex', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash-lite', label: 'Vertex AI Express · gemini-2.5-flash-lite' },
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash-lite', label: 'AI Studio · gemini-2.5-flash-lite' },
+          { gateway: 'aistudio', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash', label: 'AI Studio v1 · gemini-2.5-flash' }
+        ];
+      }
+      // Standard AIza... keys (primarily Google AI Studio, with Vertex fallback just in case)
+      return [
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3-flash-preview', label: 'AI Studio · gemini-3-flash' },
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.6-flash', label: 'AI Studio · gemini-3.6-flash' },
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.5-flash', label: 'AI Studio · gemini-3.5-flash' },
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash-lite', label: 'AI Studio · gemini-2.5-flash-lite' },
+        { gateway: 'vertex', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash', label: 'Vertex AI Express · gemini-2.5-flash' }
+      ];
+    }
+
+    function buildHelpfulAuthError(apiKey, errorsSeen) {
+      const joined = errorsSeen.join(' | ');
+      const isAq = /^AQ/i.test(apiKey);
+      if (/User location is not supported/i.test(joined)) {
+        return '현재 접속 지역(VPN 등)에서는 Gemini API가 지원되지 않습니다.';
+      }
+      if (/RESOURCE_EXHAUSTED|quota|429/i.test(joined) && !/401|400|403|INVALID|UNAUTHENTICATED/i.test(joined)) {
+        return 'API 호출 한도(Quota)가 초과되었습니다. 잠시 후 다시 시도하거나 결제/무료 한도를 확인해 주세요.';
+      }
+      if (isAq && /ACCESS_TOKEN_TYPE_UNSUPPORTED|API_KEY_SERVICE_BLOCKED|UNAUTHENTICATED|API key not valid|API_KEY_INVALID/i.test(joined)) {
+        return 'AQ 인증키 인증이 거부되었습니다. ① 키 전체(약 50자 이상)가 빠짐없이 복사되었는지 확인하시고, ② Google Cloud Console > 사용자 인증 정보에서 해당 AQ 키의 [API 제한사항]이 "Gemini API"로 묶여 있다면 "제한 없음" 또는 "Generative Language API / Vertex AI API"로 변경 후 1분 뒤 다시 시도해 주세요.';
+      }
+      return 'API 키 인증에 실패했습니다 (' + (errorsSeen[0] || '연결 확인 필요') + '). ⚙️ 설정에서 [🔌 키 연결 확인]으로 키를 점검해 주세요.';
+    }
+
+    // Fast 60-byte probe so we never upload 6MB of textbook images to the wrong gateway/model
+    async function resolveWorkingGeminiRoute(apiKey, onStatus, forceRefresh = false) {
+      const fmtCheck = validateApiKeyFormat(apiKey);
+      if (!fmtCheck.ok) throw new Error(fmtCheck.msg);
+
+      if (!forceRefresh && state._verifiedRoute && state._verifiedRoute.apiKey === apiKey) {
+        return state._verifiedRoute;
+      }
+
+      const candidates = getCandidateRoutesForKey(apiKey);
+      const probeBody = {
+        contents: [{ role: 'user', parts: [{ text: '1' }] }],
+        generationConfig: { maxOutputTokens: 4 }
       };
 
-      let lastErrMsg = '';
+      const errorsSeen = [];
       for (let i = 0; i < candidates.length; i++) {
-        const modelId = candidates[i];
+        const route = candidates[i];
         if (typeof onStatus === 'function') {
-          onStatus(`AI가 교재 사진을 분석하고 있습니다... (${modelId})`);
+          onStatus(`API 인증 경로 확인 중... (${route.label})`);
         }
-        let res = await trySingleModel(modelId, true);
+        const res = await invokeGeminiRoute(route, apiKey, probeBody);
+        if (res.ok && res.data) {
+          const verified = Object.assign({ apiKey }, route);
+          state._verifiedRoute = verified;
+          return verified;
+        }
+        const msg = safeStr(res.data && res.data.error && res.data.error.message);
+        const statusStr = safeStr(res.data && res.data.error && res.data.error.status);
+        const detailStr = JSON.stringify((res.data && res.data.error && res.data.error.details) || '');
+        const summary = [res.status ? `HTTP ${res.status}` : res.netErr, statusStr, msg, detailStr].filter(Boolean).join(' ');
+        if (summary) errorsSeen.push(summary);
+      }
 
-        // Retry without generationConfig if a model rejects responseMimeType
+      throw new Error(buildHelpfulAuthError(apiKey, errorsSeen));
+    }
+
+    function extractTextFromGeminiData(data) {
+      const cand = ((data && data.candidates) || [])[0] || {};
+      const cParts = (cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
+      let textOut = cParts
+        .filter((pt) => pt && !pt.thought && typeof pt.text === 'string')
+        .map((pt) => pt.text)
+        .join('\n')
+        .trim();
+      if (!textOut) {
+        textOut = cParts.map((pt) => (pt && pt.text) || '').join('\n').trim();
+      }
+      return textOut;
+    }
+
+    async function callGeminiVisionJson(apiKey, parts, onStatus) {
+      let route = await resolveWorkingGeminiRoute(apiKey, onStatus, false);
+
+      const attemptGenerate = async (targetRoute) => {
+        if (typeof onStatus === 'function') {
+          onStatus(`교재 사진 AI 변환 중... (${targetRoute.label})`);
+        }
+        let res = await invokeGeminiRoute(targetRoute, apiKey, {
+          contents: [{ role: 'user', parts }],
+          generationConfig: { responseMimeType: 'application/json' }
+        });
+
         if (!res.ok && res.status === 400) {
           const msg = safeStr(res.data && res.data.error && res.data.error.message);
           if (/generationConfig|responseMimeType|response_mime_type|Unknown name/i.test(msg)) {
-            res = await trySingleModel(modelId, false);
+            res = await invokeGeminiRoute(targetRoute, apiKey, {
+              contents: [{ role: 'user', parts }]
+            });
           }
         }
+        return res;
+      };
 
-        if (res.ok && res.data) {
-          const cand = ((res.data.candidates || [])[0]) || {};
-          const cParts = (cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
-          let textOut = cParts
-            .filter((pt) => pt && !pt.thought && typeof pt.text === 'string')
-            .map((pt) => pt.text)
-            .join('\n')
-            .trim();
-          if (!textOut) {
-            textOut = cParts.map((pt) => (pt && pt.text) || '').join('\n').trim();
-          }
-          if (textOut) {
-            return extractJsonFromModelText(textOut);
-          }
-          lastErrMsg = 'AI 응답에서 텍스트를 추출하지 못했습니다.';
-          continue;
-        }
+      let res = await attemptGenerate(route);
 
-        const errDetail = safeStr(res.data && res.data.error && res.data.error.message);
-        const errReason = safeStr(res.data && res.data.error && res.data.error.status);
-        lastErrMsg = errDetail || `HTTP ${res.status}`;
-
-        // Stop immediately on invalid API key or oversized payload or rate quota
-        if (/API_KEY_INVALID|API key not valid|API key expired/i.test(errDetail + ' ' + errReason)) {
-          throw new Error('Gemini API 키가 유효하지 않습니다. ⚙️ 설정에서 API 키를 다시 확인해 주세요.');
-        }
-        if (/payload size exceeds|Request Entity Too Large/i.test(errDetail) || res.status === 413) {
-          throw new Error('사진 전체 용량이 너무 큽니다. 사진을 4~5장씩 나누어 추가해 주세요.');
-        }
-        if (/User location is not supported/i.test(errDetail)) {
-          throw new Error('현재 네트워크 지역(VPN 등)에서는 Gemini API가 지원되지 않습니다.');
-        }
+      // If cached route expired or hit quota, re-probe once and retry
+      if (!res.ok && [401, 403, 404, 429, 500, 503].includes(res.status)) {
+        state._verifiedRoute = null;
+        route = await resolveWorkingGeminiRoute(apiKey, onStatus, true);
+        res = await attemptGenerate(route);
       }
 
-      // Dynamic discovery fallback in case model names were updated on Google's side
-      try {
-        const listResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-        if (listResp.ok) {
-          const listJson = await listResp.json();
-          const avail = (listJson.models || [])
-            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map((m) => String(m.name || '').replace(/^models\//, ''))
-            .filter((id) => /flash/i.test(id) && !/tts|live|image|audio/i.test(id) && !candidates.includes(id));
-          for (const dynModel of avail.slice(0, 2)) {
-            if (typeof onStatus === 'function') onStatus(`호환 모델로 재시도 중... (${dynModel})`);
-            const res = await trySingleModel(dynModel, true);
-            if (res.ok && res.data) {
-              const cParts = ((((res.data.candidates || [])[0] || {}).content || {}).parts) || [];
-              const textOut = cParts.filter((pt) => pt && !pt.thought && pt.text).map((pt) => pt.text).join('\n').trim();
-              if (textOut) return extractJsonFromModelText(textOut);
-            }
-          }
-        }
-      } catch (e) {
-        /* ignore discovery failure */
+      if (res.ok && res.data) {
+        const textOut = extractTextFromGeminiData(res.data);
+        if (textOut) return extractJsonFromModelText(textOut);
+        throw new Error('AI 응답에서 교재 데이터를 추출하지 못했습니다. 사진이 흐리지 않은지 확인해 주세요.');
       }
 
-      throw new Error(lastErrMsg || 'Gemini API 요청에 실패했습니다.');
+      const errDetail = safeStr(res.data && res.data.error && res.data.error.message);
+      if (/payload size exceeds|Request Entity Too Large/i.test(errDetail) || res.status === 413) {
+        throw new Error('사진 전체 용량이 너무 큽니다. 사진을 4~5장씩 나누어 추가해 주세요.');
+      }
+      throw new Error(errDetail || `HTTP ${res.status || '연결 오류'}`);
     }
 
     /* =========================================================================
@@ -4154,7 +4171,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         headerBtn.textContent = anyClosed ? '정답 전체 숨김' : '정답 전체 보기';
       },
 
-      // Move up/down WITHOUT altering or recalculating badge (100% fixed!)
       moveLesson(cid, lid, dir) {
         const list = state.lessons[cid] || [];
         const idx = list.findIndex((x) => x.id === lid);
@@ -4169,7 +4185,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (state.fbUrl) syncWithFirebase(true);
       },
 
-      // Sort full list chronologically or latest-first WITHOUT changing fixed badges
       sortLessons(cid, dir) {
         const list = state.lessons[cid] || [];
         if (list.length < 2) return;
@@ -4206,7 +4221,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
       },
 
-      // Meta & Section Edit Modal
       openEditMetaModal(cid, lid) {
         state.courseId = cid;
         state._editingLessonId = lid;
@@ -4245,7 +4259,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (state.fbUrl) syncWithFirebase(true);
       },
 
-      // Date Unification Modal
       openDateUnifyModal(cid) {
         const targetCid = COURSES[cid] ? cid : state.courseId;
         state.dateUnify.courseId = targetCid;
@@ -4335,7 +4348,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (state.fbUrl) syncWithFirebase(true);
       },
 
-      // Word Lookup & Vocab Book
       lookupWord(rawWord, lang) {
         const info = lookupWordData(rawWord, lang);
         if (!info) return;
@@ -4418,7 +4430,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       },
 
-      // Offline .txt Dictionary Upload & Search
       async importDictTxtFiles(input) {
         const files = Array.from(input.files || []);
         if (!files.length) return;
@@ -4477,7 +4488,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       onDictSearch(val) {
         state.dictQuery = val;
-        // Re-render results list only so Korean IME composition isn't interrupted
         const temp = document.createElement('div');
         temp.innerHTML = renderDictView();
         const nextBox = temp.querySelector('#dict-results-box');
@@ -4490,7 +4500,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         render();
       },
 
-      // Ink Controls
       toggleInkActive(force) {
         state.inkUI.active = typeof force === 'boolean' ? force : !state.inkUI.active;
         updateHeaderTabs();
@@ -4540,19 +4549,93 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
       },
 
-      // Settings, Backup & Sync Modals
+      // Settings, API Key Test, Backup & Sync Modals
       openSettingsModal() {
         const inp = document.getElementById('set-api-key');
-        if (inp) inp.value = state.apiKey || '';
+        if (inp) {
+          inp.value = state.apiKey || '';
+          inp.type = 'password';
+        }
+        const visBtn = document.getElementById('btn-toggle-key-vis');
+        if (visBtn) visBtn.textContent = '키 보기';
+        const msgEl = document.getElementById('set-api-test-msg');
+        if (msgEl) {
+          if (state._verifiedRoute && state._verifiedRoute.apiKey === state.apiKey && state.apiKey) {
+            msgEl.textContent = `🟢 연결 확인됨 (${state._verifiedRoute.label})`;
+          } else if (state.apiKey) {
+            const kType = /^AQ/i.test(state.apiKey) ? 'AQ 인증키' : 'API 키';
+            msgEl.textContent = `저장된 ${kType} (${state.apiKey.slice(0, 6)}... · 길이 ${state.apiKey.length}자)`;
+          } else {
+            msgEl.textContent = 'AIza... 키와 신규 AQ.Ab8... 인증키(AI Studio · Vertex Express)를 모두 지원합니다.';
+          }
+        }
         document.getElementById('modal-settings').classList.remove('hidden');
+      },
+
+      toggleApiKeyVisibility() {
+        const inp = document.getElementById('set-api-key');
+        const visBtn = document.getElementById('btn-toggle-key-vis');
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        if (visBtn) visBtn.textContent = show ? '키 숨기기' : '키 보기';
       },
 
       saveSettingsApiKey() {
         const inp = document.getElementById('set-api-key');
-        state.apiKey = sanitizeApiKey(inp ? inp.value : '');
-        if (inp) inp.value = state.apiKey;
+        const cleaned = sanitizeApiKey(inp ? inp.value : '');
+        if (inp) inp.value = cleaned;
+        if (cleaned) {
+          const check = validateApiKeyFormat(cleaned);
+          if (!check.ok) {
+            const msgEl = document.getElementById('set-api-test-msg');
+            if (msgEl) msgEl.textContent = '🔴 ' + check.msg;
+            showToast('API 키 형식을 확인해 주세요.');
+            return;
+          }
+        }
+        if (cleaned !== state.apiKey) state._verifiedRoute = null;
+        state.apiKey = cleaned;
         saveLocalState();
+        const msgEl = document.getElementById('set-api-test-msg');
+        if (msgEl) {
+          msgEl.textContent = cleaned
+            ? `✅ 저장 완료 (${/^AQ/i.test(cleaned) ? 'AQ 인증키' : 'API 키'} · ${cleaned.length}자). [🔌 키 연결 확인]을 눌러 테스트할 수 있습니다.`
+            : 'API 키가 비워졌습니다.';
+        }
         showToast('Gemini API 키가 저장되었습니다.');
+      },
+
+      async testApiKeyNow() {
+        const inp = document.getElementById('set-api-key');
+        const cleaned = sanitizeApiKey(inp ? inp.value : state.apiKey);
+        if (inp) inp.value = cleaned;
+        const msgEl = document.getElementById('set-api-test-msg');
+        const btn = document.getElementById('btn-test-api-key');
+
+        const check = validateApiKeyFormat(cleaned);
+        if (!check.ok) {
+          if (msgEl) msgEl.textContent = '🔴 ' + check.msg;
+          return;
+        }
+
+        state.apiKey = cleaned;
+        state._verifiedRoute = null;
+        saveLocalState();
+
+        if (btn) btn.disabled = true;
+        try {
+          const route = await resolveWorkingGeminiRoute(cleaned, (st) => {
+            if (msgEl) msgEl.textContent = '⏳ ' + st;
+          }, true);
+          const keyKind = /^AQ/i.test(cleaned) ? 'AQ 인증키' : 'AIza 키';
+          if (msgEl) msgEl.textContent = `🟢 연결 성공! (${keyKind} · ${route.label})`;
+          showToast('API 키 연결이 확인되었습니다!');
+        } catch (err) {
+          if (msgEl) msgEl.textContent = '🔴 ' + (err.message || '연결 실패');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       },
 
       openSyncModal() {
@@ -4633,7 +4716,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           const seedStr = JSON.stringify({ apiKey: state.apiKey, fbUrl: state.fbUrl });
           seedMeta.setAttribute('content', btoa(unescape(encodeURIComponent(seedStr))));
         }
-        // Ensure NO modal, toast, or toolbar is saved in an open state inside downloaded HTML
         clone.querySelectorAll('.modal-mask').forEach((el) => {
           el.className = 'modal-mask hidden';
           el.removeAttribute('style');
@@ -4649,7 +4731,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             inp.removeAttribute('value');
           }
         });
-        ['#main-view', '#modal-word-body', '#photo-preview-grid', '#photo-progress-msg', '#sync-status-msg'].forEach((sel) => {
+        ['#main-view', '#modal-word-body', '#photo-preview-grid', '#photo-progress-msg', '#sync-status-msg', '#set-api-test-msg'].forEach((sel) => {
           const el = clone.querySelector(sel);
           if (el) el.innerHTML = '';
         });
@@ -4735,6 +4817,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
         if (cleanKey !== state.apiKey) {
           state.apiKey = cleanKey;
+          state._verifiedRoute = null;
           saveLocalState();
         }
         if (!state.photoQueue.length) {
@@ -4746,13 +4829,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const msgEl = document.getElementById('photo-progress-msg');
         const btn = document.getElementById('photo-run-btn');
         if (btn) btn.disabled = true;
-        if (msgEl) msgEl.textContent = 'AI가 교재 사진을 분석하여 회차를 생성하고 있습니다...';
+        if (msgEl) msgEl.textContent = 'API 인증 및 교재 사진 분석을 준비하고 있습니다...';
 
         const list = state.lessons[cid] || [];
         const firstBadge = (list[0] && list[0].badge) ? list[0].badge : (cid === 'ja' ? '001> 26.07.02.목' : '001> 26.07.01.수');
 
         const prompt = cid === 'en'
-          ? `Extract this EBS POWER ENGLISH textbook lesson into clean JSON ONLY (no markdown fences). Match badge style "${firstBadge}". Schema:
+          ? `Based on the preceding textbook page images, extract this EBS POWER ENGLISH lesson into clean JSON ONLY (no markdown fences). Match badge style "${firstBadge}". Schema:
 {"badge":"string","title":"English Title","sub":"한국어 제목","sections":[
 {"type":"warmup","title":"POWER Warm-up","en":"...","ko":"..."},
 {"type":"expressions","title":"POWER Expressions","items":[{"expr":"...","def":"...","ko":"..."}]},
@@ -4761,7 +4844,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 {"type":"pattern","title":"POWER Pattern","items":[{"pattern":"...","ko":"...","examples":[{"text":"**...** ...","ko":"..."}]}]},
 {"type":"quiz","title":"POWER Practice","items":[{"q":"한국어 문장 (힌트)","ans":"English answer sentence."}]}
 ]} Include only corners present in the photos.`
-          : `Extract this EBS 타노시이 중급 일본어 textbook lesson into clean JSON ONLY (no markdown fences). Write ALL Japanese kanji with bracket furigana like 漢字[かんじ] (except inside pronunciation-reading quiz prompts). Place every page's bottom vocabulary box (단어) inside that corner's "notes" array (do NOT create a separate standalone 단어 section). For fill-in-the-blank drills (口に馴染ませる), replace blank lines with {{정답}} using the bottom 정답 key. Match badge style "${firstBadge}". Schema:
+          : `Based on the preceding textbook page images, extract this EBS 타노시이 중급 일본어 lesson into clean JSON ONLY (no markdown fences). Write ALL Japanese kanji with bracket furigana like 漢字[かんじ] (except inside pronunciation-reading quiz prompts). Place every page's bottom vocabulary box (단어) inside that corner's "notes" array (do NOT create a separate standalone 단어 section). For fill-in-the-blank drills (口に馴染ませる), replace blank lines with {{정답}} using the bottom 정답 key. Match badge style "${firstBadge}". Schema:
 {"badge":"string","title":"日本語[にほんご]タイトル","sub":"한국어 제목","sections":[
 {"type":"stepping","title":"오늘의 징검다리","items":[{"ja":"...","ko":"..."}]},
 {"type":"dialog","title":"오늘의 회화","lines":[{"spk":"...","ja":"...","ko":"..."}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},
@@ -4774,22 +4857,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 ]} Include only corners present in the photos.`;
 
         try {
-          // Safeguard total base64 size well below Gemini 20MB inline request cap
           let workingQueue = state.photoQueue.slice();
           const totalChars = workingQueue.reduce((acc, p) => acc + (p.data ? p.data.length : 0), 0);
           if (totalChars > 13 * 1024 * 1024) {
-            if (msgEl) msgEl.textContent = '다페이지 사진 추가 압축 중...';
+            if (msgEl) msgEl.textContent = '다페이지 사진 추가 경량화 중...';
             workingQueue = await Promise.all(workingQueue.map((p) => recompressPhotoItem(p, 1300, 0.72)));
           }
 
-          const parts = [{ text: prompt }].concat(
-            workingQueue.map((p) => ({
-              inlineData: {
-                mimeType: normalizeImageMime(p.mimeType),
-                data: p.data
-              }
-            }))
-          );
+          const parts = workingQueue.map((p) => ({
+            inlineData: {
+              mimeType: normalizeImageMime(p.mimeType),
+              data: p.data
+            }
+          })).concat([{ text: prompt }]);
 
           const parsed = await callGeminiVisionJson(cleanKey, parts, (st) => {
             if (msgEl) msgEl.textContent = st;
@@ -4833,12 +4913,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     };
 
-    // Alias lowercase manualSyncNow just in case
     app.manualSyncNow = app.ManualSyncNow;
     window.app = app;
 
     /* =========================================================================
-       12. Immediate Synchronous Bootstrapping (0ms Preview Ready)
+       12. Immediate Synchronous Bootstrapping
        ========================================================================= */
     function closeAllOverlays() {
       document.querySelectorAll('.modal-mask, #toast-box, #ink-toolbar').forEach((el) => {
@@ -4847,7 +4926,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function boot() {
-      // Guarantee all modals & overlays start closed even if HTML was saved while a modal was open
       closeAllOverlays();
       loadLocalState();
       rebuildLessonDictIndex();
