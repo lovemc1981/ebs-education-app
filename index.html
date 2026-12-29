@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261229.20">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261229.21">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1361,7 +1361,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.20</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.21</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1574,7 +1574,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        1. Constants, Course Metadata & Starter Reference Lessons
        ========================================================================= */
-    const APP_BUILD = '20261229.20';
+    const APP_BUILD = '20261229.21';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
@@ -3812,17 +3812,248 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     }
 
-    function readFileAsBase64(file) {
+    function sanitizeApiKey(raw) {
+      return String(raw || '').replace(/[\s"'“”‘’\u200B-\u200D\uFEFF]+/g, '');
+    }
+
+    function normalizeImageMime(mime) {
+      const m = String(mime || '').toLowerCase().trim();
+      if (m === 'image/jpg') return 'image/jpeg';
+      if (['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'].includes(m)) return m;
+      return 'image/jpeg';
+    }
+
+    // Resize & normalize textbook photos (including iOS HEIC / high-res 12~48MP photos)
+    // to crisp JPEG so multi-page uploads never exceed Gemini's 20MB inline payload limit.
+    function readFileAsBase64(file, maxDim = 1750, quality = 0.84) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const res = String(reader.result || '');
-          const base64 = res.split(',')[1] || '';
-          resolve({ mimeType: file.type || 'image/jpeg', data: base64, previewUrl: res });
+        const fallbackRead = () => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || '');
+            const base64 = res.split(',')[1] || '';
+            resolve({
+              mimeType: normalizeImageMime(file.type),
+              data: base64,
+              previewUrl: res
+            });
+          };
+          reader.onerror = () => reject(reader.error || new Error('사진을 읽을 수 없습니다.'));
+          reader.readAsDataURL(file);
         };
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
+
+        try {
+          const objUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const srcW = img.naturalWidth || img.width || 1200;
+              const srcH = img.naturalHeight || img.height || 1600;
+              let dstW = srcW;
+              let dstH = srcH;
+              if (Math.max(srcW, srcH) > maxDim) {
+                const ratio = maxDim / Math.max(srcW, srcH);
+                dstW = Math.max(1, Math.round(srcW * ratio));
+                dstH = Math.max(1, Math.round(srcH * ratio));
+              }
+              const cvs = document.createElement('canvas');
+              cvs.width = dstW;
+              cvs.height = dstH;
+              const ctx = cvs.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, dstW, dstH);
+              ctx.drawImage(img, 0, 0, dstW, dstH);
+              const dataUrl = cvs.toDataURL('image/jpeg', quality);
+              // Release iOS Safari canvas memory immediately
+              cvs.width = 0;
+              cvs.height = 0;
+              URL.revokeObjectURL(objUrl);
+              const base64 = dataUrl.split(',')[1] || '';
+              if (!base64) {
+                fallbackRead();
+                return;
+              }
+              resolve({
+                mimeType: 'image/jpeg',
+                data: base64,
+                previewUrl: dataUrl
+              });
+            } catch (err) {
+              URL.revokeObjectURL(objUrl);
+              fallbackRead();
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            fallbackRead();
+          };
+          img.src = objUrl;
+        } catch (e) {
+          fallbackRead();
+        }
       });
+    }
+
+    function recompressPhotoItem(item, maxDim = 1350, quality = 0.74) {
+      return new Promise((resolve) => {
+        if (!item || !item.previewUrl) return resolve(item);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const srcW = img.naturalWidth || img.width || 1000;
+            const srcH = img.naturalHeight || img.height || 1400;
+            const ratio = Math.min(1, maxDim / Math.max(srcW, srcH));
+            const dstW = Math.max(1, Math.round(srcW * ratio));
+            const dstH = Math.max(1, Math.round(srcH * ratio));
+            const cvs = document.createElement('canvas');
+            cvs.width = dstW;
+            cvs.height = dstH;
+            const ctx = cvs.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, dstW, dstH);
+            ctx.drawImage(img, 0, 0, dstW, dstH);
+            const dataUrl = cvs.toDataURL('image/jpeg', quality);
+            cvs.width = 0;
+            cvs.height = 0;
+            resolve({
+              mimeType: 'image/jpeg',
+              data: dataUrl.split(',')[1] || item.data,
+              previewUrl: dataUrl
+            });
+          } catch (e) {
+            resolve(item);
+          }
+        };
+        img.onerror = () => resolve(item);
+        img.src = item.previewUrl;
+      });
+    }
+
+    function extractJsonFromModelText(rawText) {
+      let cleaned = String(rawText || '').trim();
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      if (!cleaned) throw new Error('AI 응답이 비어 있습니다.');
+      try {
+        return JSON.parse(cleaned);
+      } catch (e1) {
+        const firstBrace = cleaned.indexOf('{');
+        const lastBrace = cleaned.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          const sliced = cleaned
+            .slice(firstBrace, lastBrace + 1)
+            .replace(/,\s*([}\]])/g, '$1');
+          return JSON.parse(sliced);
+        }
+        throw new Error('AI 응답 JSON 파싱에 실패했습니다.');
+      }
+    }
+
+    async function callGeminiVisionJson(apiKey, parts, onStatus) {
+      const candidates = [
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-flash-latest',
+        'gemini-2.5-flash-lite',
+        'gemini-2.5-flash'
+      ];
+
+      const trySingleModel = async (modelId, useJsonMime) => {
+        const bodyObj = {
+          contents: [{ role: 'user', parts }]
+        };
+        if (useJsonMime) {
+          bodyObj.generationConfig = { responseMimeType: 'application/json' };
+        }
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyObj)
+        });
+        let data = null;
+        try {
+          data = await resp.json();
+        } catch (e) {
+          data = null;
+        }
+        return { ok: resp.ok, status: resp.status, data };
+      };
+
+      let lastErrMsg = '';
+      for (let i = 0; i < candidates.length; i++) {
+        const modelId = candidates[i];
+        if (typeof onStatus === 'function') {
+          onStatus(`AI가 교재 사진을 분석하고 있습니다... (${modelId})`);
+        }
+        let res = await trySingleModel(modelId, true);
+
+        // Retry without generationConfig if a model rejects responseMimeType
+        if (!res.ok && res.status === 400) {
+          const msg = safeStr(res.data && res.data.error && res.data.error.message);
+          if (/generationConfig|responseMimeType|response_mime_type|Unknown name/i.test(msg)) {
+            res = await trySingleModel(modelId, false);
+          }
+        }
+
+        if (res.ok && res.data) {
+          const cand = ((res.data.candidates || [])[0]) || {};
+          const cParts = (cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
+          let textOut = cParts
+            .filter((pt) => pt && !pt.thought && typeof pt.text === 'string')
+            .map((pt) => pt.text)
+            .join('\n')
+            .trim();
+          if (!textOut) {
+            textOut = cParts.map((pt) => (pt && pt.text) || '').join('\n').trim();
+          }
+          if (textOut) {
+            return extractJsonFromModelText(textOut);
+          }
+          lastErrMsg = 'AI 응답에서 텍스트를 추출하지 못했습니다.';
+          continue;
+        }
+
+        const errDetail = safeStr(res.data && res.data.error && res.data.error.message);
+        const errReason = safeStr(res.data && res.data.error && res.data.error.status);
+        lastErrMsg = errDetail || `HTTP ${res.status}`;
+
+        // Stop immediately on invalid API key or oversized payload or rate quota
+        if (/API_KEY_INVALID|API key not valid|API key expired/i.test(errDetail + ' ' + errReason)) {
+          throw new Error('Gemini API 키가 유효하지 않습니다. ⚙️ 설정에서 API 키를 다시 확인해 주세요.');
+        }
+        if (/payload size exceeds|Request Entity Too Large/i.test(errDetail) || res.status === 413) {
+          throw new Error('사진 전체 용량이 너무 큽니다. 사진을 4~5장씩 나누어 추가해 주세요.');
+        }
+        if (/User location is not supported/i.test(errDetail)) {
+          throw new Error('현재 네트워크 지역(VPN 등)에서는 Gemini API가 지원되지 않습니다.');
+        }
+      }
+
+      // Dynamic discovery fallback in case model names were updated on Google's side
+      try {
+        const listResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (listResp.ok) {
+          const listJson = await listResp.json();
+          const avail = (listJson.models || [])
+            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map((m) => String(m.name || '').replace(/^models\//, ''))
+            .filter((id) => /flash/i.test(id) && !/tts|live|image|audio/i.test(id) && !candidates.includes(id));
+          for (const dynModel of avail.slice(0, 2)) {
+            if (typeof onStatus === 'function') onStatus(`호환 모델로 재시도 중... (${dynModel})`);
+            const res = await trySingleModel(dynModel, true);
+            if (res.ok && res.data) {
+              const cParts = ((((res.data.candidates || [])[0] || {}).content || {}).parts) || [];
+              const textOut = cParts.filter((pt) => pt && !pt.thought && pt.text).map((pt) => pt.text).join('\n').trim();
+              if (textOut) return extractJsonFromModelText(textOut);
+            }
+          }
+        }
+      } catch (e) {
+        /* ignore discovery failure */
+      }
+
+      throw new Error(lastErrMsg || 'Gemini API 요청에 실패했습니다.');
     }
 
     /* =========================================================================
@@ -4318,7 +4549,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       saveSettingsApiKey() {
         const inp = document.getElementById('set-api-key');
-        state.apiKey = inp ? inp.value.trim() : '';
+        state.apiKey = sanitizeApiKey(inp ? inp.value : '');
+        if (inp) inp.value = state.apiKey;
         saveLocalState();
         showToast('Gemini API 키가 저장되었습니다.');
       },
@@ -4444,30 +4676,66 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         document.getElementById('modal-photo').classList.remove('hidden');
       },
 
+      renderPhotoPreviewGrid() {
+        const grid = document.getElementById('photo-preview-grid');
+        if (!grid) return;
+        grid.innerHTML = state.photoQueue.map((p, i) => `
+          <div class="relative rounded-xl overflow-hidden border border-[var(--line)] aspect-[3/4] bg-[var(--sub)]">
+            <img src="${p.previewUrl}" alt="page ${i + 1}" class="w-full h-full object-cover" />
+            <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-extrabold">${i + 1}</span>
+            <button type="button" onclick="app.removePhotoAt(${i})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] font-extrabold flex items-center justify-center" title="이 사진 제외">✕</button>
+          </div>
+        `).join('');
+      },
+
+      removePhotoAt(idx) {
+        if (idx < 0 || idx >= state.photoQueue.length) return;
+        state.photoQueue.splice(idx, 1);
+        this.renderPhotoPreviewGrid();
+        const msgEl = document.getElementById('photo-progress-msg');
+        if (msgEl) {
+          msgEl.textContent = state.photoQueue.length ? `사진 ${state.photoQueue.length}장 준비 완료` : '';
+        }
+      },
+
       async onPhotoFilesSelected(input) {
         const files = Array.from(input.files || []);
         if (!files.length) return;
-        for (const f of files) {
-          const item = await readFileAsBase64(f);
-          state.photoQueue.push(item);
-        }
-        const grid = document.getElementById('photo-preview-grid');
-        if (grid) {
-          grid.innerHTML = state.photoQueue.map((p, i) => `
-            <div class="relative rounded-xl overflow-hidden border border-[var(--line)] aspect-[3/4] bg-[var(--sub)]">
-              <img src="${p.previewUrl}" alt="page ${i + 1}" class="w-full h-full object-cover" />
-              <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-extrabold">${i + 1}</span>
-            </div>
-          `).join('');
+        const msgEl = document.getElementById('photo-progress-msg');
+        const btn = document.getElementById('photo-run-btn');
+        if (btn) btn.disabled = true;
+
+        try {
+          const totalAfter = state.photoQueue.length + files.length;
+          const maxDim = totalAfter > 10 ? 1500 : 1750;
+          const qual = totalAfter > 10 ? 0.78 : 0.84;
+
+          for (let i = 0; i < files.length; i++) {
+            if (msgEl) msgEl.textContent = `사진 용량 최적화 중... (${i + 1}/${files.length})`;
+            const item = await readFileAsBase64(files[i], maxDim, qual);
+            state.photoQueue.push(item);
+            this.renderPhotoPreviewGrid();
+          }
+          if (msgEl) msgEl.textContent = `✅ 사진 ${state.photoQueue.length}장 준비 완료 (아래 변환 시작을 눌러주세요)`;
+        } catch (err) {
+          showToast('일부 사진을 불러오지 못했습니다.');
+        } finally {
+          input.value = '';
+          if (btn) btn.disabled = false;
         }
       },
 
       async processPhotoQueue() {
-        if (!state.apiKey) {
+        const cleanKey = sanitizeApiKey(state.apiKey);
+        if (!cleanKey) {
           this.closeModal('modal-photo');
           this.openSettingsModal();
           showToast('먼저 설정에서 Gemini API 키를 입력해 주세요.');
           return;
+        }
+        if (cleanKey !== state.apiKey) {
+          state.apiKey = cleanKey;
+          saveLocalState();
         }
         if (!state.photoQueue.length) {
           showToast('변환할 교재 사진을 선택해 주세요.');
@@ -4493,33 +4761,39 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 {"type":"pattern","title":"POWER Pattern","items":[{"pattern":"...","ko":"...","examples":[{"text":"**...** ...","ko":"..."}]}]},
 {"type":"quiz","title":"POWER Practice","items":[{"q":"한국어 문장 (힌트)","ans":"English answer sentence."}]}
 ]} Include only corners present in the photos.`
-          : `Extract this EBS 타노시이 중급 일본어 textbook lesson into clean JSON ONLY (no markdown fences). Write ALL Japanese kanji with bracket furigana like 漢字[かんじ]. Keep vocabulary inside the dialog/reading section's "notes" array (do NOT create a separate 단어 section). Match badge style "${firstBadge}". Schema:
+          : `Extract this EBS 타노시이 중급 일본어 textbook lesson into clean JSON ONLY (no markdown fences). Write ALL Japanese kanji with bracket furigana like 漢字[かんじ] (except inside pronunciation-reading quiz prompts). Place every page's bottom vocabulary box (단어) inside that corner's "notes" array (do NOT create a separate standalone 단어 section). For fill-in-the-blank drills (口に馴染ませる), replace blank lines with {{정답}} using the bottom 정답 key. Match badge style "${firstBadge}". Schema:
 {"badge":"string","title":"日本語[にほんご]タイトル","sub":"한국어 제목","sections":[
 {"type":"stepping","title":"오늘의 징검다리","items":[{"ja":"...","ko":"..."}]},
 {"type":"dialog","title":"오늘의 회화","lines":[{"spk":"...","ja":"...","ko":"..."}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},
-{"type":"grammar","title":"핵심 표현 · 문법","items":[{"expr":"～...","ko":"뜻","desc":"설명","examples":[{"text":"...","ko":"..."}]}]},
-{"type":"kanji","title":"오늘의 한자","kanji":"1글자 대표한자","hun":"훈음","onyomi":"음독","kunyomi":"훈독","items":[{"word":"単語[たんご]","ko":"뜻","examples":[{"text":"...","ko":"..."}]}]},
-{"type":"idiom","title":"いつもの日常[にちじょう]語[ご]","items":[{"expr":"...","ko":"...","examples":[{"spk":"A","text":"...","ko":"..."}]}]},
-{"type":"quiz","title":"연습문제","items":[{"q":"문제/단어","ko":"보조뜻","ans":"정답(일본어 또는 발음 히라가나)"}]}
+{"type":"grammar","title":"핵심 표현 · 문법","items":[{"expr":"～...","ko":"뜻","desc":"설명","examples":[{"spk":"A","text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},
+{"type":"quiz","title":"口[くち]に馴染[なじ]ませる","items":[{"q":"빈칸 자리에 {{정답}}을 넣은 일본어 문장","ko":"한국어 해석"}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},
+{"type":"kanji","title":"오늘의 한자","kanji":"1글자 대표한자","hun":"훈음","onyomi":"음독","kunyomi":"훈독","items":[{"word":"単語[たんご]","ko":"뜻","examples":[{"text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},
+{"type":"idiom","title":"いつもの日常[にちじょう]語[ご]","items":[{"expr":"...","ko":"...","examples":[{"spk":"A","text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},
+{"type":"quiz","title":"다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.","items":[{"word":"漢字","ko":"뜻","ans":"히라가나 발음"}]},
+{"type":"quiz","title":"다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.","items":[{"q":"한국어 문장","ans":"日本語[にほんご] 정답 문장"}]}
 ]} Include only corners present in the photos.`;
 
         try {
+          // Safeguard total base64 size well below Gemini 20MB inline request cap
+          let workingQueue = state.photoQueue.slice();
+          const totalChars = workingQueue.reduce((acc, p) => acc + (p.data ? p.data.length : 0), 0);
+          if (totalChars > 13 * 1024 * 1024) {
+            if (msgEl) msgEl.textContent = '다페이지 사진 추가 압축 중...';
+            workingQueue = await Promise.all(workingQueue.map((p) => recompressPhotoItem(p, 1300, 0.72)));
+          }
+
           const parts = [{ text: prompt }].concat(
-            state.photoQueue.map((p) => ({ inline_data: { mime_type: p.mimeType, data: p.data } }))
+            workingQueue.map((p) => ({
+              inlineData: {
+                mimeType: normalizeImageMime(p.mimeType),
+                data: p.data
+              }
+            }))
           );
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: { responseMimeType: 'application/json', temperature: 0.15 }
-            })
+
+          const parsed = await callGeminiVisionJson(cleanKey, parts, (st) => {
+            if (msgEl) msgEl.textContent = st;
           });
-          if (!resp.ok) throw new Error('Gemini API 오류 (' + resp.status + ')');
-          const data = await resp.json();
-          const rawText = (((data.candidates || [])[0] || {}).content || {}).parts?.[0]?.text || '';
-          const cleaned = rawText.replace(/^```json\s*|^```\s*|```\s*$/g, '').trim();
-          const parsed = JSON.parse(cleaned);
 
           if (state.photoTargetLessonId) {
             const target = list.find((x) => x.id === state.photoTargetLessonId);
