@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261229.23">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261229.25">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1341,7 +1341,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.23</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.25</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1353,11 +1353,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
         <input id="set-api-key" type="password" placeholder="AIza... 또는 AQ.Ab8..." autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--card)] font-mono text-xs">
         <div class="flex items-center justify-between gap-2 pt-0.5">
-          <label class="font-extrabold text-[11px] text-[var(--muted)] shrink-0">⚡ AI 변환 엔진</label>
+          <label class="font-extrabold text-[11px] text-[var(--muted)] shrink-0">⚡ AI 변환 모델</label>
           <select id="set-ai-model-pref" onchange="app.setAiModelPref(this.value)" class="flex-1 px-2.5 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] font-extrabold text-xs">
-            <option value="fast_3">⚡ 초고속 최신 (Gemini 3.8 / 3.6 Flash · 권장)</option>
-            <option value="turbo_lite">🚀 번개 속도 (Gemini 3.5 Flash-Lite)</option>
-            <option value="accurate_38">🧠 정밀 분석 (Gemini 3.8 Flash 표준)</option>
+            <option value="gemini-helium">⚡ Gemini 4 Helium [gemini-helium] (최신 초고속 · 권장)</option>
+            <option value="gemini-3.5-flash-lite">🚀 Gemini 3.5 Flash-Lite [gemini-3.5-flash-lite] (번개 속도)</option>
+            <option value="gemini-3.8-flash">✨ Gemini 3.8 Flash [gemini-3.8-flash] (안정 · 고정밀)</option>
+            <option value="gemini-3.6-flash">⚡ Gemini 3.6 Flash [gemini-3.6-flash] (고속 밸런스)</option>
+            <option value="gemini-4-hydrogen">🔥 Gemini 4 Hydrogen [gemini-4-hydrogen] (고속 멀티모달)</option>
+            <option value="gemini-4-neon">🧠 Gemini 4 Neon [gemini-4-neon] (고성능 정밀)</option>
           </select>
         </div>
         <div id="set-api-test-msg" class="text-[11px] font-bold text-[var(--muted)] leading-relaxed"></div>
@@ -1542,9 +1545,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-[var(--sub)] border border-[var(--line)]">
         <span class="font-extrabold text-[11px] shrink-0">⚡ 변환 모델</span>
         <select id="photo-ai-model-pref" onchange="app.setAiModelPref(this.value)" class="flex-1 px-2 py-1 rounded-lg border border-[var(--line)] bg-[var(--card)] font-extrabold text-xs">
-          <option value="fast_3">⚡ Gemini 3.8 / 3.6 Flash (초고속 · 권장)</option>
-          <option value="turbo_lite">🚀 Gemini 3.5 Flash-Lite (번개 속도)</option>
-          <option value="accurate_38">🧠 Gemini 3.8 Flash (정밀 분석)</option>
+          <option value="gemini-helium">⚡ Gemini 4 Helium (최신 초고속 · 권장)</option>
+          <option value="gemini-3.5-flash-lite">🚀 Gemini 3.5 Flash-Lite (번개 속도)</option>
+          <option value="gemini-3.8-flash">✨ Gemini 3.8 Flash (안정 · 고정밀)</option>
+          <option value="gemini-3.6-flash">⚡ Gemini 3.6 Flash (고속 밸런스)</option>
+          <option value="gemini-4-hydrogen">🔥 Gemini 4 Hydrogen (고속 멀티모달)</option>
+          <option value="gemini-4-neon">🧠 Gemini 4 Neon (고성능 정밀)</option>
         </select>
       </div>
       <label class="tb-btn w-full py-4 border-dashed border-2 border-[var(--acc)] text-[var(--acc)] cursor-pointer flex-col gap-1">
@@ -1577,10 +1583,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        1. Constants, Course Metadata & Starter Reference Lessons
        ========================================================================= */
-    const APP_BUILD = '20261229.23';
+    const APP_BUILD = '20261229.25';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
+
+    const AI_MODEL_CATALOG = {
+      'gemini-helium': { id: 'gemini-helium', name: 'Gemini 4 Helium', thinkingLevel: 'MINIMAL', vertexVer: 'v1' },
+      'gemini-3.5-flash-lite': { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', thinkingLevel: 'MINIMAL', vertexVer: 'v1' },
+      'gemini-3.8-flash': { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', thinkingLevel: 'LOW', vertexVer: 'v1' },
+      'gemini-3.6-flash': { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', thinkingLevel: 'MINIMAL', vertexVer: 'v1' },
+      'gemini-4-hydrogen': { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', thinkingLevel: 'LOW', vertexVer: 'v1' },
+      'gemini-4-neon': { id: 'gemini-4-neon', name: 'Gemini 4 Neon', thinkingLevel: 'LOW', vertexVer: 'v1' }
+    };
+
+    function normalizeAiModelId(raw) {
+      const v = String(raw || '').trim();
+      if (AI_MODEL_CATALOG[v]) return v;
+      if (v === 'turbo_lite') return 'gemini-3.5-flash-lite';
+      if (v === 'accurate_38') return 'gemini-3.8-flash';
+      if (v === 'fast_3') return 'gemini-helium';
+      return 'gemini-helium';
+    }
 
     const COURSES = {
       en: {
@@ -1590,14 +1614,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         titlePrefix: 'POWER',
         titleMain: 'ENGLISH',
         fullTitle: 'POWER ENGLISH',
-        prefixColor: '#1F5E3B',
-        cardBg: '#ECF7E8',
-        cardBgDark: 'rgba(31, 94, 59, 0.22)',
+        prefixColor: '#15803D',
         acc: '#1D4E78',
-        accDark: '#7DD3FC',
         accSoft: 'rgba(29, 78, 120, 0.10)',
-        accSoftDark: 'rgba(125, 211, 252, 0.16)',
         numBg: '#1D4E78',
+        accDark: '#7DD3FC',
+        accSoftDark: 'rgba(125, 211, 252, 0.16)',
         numBgDark: '#2563EB',
         weekdays: [1, 2, 3, 4, 5, 6]
       },
@@ -1608,14 +1630,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         titlePrefix: 'たのしい',
         titleMain: '중급 일본어',
         fullTitle: 'たのしい 중급 일본어',
-        prefixColor: '#B91C1C',
-        cardBg: '#E6F3FB',
-        cardBgDark: 'rgba(30, 64, 175, 0.22)',
+        prefixColor: '#DC2626',
         acc: '#9A3412',
-        accDark: '#FDBA74',
         accSoft: 'rgba(154, 52, 18, 0.10)',
-        accSoftDark: 'rgba(253, 186, 116, 0.16)',
         numBg: '#8C2D12',
+        accDark: '#FDBA74',
+        accSoftDark: 'rgba(253, 186, 116, 0.16)',
         numBgDark: '#C2410C',
         weekdays: [4, 5, 6]
       }
@@ -1938,7 +1958,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         jaFont: "'Noto Sans JP', 'Noto Sans KR', sans-serif"
       },
       apiKey: '',
-      aiModelPref: 'fast_3', // 'fast_3' | 'turbo_lite' | 'accurate_38'
+      aiModelPref: 'gemini-helium',
       _verifiedRoute: null, // Cached { cacheKey, gateway, apiVer, transport, modelId, label }
       fbUrl: '',
       syncState: 'idle',
@@ -2001,11 +2021,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             state.typo = Object.assign({}, state.typo, parsed.typo);
           }
           if (typeof parsed.apiKey === 'string') state.apiKey = sanitizeApiKey(parsed.apiKey);
-          if (typeof parsed.aiModelPref === 'string' && ['fast_3', 'turbo_lite', 'accurate_38'].includes(parsed.aiModelPref)) {
-            state.aiModelPref = parsed.aiModelPref;
+          if (typeof parsed.aiModelPref === 'string') {
+            state.aiModelPref = normalizeAiModelId(parsed.aiModelPref);
           }
           if (parsed.verifiedRoute && typeof parsed.verifiedRoute === 'object') {
-            state._verifiedRoute = parsed.verifiedRoute;
+            const vr = parsed.verifiedRoute;
+            const expectedModel = normalizeAiModelId(state.aiModelPref);
+            if (vr.modelId === expectedModel) {
+              state._verifiedRoute = vr;
+            }
           }
           if (typeof parsed.fbUrl === 'string') state.fbUrl = parsed.fbUrl;
           if (parsed.lessons && typeof parsed.lessons === 'object') {
@@ -3942,26 +3966,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       };
     }
 
-    function getRouteCacheKey(apiKey, modelPref) {
-      return `${apiKey.slice(0, 10)}_${apiKey.length}_${modelPref || 'fast_3'}`;
+    function getRouteCacheKey(apiKey, modelId) {
+      const exactId = normalizeAiModelId(modelId);
+      return `${apiKey.slice(0, 10)}_${apiKey.length}_${exactId}`;
     }
 
-    // Disables or minimizes internal Chain-of-Thought thinking tokens so OCR JSON starts generating immediately
-    function buildFastGenerationConfig(modelId, modelPref, forProbe = false) {
-      const id = String(modelId || '').toLowerCase();
-      const cfg = forProbe ? { maxOutputTokens: 8 } : { responseMimeType: 'application/json' };
-
-      if (id.includes('3.8-flash')) {
-        // Gemini 3.8 Flash supports LOW / MEDIUM / HIGH (MINIMAL is not supported on 3.8)
-        cfg.thinkingConfig = {
-          thinkingLevel: (!forProbe && modelPref === 'accurate_38') ? 'MEDIUM' : 'LOW'
-        };
-      } else if (id.startsWith('gemini-3')) {
-        // Gemini 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 3 Flash Preview all support MINIMAL
-        cfg.thinkingConfig = { thinkingLevel: 'MINIMAL' };
-      } else if (id.includes('2.5-flash')) {
-        // Gemini 2.5 Flash / Flash-Lite: thinkingBudget: 0 turns off thinking completely
-        cfg.thinkingConfig = { thinkingBudget: 0 };
+    // Minimizes internal thinking latency per model specification so OCR JSON starts streaming immediately
+    function buildFastGenerationConfig(modelId, forProbe = false) {
+      const spec = AI_MODEL_CATALOG[normalizeAiModelId(modelId)] || AI_MODEL_CATALOG['gemini-helium'];
+      const cfg = forProbe ? { maxOutputTokens: 16 } : { responseMimeType: 'application/json' };
+      if (spec && spec.thinkingLevel) {
+        cfg.thinkingConfig = { thinkingLevel: spec.thinkingLevel };
       }
       return cfg;
     }
@@ -4045,127 +4060,107 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     }
 
-    function getCandidateRoutesForKey(apiKey, modelPref = 'fast_3') {
+    // Strictly locks 1:1 to the user's selected modelId (never switches silently to another model!)
+    function getCandidateRoutesForKey(apiKey, selectedModelId) {
+      const exactId = normalizeAiModelId(selectedModelId);
+      const spec = AI_MODEL_CATALOG[exactId] || AI_MODEL_CATALOG['gemini-helium'];
       const isAq = /^AQ/i.test(apiKey);
-      let modelSpecs = [];
+      const baseLabel = `${spec.name} [${spec.id}]`;
 
-      if (modelPref === 'turbo_lite') {
-        modelSpecs = [
-          { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite' },
-          { id: 'gemini-3.1-flash-lite-preview', name: 'Gemini 3.1 Flash-Lite' },
-          { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash' },
-          { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash' },
-          { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash' },
-          { id: 'gemini-2.5-flash-lite', name: 'Gemini 2.5 Flash-Lite' }
-        ];
-      } else if (modelPref === 'accurate_38') {
-        modelSpecs = [
-          { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash' },
-          { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash' },
-          { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash' },
-          { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash' }
-        ];
-      } else {
-        // Default 'fast_3': Latest Gemini 3.8 / 3.6 / 3 Flash with minimal/low thinking!
-        modelSpecs = [
-          { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash' },
-          { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash' },
-          { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash' },
-          { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite' },
-          { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash' }
+      if (isAq) {
+        return [
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: spec.id, rank: 0, label: `${baseLabel} · AI Studio` },
+          { gateway: 'vertex', apiVer: spec.vertexVer || 'v1', transport: 'header', modelId: spec.id, rank: 1, label: `${baseLabel} · Vertex Express` },
+          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: spec.id, rank: 2, label: `${baseLabel} · AI Studio` },
+          { gateway: 'vertex', apiVer: 'v1beta1', transport: 'header', modelId: spec.id, rank: 3, label: `${baseLabel} · Vertex Beta` }
         ];
       }
-
-      const routes = [];
-      modelSpecs.forEach((m, idx) => {
-        const vertexVer = m.id.includes('preview') ? 'v1beta1' : 'v1';
-        if (isAq) {
-          // Put AI Studio & Vertex Express side-by-side so parallel probing races both simultaneously!
-          routes.push({ gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: m.id, rank: idx * 2, label: `${m.name} (AI Studio)` });
-          routes.push({ gateway: 'vertex', apiVer: vertexVer, transport: 'header', modelId: m.id, rank: idx * 2 + 1, label: `${m.name} (Vertex Express)` });
-        } else {
-          routes.push({ gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: m.id, rank: idx * 2, label: m.name });
-          if (idx < 2) {
-            routes.push({ gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: m.id, rank: idx * 2 + 1, label: m.name });
-          }
-        }
-      });
-      return routes;
+      return [
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: spec.id, rank: 0, label: baseLabel },
+        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: spec.id, rank: 1, label: baseLabel },
+        { gateway: 'vertex', apiVer: spec.vertexVer || 'v1', transport: 'header', modelId: spec.id, rank: 2, label: `${baseLabel} · Vertex` }
+      ];
     }
 
-    function buildHelpfulAuthError(apiKey, errorsSeen) {
+    function buildHelpfulAuthError(apiKey, selectedModelId, errorsSeen) {
       const joined = errorsSeen.join(' | ');
       const isAq = /^AQ/i.test(apiKey);
+      const exactId = normalizeAiModelId(selectedModelId);
+      const spec = AI_MODEL_CATALOG[exactId] || { name: exactId, id: exactId };
+
       if (/User location is not supported/i.test(joined)) {
         return '현재 접속 지역(VPN 등)에서는 Gemini API가 지원되지 않습니다.';
       }
-      if (/RESOURCE_EXHAUSTED|quota|429/i.test(joined) && !/401|400|403|INVALID|UNAUTHENTICATED/i.test(joined)) {
-        return 'API 호출 한도(Quota)가 초과되었습니다. 변환 모델을 [🚀 Gemini 3.5 Flash-Lite]로 바꾸거나 잠시 후 다시 시도해 주세요.';
+      if (/NOT_FOUND|404|not found|not supported for generateContent/i.test(joined)) {
+        return `선택하신 모델(${spec.name} · ${spec.id})이 현재 API 키 엔드포인트에서 지원되지 않습니다. 다른 변환 모델(예: Gemini 4 Helium 또는 Gemini 3.5 Flash-Lite)을 선택해 주세요.`;
+      }
+      if (/RESOURCE_EXHAUSTED|quota|429|billing/i.test(joined) && !/401|400|INVALID|UNAUTHENTICATED/i.test(joined)) {
+        return `선택하신 모델(${spec.name} · ${spec.id})의 호출 한도 초과 또는 유료 결제 전용 모델입니다. [Gemini 4 Helium] 또는 [Gemini 3.5 Flash-Lite]로 변경해 보세요.`;
       }
       if (isAq && /ACCESS_TOKEN_TYPE_UNSUPPORTED|API_KEY_SERVICE_BLOCKED|UNAUTHENTICATED|API key not valid|API_KEY_INVALID/i.test(joined)) {
-        return 'AQ 인증키 인증이 거부되었습니다. ① 키 전체(약 50자 이상)가 빠짐없이 복사되었는지 확인하시고, ② Google Cloud Console > 사용자 인증 정보에서 해당 AQ 키의 [API 제한사항]이 "Gemini API"로 묶여 있다면 "제한 없음" 또는 "Generative Language API / Vertex AI API"로 변경 후 1분 뒤 다시 시도해 주세요.';
+        return 'AQ 인증키 인증이 거부되었습니다. ① 키 전체가 빠짐없이 복사되었는지 확인하시고, ② Google Cloud Console에서 해당 AQ 키의 [API 제한사항]을 "제한 없음" 또는 "Generative Language API / Vertex AI API"로 설정해 주세요.';
       }
-      return 'API 키 인증에 실패했습니다 (' + (errorsSeen[0] || '연결 확인 필요') + '). ⚙️ 설정에서 [🔌 키 연결 확인]으로 키를 점검해 주세요.';
+      return `${spec.name} [${spec.id}] 연결 실패 (${errorsSeen[0] || '인증 확인 필요'}). 다른 모델을 선택하거나 ⚙️ 설정에서 [🔌 키 연결 확인]을 눌러 점검해 주세요.`;
     }
 
-    // Parallel batch probe with persistent localStorage caching (< 0.7s first time, 0.0s thereafter!)
+    // Parallel probe strictly for the user's selected model with localStorage caching
     async function resolveWorkingGeminiRoute(apiKey, onStatus, forceRefresh = false) {
       const fmtCheck = validateApiKeyFormat(apiKey);
       if (!fmtCheck.ok) throw new Error(fmtCheck.msg);
 
-      const pref = state.aiModelPref || 'fast_3';
-      const cacheKey = getRouteCacheKey(apiKey, pref);
-      if (!forceRefresh && state._verifiedRoute && state._verifiedRoute.cacheKey === cacheKey) {
+      const exactId = normalizeAiModelId(state.aiModelPref);
+      const spec = AI_MODEL_CATALOG[exactId] || AI_MODEL_CATALOG['gemini-helium'];
+      const cacheKey = getRouteCacheKey(apiKey, exactId);
+
+      if (
+        !forceRefresh &&
+        state._verifiedRoute &&
+        state._verifiedRoute.cacheKey === cacheKey &&
+        state._verifiedRoute.modelId === exactId
+      ) {
         return state._verifiedRoute;
       }
 
-      const candidates = getCandidateRoutesForKey(apiKey, pref);
-      const errorsSeen = [];
-      const BATCH_SIZE = 4;
-
-      for (let offset = 0; offset < candidates.length; offset += BATCH_SIZE) {
-        const batch = candidates.slice(offset, offset + BATCH_SIZE);
-        if (typeof onStatus === 'function') {
-          onStatus(`⚡ 초고속 모델 연결 확인 중... (${batch[0].label})`);
-        }
-
-        const batchResults = await Promise.all(batch.map(async (route) => {
-          const probeBody = {
-            contents: [{ role: 'user', parts: [{ text: '1' }] }],
-            generationConfig: buildFastGenerationConfig(route.modelId, pref, true)
-          };
-          let res = await invokeGeminiRoute(route, apiKey, probeBody, 6500);
-          // Fallback if endpoint does not recognize thinkingConfig on probe
-          if (!res.ok && res.status === 400 && /thinking/i.test(safeStr(res.data && res.data.error && res.data.error.message))) {
-            res = await invokeGeminiRoute(route, apiKey, {
-              contents: [{ role: 'user', parts: [{ text: '1' }] }],
-              generationConfig: { maxOutputTokens: 8 }
-            }, 6500);
-          }
-          return { route, res };
-        }));
-
-        // Pick the highest-priority (lowest rank) route that succeeded in this parallel batch
-        const winner = batchResults
-          .filter((x) => x.res.ok && x.res.data)
-          .sort((a, b) => a.route.rank - b.route.rank)[0];
-
-        if (winner) {
-          const verified = Object.assign({ cacheKey }, winner.route);
-          state._verifiedRoute = verified;
-          saveLocalState();
-          return verified;
-        }
-
-        batchResults.forEach(({ res }) => {
-          const msg = safeStr(res.data && res.data.error && res.data.error.message);
-          const statusStr = safeStr(res.data && res.data.error && res.data.error.status);
-          const summary = [res.status ? `HTTP ${res.status}` : res.netErr, statusStr, msg].filter(Boolean).join(' ');
-          if (summary) errorsSeen.push(summary);
-        });
+      const candidates = getCandidateRoutesForKey(apiKey, exactId);
+      if (typeof onStatus === 'function') {
+        onStatus(`⚡ 선택한 모델 연결 확인 중... (${spec.name} [${spec.id}])`);
       }
 
-      throw new Error(buildHelpfulAuthError(apiKey, errorsSeen));
+      const batchResults = await Promise.all(candidates.map(async (route) => {
+        const probeBody = {
+          contents: [{ role: 'user', parts: [{ text: '1' }] }],
+          generationConfig: buildFastGenerationConfig(route.modelId, true)
+        };
+        let res = await invokeGeminiRoute(route, apiKey, probeBody, 7000);
+        if (!res.ok && res.status === 400 && /thinking/i.test(safeStr(res.data && res.data.error && res.data.error.message))) {
+          res = await invokeGeminiRoute(route, apiKey, {
+            contents: [{ role: 'user', parts: [{ text: '1' }] }],
+            generationConfig: { maxOutputTokens: 16 }
+          }, 7000);
+        }
+        return { route, res };
+      }));
+
+      const winner = batchResults
+        .filter((x) => x.res.ok && x.res.data)
+        .sort((a, b) => a.route.rank - b.route.rank)[0];
+
+      if (winner) {
+        const verified = Object.assign({ cacheKey }, winner.route);
+        state._verifiedRoute = verified;
+        saveLocalState();
+        return verified;
+      }
+
+      const errorsSeen = [];
+      batchResults.forEach(({ res }) => {
+        const msg = safeStr(res.data && res.data.error && res.data.error.message);
+        const statusStr = safeStr(res.data && res.data.error && res.data.error.status);
+        const summary = [res.status ? `HTTP ${res.status}` : res.netErr, statusStr, msg].filter(Boolean).join(' ');
+        if (summary) errorsSeen.push(summary);
+      });
+
+      throw new Error(buildHelpfulAuthError(apiKey, exactId, errorsSeen));
     }
 
     function extractTextFromGeminiData(data, trimOut = true) {
@@ -4182,7 +4177,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     async function callGeminiVisionJson(apiKey, parts, onStatus) {
-      const pref = state.aiModelPref || 'fast_3';
       let route = await resolveWorkingGeminiRoute(apiKey, onStatus, false);
       const startedAt = Date.now();
       let latestChars = 0;
@@ -4191,7 +4185,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (typeof onStatus !== 'function') return;
         const sec = ((Date.now() - startedAt) / 1000).toFixed(1);
         const charInfo = latestChars > 0 ? ` · ${latestChars.toLocaleString()}자 생성 중` : '';
-        onStatus(`⚡ ${targetRoute.label} 고속 변환 중... (${sec}초${charInfo})`);
+        onStatus(`⚡ ${targetRoute.label} 변환 중... (${sec}초${charInfo})`);
       };
 
       const timerId = setInterval(() => updateTimerMsg(route), 250);
@@ -4199,9 +4193,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const attemptGenerate = async (targetRoute) => {
         latestChars = 0;
         updateTimerMsg(targetRoute);
-        const genCfg = buildFastGenerationConfig(targetRoute.modelId, pref, false);
+        const genCfg = buildFastGenerationConfig(targetRoute.modelId, false);
 
-        // 1) Try real-time SSE streaming first for lowest time-to-first-byte & live progress
         const streamRes = await invokeGeminiRouteStream(targetRoute, apiKey, {
           contents: [{ role: 'user', parts }],
           generationConfig: genCfg
@@ -4214,7 +4207,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           return { ok: true, status: 200, textOut: streamRes.textOut, data: null };
         }
 
-        // 2) Fallback to standard generateContent (and strip unsupported config fields if HTTP 400)
         let res = await invokeGeminiRoute(targetRoute, apiKey, {
           contents: [{ role: 'user', parts }],
           generationConfig: genCfg
@@ -4241,7 +4233,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       try {
         let res = await attemptGenerate(route);
 
-        // If cached route expired or hit rate limit (429), re-probe in parallel and retry once
         if (!res.ok && [401, 403, 404, 429, 500, 503].includes(res.status)) {
           state._verifiedRoute = null;
           route = await resolveWorkingGeminiRoute(apiKey, onStatus, true);
@@ -4260,148 +4251,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       } finally {
         clearInterval(timerId);
       }
-    }
-
-    function getCandidateRoutesForKey(apiKey) {
-      const isAq = /^AQ/i.test(apiKey);
-      if (isAq) {
-        // AQ. keys can be either Google AI Studio Auth Keys OR Vertex AI / Agent Platform Express Keys!
-        // Prioritize header auth (`x-goog-api-key`) across both gateways, then query param fallbacks.
-        return [
-          { gateway: 'vertex', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash', label: 'Vertex AI Express · gemini-2.5-flash' },
-          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
-          { gateway: 'vertex', apiVer: 'v1', transport: 'query', modelId: 'gemini-2.5-flash', label: 'Vertex AI Express · gemini-2.5-flash' },
-          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
-          { gateway: 'vertex', apiVer: 'v1beta1', transport: 'header', modelId: 'gemini-3-flash-preview', label: 'Vertex AI Express · gemini-3-flash' },
-          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3-flash-preview', label: 'AI Studio · gemini-3-flash' },
-          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.6-flash', label: 'AI Studio · gemini-3.6-flash' },
-          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.5-flash', label: 'AI Studio · gemini-3.5-flash' },
-          { gateway: 'vertex', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash-lite', label: 'Vertex AI Express · gemini-2.5-flash-lite' },
-          { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash-lite', label: 'AI Studio · gemini-2.5-flash-lite' },
-          { gateway: 'aistudio', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash', label: 'AI Studio v1 · gemini-2.5-flash' }
-        ];
-      }
-      // Standard AIza... keys (primarily Google AI Studio, with Vertex fallback just in case)
-      return [
-        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
-        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: 'gemini-2.5-flash', label: 'AI Studio · gemini-2.5-flash' },
-        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3-flash-preview', label: 'AI Studio · gemini-3-flash' },
-        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.6-flash', label: 'AI Studio · gemini-3.6-flash' },
-        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-3.5-flash', label: 'AI Studio · gemini-3.5-flash' },
-        { gateway: 'aistudio', apiVer: 'v1beta', transport: 'header', modelId: 'gemini-2.5-flash-lite', label: 'AI Studio · gemini-2.5-flash-lite' },
-        { gateway: 'vertex', apiVer: 'v1', transport: 'header', modelId: 'gemini-2.5-flash', label: 'Vertex AI Express · gemini-2.5-flash' }
-      ];
-    }
-
-    function buildHelpfulAuthError(apiKey, errorsSeen) {
-      const joined = errorsSeen.join(' | ');
-      const isAq = /^AQ/i.test(apiKey);
-      if (/User location is not supported/i.test(joined)) {
-        return '현재 접속 지역(VPN 등)에서는 Gemini API가 지원되지 않습니다.';
-      }
-      if (/RESOURCE_EXHAUSTED|quota|429/i.test(joined) && !/401|400|403|INVALID|UNAUTHENTICATED/i.test(joined)) {
-        return 'API 호출 한도(Quota)가 초과되었습니다. 잠시 후 다시 시도하거나 결제/무료 한도를 확인해 주세요.';
-      }
-      if (isAq && /ACCESS_TOKEN_TYPE_UNSUPPORTED|API_KEY_SERVICE_BLOCKED|UNAUTHENTICATED|API key not valid|API_KEY_INVALID/i.test(joined)) {
-        return 'AQ 인증키 인증이 거부되었습니다. ① 키 전체(약 50자 이상)가 빠짐없이 복사되었는지 확인하시고, ② Google Cloud Console > 사용자 인증 정보에서 해당 AQ 키의 [API 제한사항]이 "Gemini API"로 묶여 있다면 "제한 없음" 또는 "Generative Language API / Vertex AI API"로 변경 후 1분 뒤 다시 시도해 주세요.';
-      }
-      return 'API 키 인증에 실패했습니다 (' + (errorsSeen[0] || '연결 확인 필요') + '). ⚙️ 설정에서 [🔌 키 연결 확인]으로 키를 점검해 주세요.';
-    }
-
-    // Fast 60-byte probe so we never upload 6MB of textbook images to the wrong gateway/model
-    async function resolveWorkingGeminiRoute(apiKey, onStatus, forceRefresh = false) {
-      const fmtCheck = validateApiKeyFormat(apiKey);
-      if (!fmtCheck.ok) throw new Error(fmtCheck.msg);
-
-      if (!forceRefresh && state._verifiedRoute && state._verifiedRoute.apiKey === apiKey) {
-        return state._verifiedRoute;
-      }
-
-      const candidates = getCandidateRoutesForKey(apiKey);
-      const probeBody = {
-        contents: [{ role: 'user', parts: [{ text: '1' }] }],
-        generationConfig: { maxOutputTokens: 4 }
-      };
-
-      const errorsSeen = [];
-      for (let i = 0; i < candidates.length; i++) {
-        const route = candidates[i];
-        if (typeof onStatus === 'function') {
-          onStatus(`API 인증 경로 확인 중... (${route.label})`);
-        }
-        const res = await invokeGeminiRoute(route, apiKey, probeBody);
-        if (res.ok && res.data) {
-          const verified = Object.assign({ apiKey }, route);
-          state._verifiedRoute = verified;
-          return verified;
-        }
-        const msg = safeStr(res.data && res.data.error && res.data.error.message);
-        const statusStr = safeStr(res.data && res.data.error && res.data.error.status);
-        const detailStr = JSON.stringify((res.data && res.data.error && res.data.error.details) || '');
-        const summary = [res.status ? `HTTP ${res.status}` : res.netErr, statusStr, msg, detailStr].filter(Boolean).join(' ');
-        if (summary) errorsSeen.push(summary);
-      }
-
-      throw new Error(buildHelpfulAuthError(apiKey, errorsSeen));
-    }
-
-    function extractTextFromGeminiData(data) {
-      const cand = ((data && data.candidates) || [])[0] || {};
-      const cParts = (cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
-      let textOut = cParts
-        .filter((pt) => pt && !pt.thought && typeof pt.text === 'string')
-        .map((pt) => pt.text)
-        .join('\n')
-        .trim();
-      if (!textOut) {
-        textOut = cParts.map((pt) => (pt && pt.text) || '').join('\n').trim();
-      }
-      return textOut;
-    }
-
-    async function callGeminiVisionJson(apiKey, parts, onStatus) {
-      let route = await resolveWorkingGeminiRoute(apiKey, onStatus, false);
-
-      const attemptGenerate = async (targetRoute) => {
-        if (typeof onStatus === 'function') {
-          onStatus(`교재 사진 AI 변환 중... (${targetRoute.label})`);
-        }
-        let res = await invokeGeminiRoute(targetRoute, apiKey, {
-          contents: [{ role: 'user', parts }],
-          generationConfig: { responseMimeType: 'application/json' }
-        });
-
-        if (!res.ok && res.status === 400) {
-          const msg = safeStr(res.data && res.data.error && res.data.error.message);
-          if (/generationConfig|responseMimeType|response_mime_type|Unknown name/i.test(msg)) {
-            res = await invokeGeminiRoute(targetRoute, apiKey, {
-              contents: [{ role: 'user', parts }]
-            });
-          }
-        }
-        return res;
-      };
-
-      let res = await attemptGenerate(route);
-
-      // If cached route expired or hit quota, re-probe once and retry
-      if (!res.ok && [401, 403, 404, 429, 500, 503].includes(res.status)) {
-        state._verifiedRoute = null;
-        route = await resolveWorkingGeminiRoute(apiKey, onStatus, true);
-        res = await attemptGenerate(route);
-      }
-
-      if (res.ok && res.data) {
-        const textOut = extractTextFromGeminiData(res.data);
-        if (textOut) return extractJsonFromModelText(textOut);
-        throw new Error('AI 응답에서 교재 데이터를 추출하지 못했습니다. 사진이 흐리지 않은지 확인해 주세요.');
-      }
-
-      const errDetail = safeStr(res.data && res.data.error && res.data.error.message);
-      if (/payload size exceeds|Request Entity Too Large/i.test(errDetail) || res.status === 413) {
-        throw new Error('사진 전체 용량이 너무 큽니다. 사진을 4~5장씩 나누어 추가해 주세요.');
-      }
-      throw new Error(errDetail || `HTTP ${res.status || '연결 오류'}`);
     }
 
     /* =========================================================================
@@ -4882,16 +4731,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       // Settings, API Key Test, Backup & Sync Modals
       setAiModelPref(val) {
-        if (!['fast_3', 'turbo_lite', 'accurate_38'].includes(val)) return;
-        if (state.aiModelPref !== val) {
-          state.aiModelPref = val;
-          state._verifiedRoute = null;
-          saveLocalState();
-        }
+        const exactId = normalizeAiModelId(val);
+        const spec = AI_MODEL_CATALOG[exactId];
+        if (!spec) return;
+        state.aiModelPref = exactId;
+        state._verifiedRoute = null;
+        saveLocalState();
+
         const sSel = document.getElementById('set-ai-model-pref');
         const pSel = document.getElementById('photo-ai-model-pref');
-        if (sSel) sSel.value = val;
-        if (pSel) pSel.value = val;
+        if (sSel) sSel.value = exactId;
+        if (pSel) pSel.value = exactId;
+
+        const setMsg = document.getElementById('set-api-test-msg');
+        if (setMsg) {
+          setMsg.textContent = `⚡ 선택된 모델: ${spec.name} [${spec.id}] ([🔌 키 연결 확인]으로 즉시 검증 가능)`;
+        }
+        const photoMsg = document.getElementById('photo-progress-msg');
+        if (photoMsg) {
+          photoMsg.textContent = state.photoQueue.length
+            ? `✅ 사진 ${state.photoQueue.length}장 준비됨 · 변환 모델: ${spec.name} [${spec.id}]`
+            : `⚡ 선택된 변환 모델: ${spec.name} [${spec.id}]`;
+        }
       },
 
       openSettingsModal() {
@@ -4900,20 +4761,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           inp.value = state.apiKey || '';
           inp.type = 'password';
         }
+        const exactId = normalizeAiModelId(state.aiModelPref);
+        state.aiModelPref = exactId;
+        const spec = AI_MODEL_CATALOG[exactId];
         const mSel = document.getElementById('set-ai-model-pref');
-        if (mSel) mSel.value = state.aiModelPref || 'fast_3';
+        if (mSel) mSel.value = exactId;
         const visBtn = document.getElementById('btn-toggle-key-vis');
         if (visBtn) visBtn.textContent = '키 보기';
         const msgEl = document.getElementById('set-api-test-msg');
         if (msgEl) {
-          const expectedKey = state.apiKey ? getRouteCacheKey(state.apiKey, state.aiModelPref) : '';
-          if (state._verifiedRoute && state._verifiedRoute.cacheKey === expectedKey && state.apiKey) {
-            msgEl.textContent = `🟢 초고속 연결 캐시됨 (${state._verifiedRoute.label})`;
+          const expectedKey = state.apiKey ? getRouteCacheKey(state.apiKey, exactId) : '';
+          if (state._verifiedRoute && state._verifiedRoute.cacheKey === expectedKey && state._verifiedRoute.modelId === exactId && state.apiKey) {
+            msgEl.textContent = `🟢 연결 캐시됨: ${state._verifiedRoute.label}`;
           } else if (state.apiKey) {
             const kType = /^AQ/i.test(state.apiKey) ? 'AQ 인증키' : 'API 키';
-            msgEl.textContent = `저장된 ${kType} (${state.apiKey.slice(0, 6)}... · 길이 ${state.apiKey.length}자)`;
+            msgEl.textContent = `저장된 ${kType} (${state.apiKey.slice(0, 6)}...) · 선택 모델: ${spec.name} [${spec.id}]`;
           } else {
-            msgEl.textContent = 'Gemini 3.8 / 3.6 Flash 초고속 모드 · AIza 및 AQ 인증키 모두 지원합니다.';
+            msgEl.textContent = `선택 모델: ${spec.name} [${spec.id}] · AIza 및 AQ 인증키 모두 지원`;
           }
         }
         document.getElementById('modal-settings').classList.remove('hidden');
@@ -5098,10 +4962,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         state.photoQueue = [];
         const tEl = document.getElementById('photo-modal-title');
         if (tEl) tEl.textContent = appendLessonId ? '📸 현재 회차에 교재 사진 추가/보강' : `📸 ${COURSES[state.courseId].fullTitle} 사진으로 회차 추가`;
+        const exactId = normalizeAiModelId(state.aiModelPref);
+        state.aiModelPref = exactId;
+        const spec = AI_MODEL_CATALOG[exactId];
         const pSel = document.getElementById('photo-ai-model-pref');
-        if (pSel) pSel.value = state.aiModelPref || 'fast_3';
+        if (pSel) pSel.value = exactId;
         document.getElementById('photo-preview-grid').innerHTML = '';
-        document.getElementById('photo-progress-msg').textContent = '';
+        document.getElementById('photo-progress-msg').textContent = `⚡ 선택된 변환 모델: ${spec.name} [${spec.id}]`;
         const fInp = document.getElementById('photo-file-inp');
         if (fInp) fInp.value = '';
         document.getElementById('modal-photo').classList.remove('hidden');
