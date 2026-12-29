@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261229.17">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261229.20">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -789,14 +789,39 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     html.dark {
-      --bg: #14171A;
-      --card: #1E2328;
-      --sub: #282E34;
-      --ink: #ECEFF1;
-      --muted: #9AA3AB;
-      --line: #343C44;
+      --bg: #121518;
+      --card: #1C2127;
+      --sub: #262C34;
+      --ink: #F8FAFC;
+      --muted: #C4CDD6;
+      --line: #38424D;
       --acc: #34D399;
-      --acc-soft: rgba(52, 211, 153, 0.16);
+      --acc-soft: rgba(52, 211, 153, 0.18);
+      color-scheme: dark;
+    }
+
+    .course-theme-en {
+      --course-acc: #1D4E78;
+      --course-acc-soft: rgba(29, 78, 120, 0.10);
+      --course-num-bg: #1D4E78;
+    }
+    .course-theme-ja {
+      --course-acc: #9A3412;
+      --course-acc-soft: rgba(154, 52, 18, 0.10);
+      --course-num-bg: #8C2D12;
+    }
+    html.dark .course-theme-en {
+      --course-acc: #7DD3FC;
+      --course-acc-soft: rgba(125, 211, 252, 0.16);
+      --course-num-bg: #2563EB;
+    }
+    html.dark .course-theme-ja {
+      --course-acc: #FDBA74;
+      --course-acc-soft: rgba(253, 186, 116, 0.16);
+      --course-num-bg: #C2410C;
+    }
+    .course-acc-text {
+      color: var(--course-acc, var(--acc)) !important;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -812,6 +837,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     .en-text { font-family: var(--font-en); }
     .jp-text { font-family: var(--font-ja); }
+
+    input, select, textarea { color: var(--ink); }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.78; }
+    html.dark select option { background: #1C2127; color: #F8FAFC; }
+    html.dark .ko-line { color: #CBD5E1; }
+    html.dark rt { color: #CBD5E1; }
+    html.dark .drill-em {
+      color: var(--course-acc, var(--acc));
+      background: var(--course-acc-soft, rgba(253, 186, 116, 0.15));
+      padding: 0.03em 0.22em;
+      border-radius: 5px;
+      text-decoration-color: var(--course-acc, var(--acc));
+    }
+    html.dark .drill-em rt { color: var(--course-acc, var(--acc)); }
+    html.dark .modal-box { border-color: #4B5563; }
+    html.dark #toast-box { background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; }
+    html.dark .text-red-600,
+    html.dark .text-red-500 { color: #FCA5A5 !important; }
+    #confirm-ok-btn { background: #DC2626 !important; color: #FFFFFF !important; }
 
     /* Base UI Components */
     .tb-card {
@@ -882,6 +926,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
+    }
+    html.dark .sec-head {
+      background: rgba(255, 255, 255, 0.03);
     }
     .sec-num {
       display: inline-flex;
@@ -985,7 +1032,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       border-radius: 999px;
       border: 1.5px solid var(--course-acc, var(--acc));
       color: var(--course-acc, var(--acc));
-      background: var(--card);
+      background: var(--course-acc-soft, var(--card));
       font-size: 0.78em;
       font-weight: 800;
       line-height: 1.35;
@@ -1041,7 +1088,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       font-family: 'Noto Serif JP', var(--font-ja);
       font-size: 2.55rem;
       font-weight: 700;
-      color: var(--course-acc, #7C2D12);
+      color: var(--course-acc, var(--acc));
       flex-shrink: 0;
     }
 
@@ -1081,7 +1128,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     .quiz-blank * { opacity: 0; transition: opacity 0.14s ease; }
     .quiz-blank.is-open {
-      background: var(--acc-soft);
+      background: var(--course-acc-soft, var(--acc-soft));
       border-style: solid;
       color: var(--course-acc, var(--acc));
     }
@@ -1239,32 +1286,32 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       cursor: crosshair;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0px}.z-40{z-index:40}.z-\[90\]{z-index:90}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.ml-auto{margin-left:auto}.mt-2{margin-top:0.5rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-6{height:1.5rem}.max-h-48{max-height:12rem}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-2{width:0.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-4xl{max-width:56rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.bg-gray-400{--tw-bg-opacity:1;background-color:rgb(156 163 175 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[1\.38rem\]{font-size:1.38rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ink\)\]{color:var(--ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[var\(--acc\)\]{accent-color:var(--acc)}.opacity-75{opacity:0.75}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-\[var\(--acc\)\]:hover{border-color:var(--acc)}.hover\:bg-\[var\(--sub\)\]:hover{background-color:var(--sub)}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-4{padding:1rem}.sm\:text-\[1\.5rem\]{font-size:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0px}.z-40{z-index:40}.z-\[90\]{z-index:90}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.ml-auto{margin-left:auto}.mt-2{margin-top:0.5rem}.ml-1{margin-left:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.max-h-48{max-height:12rem}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-2{width:0.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-4xl{max-width:56rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--acc\)\]{border-color:var(--acc)}.border-\[var\(--line\)\]{border-color:var(--line)}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--sub\)\]{background-color:var(--sub)}.bg-gray-400{--tw-bg-opacity:1;background-color:rgb(156 163 175 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[1\.38rem\]{font-size:1.38rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.text-\[var\(--acc\)\]{color:var(--acc)}.text-\[var\(--ink\)\]{color:var(--ink)}.text-\[var\(--muted\)\]{color:var(--muted)}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[var\(--acc\)\]{accent-color:var(--acc)}.opacity-75{opacity:0.75}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.hover\:bg-\[var\(--sub\)\]:hover{background-color:var(--sub)}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:text-\[1\.5rem\]{font-size:1.5rem}}</style></head>
 <body class="min-h-screen flex flex-col">
   <!-- Top Sticky Header -->
   <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur border-b border-[var(--line)]">
     <div class="max-w-4xl mx-auto px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
       <!-- Navigation Tabs -->
       <nav class="flex items-center gap-1 flex-wrap">
-        <button type="button" id="tab-home" onclick="app.setTab('home')" class="tb-btn px-2.5 py-1.5 text-xs" style="">🏠 홈</button>
-        <button type="button" id="tab-en" onclick="app.openCourse('en')" class="tb-btn px-2.5 py-1.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">영어</button>
+        <button type="button" id="tab-home" onclick="app.setTab('home')" class="tb-btn px-2.5 py-1.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">🏠 홈</button>
+        <button type="button" id="tab-en" onclick="app.openCourse('en')" class="tb-btn px-2.5 py-1.5 text-xs">영어</button>
         <button type="button" id="tab-ja" onclick="app.openCourse('ja')" class="tb-btn px-2.5 py-1.5 text-xs">일본어</button>
         <button type="button" id="tab-vocab" onclick="app.setTab('vocab')" class="tb-btn px-2.5 py-1.5 text-xs">단어장</button>
         <button type="button" id="tab-dict" onclick="app.setTab('dict')" class="tb-btn px-2.5 py-1.5 text-xs">사전</button>
       </nav>
 
-      <!-- Font Size, Sync, Refresh & Settings Controls -->
+      <!-- Font Size, Theme, Sync + Refresh & Settings Controls -->
       <div class="flex items-center gap-1">
         <div class="inline-flex items-center rounded-xl border border-[var(--line)] bg-[var(--card)] overflow-hidden">
           <button type="button" onclick="app.changeFontSize(-1)" class="px-2 py-1 text-xs font-extrabold hover:bg-[var(--sub)]" title="글자 작게">A-</button>
           <button type="button" id="btn-font-num" onclick="app.openTypoModal()" class="px-2 py-1 text-xs font-mono font-extrabold border-x border-[var(--line)] hover:bg-[var(--sub)]" title="언어별 글꼴·행간·자간 설정">16</button>
           <button type="button" onclick="app.changeFontSize(1)" class="px-2 py-1 text-xs font-extrabold hover:bg-[var(--sub)]" title="글자 크게">A+</button>
         </div>
-        <button type="button" onclick="app.openSyncModal()" class="tb-btn px-2.5 py-1.5 text-xs" title="3기기 실시간 동기화">
+        <button type="button" id="btn-theme-toggle" onclick="app.toggleTheme()" class="tb-btn w-8 h-8 text-xs" title="다크 모드로 전환" aria-label="라이트/다크 음영 모드 전환">🌙</button>
+        <button type="button" onclick="app.openSyncModal()" class="tb-btn h-8 px-2.5 text-xs" title="3기기 실시간 동기화">
           <span id="sync-dot" class="inline-block w-2 h-2 rounded-full bg-gray-400"></span>
           <span class="hidden sm:inline">동기화</span>
         </button>
-        <button type="button" id="btn-theme-toggle" onclick="app.toggleTheme()" class="tb-btn w-8 h-8 text-xs" title="다크 모드로 전환" aria-label="라이트/다크 음영 모드 전환">🌙</button>
         <button type="button" onclick="app.manualRefresh()" class="tb-btn w-8 h-8 text-xs" title="새로고침 및 동기화">↻</button>
         <button type="button" onclick="app.openSettingsModal()" class="tb-btn w-8 h-8 text-xs" title="설정">⚙️</button>
       </div>
@@ -1301,7 +1348,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <main id="main-view" class="flex-1 max-w-4xl w-full mx-auto px-3 py-4"></main>
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs font-extrabold shadow-lg hidden">index.html 다운로드를 시작합니다.</div>
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs font-extrabold shadow-lg"></div>
 
   <!-- Word Lookup Modal -->
   <div id="modal-word" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-word')">
@@ -1309,12 +1356,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- Settings Modal -->
-  <div id="modal-settings" class="modal-mask" onclick="if(event.target===this)app.closeModal('modal-settings')">
+  <div id="modal-settings" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-settings')">
     <div class="modal-box space-y-3.5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.17</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261229.20</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1527,7 +1574,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        1. Constants, Course Metadata & Starter Reference Lessons
        ========================================================================= */
-    const APP_BUILD = '20261229.17';
+    const APP_BUILD = '20261229.20';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
@@ -1544,6 +1591,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         cardBg: '#ECF7E8',
         cardBgDark: 'rgba(31, 94, 59, 0.22)',
         acc: '#1D4E78',
+        accDark: '#7DD3FC',
+        accSoft: 'rgba(29, 78, 120, 0.10)',
+        accSoftDark: 'rgba(125, 211, 252, 0.16)',
+        numBg: '#1D4E78',
+        numBgDark: '#2563EB',
         weekdays: [1, 2, 3, 4, 5, 6] // Mon ~ Sat
       },
       ja: {
@@ -1556,10 +1608,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         prefixColor: '#B91C1C',
         cardBg: '#E6F3FB',
         cardBgDark: 'rgba(30, 64, 175, 0.22)',
-        acc: '#7C2D12',
+        acc: '#9A3412',
+        accDark: '#FDBA74',
+        accSoft: 'rgba(154, 52, 18, 0.10)',
+        accSoftDark: 'rgba(253, 186, 116, 0.16)',
+        numBg: '#8C2D12',
+        numBgDark: '#C2410C',
         weekdays: [4, 5, 6] // Thu ~ Sat
       }
     };
+
+    function getCourseThemeStyle(cid) {
+      const c = COURSES[cid] || COURSES.en;
+      const acc = state.dark ? c.accDark : c.acc;
+      const accSoft = state.dark ? c.accSoftDark : c.accSoft;
+      const numBg = state.dark ? c.numBgDark : c.numBg;
+      return `--course-acc:${acc};--course-acc-soft:${accSoft};--course-num-bg:${numBg}`;
+    }
 
     const DATE_UNIFY_PRESETS = [
       '001> 26.07.02.목',
@@ -2670,7 +2735,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return `
         <div class="tb-inline-notes">
           <div class="flex items-center gap-1.5 mb-2">
-            <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[var(--acc-soft)] text-[var(--acc)]">단어 · 어휘</span>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold" style="background:var(--course-acc-soft,var(--acc-soft));color:var(--course-acc,var(--acc))">단어 · 어휘</span>
             <span class="text-[11px] font-bold text-[var(--muted)]">단어를 누르면 사전·단어장과 연동됩니다</span>
           </div>
           <div class="notes-grid">
@@ -2760,7 +2825,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="inner-box">
             <div class="flex items-baseline flex-wrap gap-2.5">
               ${w ? `<span class="headword-title jp-text">${formatStudyLine(w, 'ja')}</span>` : ''}
-              ${ko ? `<span class="body-line text-[var(--course-acc)]">${escapeHtml(ko)}</span>` : ''}
+              ${ko ? `<span class="body-line course-acc-text">${escapeHtml(ko)}</span>` : ''}
             </div>
             ${renderExamplesHtml(exs, 'ja')}
           </div>
@@ -2782,7 +2847,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             if (typeof it === 'string') {
               return `
                 <div class="inner-box body-line ${langCls}">
-                  <span class="font-extrabold text-[var(--course-acc)] mr-1.5">${idx + 1}.</span>
+                  <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
                   ${formatStudyLine(it, lang)}
                 </div>
               `;
@@ -2827,7 +2892,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               return `
                 <div class="inner-box">
                   <div class="body-line ${langCls}">
-                    <span class="font-extrabold text-[var(--course-acc)] mr-1.5">${idx + 1}.</span>
+                    <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
                     ${formatStudyLine(rawPrompt, lang)}
                   </div>
                   ${rawKo ? `<div class="ko-line ko-trans">${escapeHtml(rawKo)}</div>` : ''}
@@ -2841,7 +2906,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               return `
                 <div class="inner-box">
                   <div class="body-line ${langCls}">
-                    <span class="font-extrabold text-[var(--course-acc)] mr-1.5">${idx + 1}.</span>
+                    <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
                     ${formatStudyLine(merged, lang)}
                   </div>
                   ${rawKo ? `<div class="ko-line ko-trans">${escapeHtml(rawKo)}</div>` : ''}
@@ -2858,7 +2923,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="inner-box flex items-center justify-between gap-3 flex-wrap">
                 <div class="min-w-0 flex-1">
                   <div class="body-line ${isReadingQuiz ? 'jp-text' : ''}">
-                    <span class="font-extrabold text-[var(--course-acc)] mr-1.5">${idx + 1}.</span>
+                    <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
                     ${isReadingQuiz ? escapeHtml(rawPrompt) : formatStudyLine(rawPrompt || rawKo, lang)}
                   </div>
                   ${rawPrompt && rawKo ? `<div class="ko-line ko-trans">${escapeHtml(rawKo)}</div>` : ''}
@@ -2901,7 +2966,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               const ko = typeof it === 'object' ? safeStr(it.ko || it.kr || it.mean) : '';
               return `
                 <div class="flex items-start gap-2.5 pb-2 last:pb-0 border-b last:border-b-0 border-dashed border-[var(--line)]">
-                  <span class="font-extrabold text-[var(--course-acc)] shrink-0">${circles[idx] || (idx + 1 + '.')}</span>
+                  <span class="font-extrabold course-acc-text shrink-0">${circles[idx] || (idx + 1 + '.')}</span>
                   <div class="flex-1 min-w-0">
                     <div class="body-line ${langCls}">${formatStudyLine(main, lang)}</div>
                     ${ko ? `<div class="ko-line ko-trans">${escapeHtml(ko)}</div>` : ''}
@@ -2996,9 +3061,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               return `
                 <div class="inner-box">
                   <div class="flex items-baseline flex-wrap gap-2">
-                    <span class="font-extrabold text-[var(--course-acc)]">${idx + 1}.</span>
+                    <span class="font-extrabold course-acc-text">${idx + 1}.</span>
                     <span class="headword-title ${langCls}">${formatStudyLine(expr, lang)}</span>
-                    ${ko ? `<span class="body-line text-[var(--course-acc)]">${escapeHtml(ko)}</span>` : ''}
+                    ${ko ? `<span class="body-line course-acc-text">${escapeHtml(ko)}</span>` : ''}
                   </div>
                   ${def ? `<div class="ko-line ${langCls}">${escapeHtml(def)}</div>` : ''}
                 </div>
@@ -3025,9 +3090,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               return `
                 <div class="inner-box">
                   <div class="flex items-baseline flex-wrap gap-2">
-                    <span class="headword-title text-[var(--course-acc)]">${idx + 1}.</span>
+                    <span class="headword-title course-acc-text">${idx + 1}.</span>
                     ${head ? `<span class="headword-title ${langCls}">${formatStudyLine(head, lang)}</span>` : ''}
-                    ${ko ? `<span class="body-line text-[var(--course-acc)]">${escapeHtml(ko)}</span>` : ''}
+                    ${ko ? `<span class="body-line course-acc-text">${escapeHtml(ko)}</span>` : ''}
                   </div>
                   ${desc ? `<div class="ko-line mt-1">${escapeHtml(desc)}</div>` : ''}
                   ${renderExamplesHtml(exs, lang)}
@@ -3151,12 +3216,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const list = state.lessons[cid] || [];
 
       return `
-        <div class="space-y-3.5" style="--course-acc:${c.acc}">
+        <div class="space-y-3.5 course-theme-${cid}" style="${getCourseThemeStyle(cid)}">
           <div class="tb-card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               ${c.badgeLabel ? `<div class="text-[11px] font-extrabold text-[var(--muted)] mb-0.5">${escapeHtml(c.badgeLabel)}</div>` : ''}
               <h1 class="text-xl font-extrabold">
-                <span style="color:${state.dark && cid === 'en' ? '#34D399' : (state.dark && cid === 'ja' ? '#F87171' : c.prefixColor)}">${escapeHtml(c.titlePrefix)}</span>
+                <span style="color:${state.dark && cid === 'en' ? '#4ADE80' : (state.dark && cid === 'ja' ? '#FDA4AF' : c.prefixColor)}">${escapeHtml(c.titlePrefix)}</span>
                 <span>${escapeHtml(c.titleMain)}</span>
                 <span class="text-sm font-bold text-[var(--muted)] ml-1">(${list.length})</span>
               </h1>
@@ -3214,7 +3279,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const langCls = c.lang === 'ja' ? 'jp-text' : 'en-text';
 
       return `
-        <div class="space-y-3" style="--course-acc:${c.acc}">
+        <div class="space-y-3 course-theme-${cid}" style="${getCourseThemeStyle(cid)}">
           <!-- Top Lesson Action Bar -->
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <button type="button" onclick="app.openCourse('${cid}')" class="tb-btn px-3 py-1.5 text-xs">← 목록</button>
@@ -3234,7 +3299,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
             <!-- Episode Hero Card -->
             <div class="tb-card p-4 sm:p-5 space-y-1.5">
-              <button type="button" onclick="app.openEditMetaModal('${cid}','${escapeHtml(les.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--sub)] text-[var(--course-acc)] hover:border-[var(--acc)] border border-transparent" title="순번·날짜 수정">
+              <button type="button" onclick="app.openEditMetaModal('${cid}','${escapeHtml(les.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--sub)] course-acc-text hover:border-[var(--acc)] border border-transparent" title="순번·날짜 수정">
                 <span>${escapeHtml(les.badge || '001')}</span>
                 <span class="text-[10px] opacity-60">✎</span>
               </button>
@@ -3255,7 +3320,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <div class="sec-head">
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-2.5">
-                        <span class="sec-num" style="background:${c.acc}">${numStr}</span>
+                        <span class="sec-num" style="background:var(--course-num-bg)">${numStr}</span>
                         <h2 class="sec-title ${c.lang === 'ja' ? 'jp-text' : ''}">${formatStudyLine(sTitle, c.lang, { lookup: false, blanks: false })}</h2>
                       </div>
                       ${sec.desc ? `<div class="sec-desc">${escapeHtml(sec.desc)}</div>` : ''}
@@ -4328,14 +4393,34 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       },
 
       downloadHtmlFile() {
+        this.closeModal('modal-settings');
         const clone = document.documentElement.cloneNode(true);
+        clone.classList.remove('dark');
         const seedMeta = clone.querySelector('#meta-sync-seed');
         if (seedMeta) {
           const seedStr = JSON.stringify({ apiKey: state.apiKey, fbUrl: state.fbUrl });
           seedMeta.setAttribute('content', btoa(unescape(encodeURIComponent(seedStr))));
         }
-        const mainClone = clone.querySelector('#main-view');
-        if (mainClone) mainClone.innerHTML = '';
+        // Ensure NO modal, toast, or toolbar is saved in an open state inside downloaded HTML
+        clone.querySelectorAll('.modal-mask').forEach((el) => {
+          el.className = 'modal-mask hidden';
+          el.removeAttribute('style');
+        });
+        clone.querySelectorAll('#toast-box, #ink-toolbar').forEach((el) => {
+          el.classList.add('hidden');
+          el.removeAttribute('style');
+        });
+        ['#set-api-key', '#sync-fb-url'].forEach((sel) => {
+          const inp = clone.querySelector(sel);
+          if (inp) {
+            inp.value = '';
+            inp.removeAttribute('value');
+          }
+        });
+        ['#main-view', '#modal-word-body', '#photo-preview-grid', '#photo-progress-msg', '#sync-status-msg'].forEach((sel) => {
+          const el = clone.querySelector(sel);
+          if (el) el.innerHTML = '';
+        });
         const htmlText = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
         const a = document.createElement('a');
@@ -4481,7 +4566,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        12. Immediate Synchronous Bootstrapping (0ms Preview Ready)
        ========================================================================= */
+    function closeAllOverlays() {
+      document.querySelectorAll('.modal-mask, #toast-box, #ink-toolbar').forEach((el) => {
+        el.classList.add('hidden');
+      });
+    }
+
     function boot() {
+      // Guarantee all modals & overlays start closed even if HTML was saved while a modal was open
+      closeAllOverlays();
       loadLocalState();
       rebuildLessonDictIndex();
       applyThemeAndTypo();
@@ -4491,6 +4584,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         setTimeout(() => syncWithFirebase(false), 300);
       }
     }
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) closeAllOverlays();
+    });
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', boot);
