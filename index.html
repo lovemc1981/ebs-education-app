@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261230.22">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261230.23">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1281,7 +1281,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     ruby {
       ruby-align: center;
       ruby-position: over;
-      line-height: 1.28;
+      line-height: 1.24;
     }
     rt {
       font-size: 0.60em;
@@ -1289,7 +1289,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       line-height: 1.0;
       letter-spacing: -0.02em;
       color: var(--muted);
-      transform: translateY(0.16em);
+      transform: translateY(0.24em);
       user-select: none;
     }
 
@@ -1523,7 +1523,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.22</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.23</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1754,7 +1754,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <script>
-    const APP_BUILD = '20261230.22';
+    const APP_BUILD = '20261230.23';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
@@ -1765,19 +1765,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         id: 'fast',
         label: '⚡ 고속',
         desc: '⚡ 고속 모드: 다페이지 병렬 분할 처리로 6~8페이지도 약 15~25초 내에 빠르게 변환합니다.',
-        imgMaxDim: 1080,
-        imgQuality: 0.72,
-        maxOutputTokens: 8192,
-        timeoutMs: 55000
+        imgMaxDim: 1120,
+        imgQuality: 0.74,
+        maxOutputTokens: 10240,
+        timeoutMs: 60000
       },
       precise: {
         id: 'precise',
         label: '🎯 정밀',
-        desc: '🎯 정밀 모드: 고해상도 병렬 분할로 작은 후리가나·추가 예문·하단 정답지를 꼼꼼하게 추출합니다.',
-        imgMaxDim: 1520,
-        imgQuality: 0.84,
-        maxOutputTokens: 14336,
-        timeoutMs: 90000
+        desc: '🎯 정밀 모드: 고해상도 병렬 분할로 작은 후리가나·장문 해설·하단 정답지를 빠짐없이 추출합니다.',
+        imgMaxDim: 1560,
+        imgQuality: 0.85,
+        maxOutputTokens: 16384,
+        timeoutMs: 95000
       }
     };
 
@@ -1833,7 +1833,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       '甘': { hun: '달 감', on: 'カン', kun: 'あまい' },
       '新': { hun: '새 신', on: 'シン', kun: 'あたらしい' },
       '鮮': { hun: '고울 선', on: 'セン', kun: 'あざやか' },
-      '狩': { hun: '사냥 수', on: 'シュ', kun: 'かる・かり' }
+      '狩': { hun: '사냥 수', on: 'シュ', kun: 'かる・かり' },
+      '踏': { hun: '밟을 답', on: 'トウ', kun: 'ふむ' }
     };
 
     function getStarterLessons() {
@@ -2175,7 +2176,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function safeStr(val) {
       if (val == null) return '';
       if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') return String(val).trim();
-      if (Array.isArray(val)) return val.map(safeStr).filter(Boolean).join(' ');
+      if (Array.isArray(val)) return val.map(safeStr).filter(Boolean).join('\n');
       if (typeof val === 'object') return safeStr(val.text || val.en || val.ja || val.jp || val.word || val.expr || val.term || val.q || val.ko || val.kr || val.mean || val.def || '');
       return '';
     }
@@ -2194,6 +2195,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const cleanKana = kana.replace(/\s+/g, '').trim();
         return cleanKana ? `${kanji}[${cleanKana}]` : kanji;
       });
+      return s;
+    }
+
+    function repairJapaneseOcrTypos(str) {
+      let s = safeStr(str);
+      if (!s) return '';
+      s = s.replace(/二の足を跨(\[[^\]]+\])?む/g, (_, furi) => `二の足を踏${furi || '[ふ]'}`);
       return s;
     }
 
@@ -2508,7 +2516,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (t === 'grammar' || /문법|핵심\s*표현|文法|表現|言葉の温度|어감/.test(plain)) return '어감의 온도';
       if (t === 'pattern' || t === 'patterns' || /문형|패턴|パターン/i.test(plain)) return '핵심 패턴';
       if (t === 'kanji' || /한자|漢字/.test(plain)) return '오늘의 한자';
-      if (t === 'idiom' || /일상어|日常|慣用/.test(plain)) return '일상어';
+      if (t === 'idiom' || /일상어|日常|慣用|暮らしの中の日本/i.test(plain)) return '일상어';
       if (t === 'culture' || t === 'tip' || /문화|カルチャー|プラス/.test(plain)) return '문화 플러스';
       if (/馴染ませる|연습\s*문제|빈칸|クイズ|ドリル/i.test(plain)) return '입에 붙이기';
 
@@ -2593,7 +2601,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             let target = out[out.length - 1];
             for (let i = out.length - 1; i >= 0; i--) {
               const tt = safeStr(out[i].type).toLowerCase();
-              if (['dialog', 'conversation', 'reading', 'article', 'warmup'].includes(tt) || Array.isArray(out[i].lines)) { target = out[i]; break; }
+              if (['dialog', 'conversation', 'reading', 'article', 'warmup', 'idiom'].includes(tt) || Array.isArray(out[i].lines)) { target = out[i]; break; }
             }
             target._mergedNotes = (target._mergedNotes || []).concat(pills);
           } else pendingNotes = pendingNotes.concat(pills);
@@ -2662,6 +2670,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         else if (typeof src === 'string' && src.trim()) rawList.push(src.trim());
       }
       if (!rawList.length && Array.isArray(item.body)) rawList = rawList.concat(item.body);
+      if (!rawList.length && Array.isArray(item.paragraphs)) rawList = rawList.concat(item.paragraphs);
 
       const rows = [];
       const pushObj = (entry) => {
@@ -3057,16 +3066,32 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               const head = safeStr(it.expr || it.pattern || it.word || it.term || it.title || it.head || it.ja || it.en);
               const ko = safeStr(it.ko || it.kr || it.mean || it.meaning);
               const desc = safeStr(it.def || it.desc || it.note || it.explain);
+              const jaBody = safeStr(it.ja_body || it.body_ja || it.essay_ja || it.jp_body || (Array.isArray(it.body) ? it.body.join('\n') : (typeof it.body === 'string' ? it.body : '')));
+              const koBody = safeStr(it.ko_body || it.body_ko || it.essay_ko || it.kr_body || it.explanation_ko || '');
               const exs = normalizeExampleItems(it);
+              const jaParas = jaBody ? jaBody.split(/\n+/).map((s) => s.trim()).filter(Boolean) : [];
+              const koParas = koBody ? koBody.split(/\n+/).map((s) => s.trim()).filter(Boolean) : [];
+              const extraNotePills = Array.isArray(it.notes) && it.notes.length ? renderInlineNotesHtml(it.notes, lang) : '';
               return `
-                <div class="inner-box">
+                <div class="inner-box space-y-2.5">
                   <div class="flex items-baseline flex-wrap gap-2">
                     <span class="headword-title course-acc-text">${idx + 1}.</span>
                     ${head ? `<span class="headword-title ${langCls}">${formatStudyLine(head, lang)}</span>` : ''}
                     ${ko ? `<span class="ko-line ko-trans" style="margin-top:0;font-weight:700">${escapeHtml(ko)}</span>` : ''}
                   </div>
                   ${desc ? `<div class="ko-line mt-1">${escapeHtml(desc)}</div>` : ''}
+                  ${jaParas.length ? `
+                    <div class="pt-2 border-t border-dashed border-[var(--line)] space-y-2">
+                      ${jaParas.map((p) => `<div class="body-line ${langCls}">${formatStudyLine(p, lang)}</div>`).join('')}
+                    </div>
+                  ` : ''}
+                  ${koParas.length ? `
+                    <div class="p-3 rounded-xl bg-[var(--sub)] space-y-1.5 ko-trans">
+                      ${koParas.map((p) => `<div class="ko-line" style="margin-top:0">${escapeHtml(p)}</div>`).join('')}
+                    </div>
+                  ` : ''}
                   ${renderExamplesHtml(exs, lang)}
+                  ${extraNotePills}
                 </div>
               `;
             }).join('')}
@@ -3624,7 +3649,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function buildPhotoChunks(photos, isAppend = false) {
       const list = Array.isArray(photos) ? photos : [];
       if (!list.length) return [];
-      const chunkSize = isAppend ? 4 : (list.length >= 7 ? 3 : (list.length >= 4 ? 2 : list.length));
+      const chunkSize = isAppend ? 3 : (list.length >= 7 ? 3 : (list.length >= 4 ? 2 : list.length));
       const chunks = [];
       for (let i = 0; i < list.length; i += chunkSize) chunks.push(list.slice(i, i + chunkSize));
       return chunks;
@@ -3899,7 +3924,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function normalizeLessonFuriganaDeep(lesson, courseId) {
       if (!lesson || typeof lesson !== 'object' || courseId !== 'ja') return lesson;
-      const fixStr = (v) => (typeof v === 'string' ? normalizeParenFurigana(v) : v);
+      const fixStr = (v) => (typeof v === 'string' ? repairJapaneseOcrTypos(normalizeParenFurigana(v)) : v);
       const fixNode = (node) => {
         if (Array.isArray(node)) return node.map(fixNode);
         if (!node || typeof node !== 'object') return node;
@@ -4417,7 +4442,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (cid === 'en') {
             return `Extract this EBS POWER ENGLISH lesson into minified JSON ONLY.${partNote} Match badge "${firstBadge}". Include standalone bullet examples after A/B dialogs in POWER Note with spk:"" and **...** emphasis. Schema: {"badge":"","title":"","sub":"","sections":[{"type":"warmup","title":"POWER Warm-up","en":"","ko":""},{"type":"expressions","title":"POWER Expressions","items":[{"expr":"","def":"","ko":""}]},{"type":"dialog","title":"POWER Dialog","lines":[{"spk":"","en":"","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"note","title":"POWER Note","items":[{"expr":"","ko":"","def":"","examples":[{"spk":"A","text":"","ko":""},{"spk":"B","text":"","ko":""},{"spk":"","text":"","ko":""}]}]},{"type":"pattern","title":"POWER Pattern","items":[{"pattern":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}]},{"type":"quiz","title":"POWER Practice","items":[{"q":"","ans":""}]}]}`;
           }
-          return `Extract this EBS 타노시이 중급 일본어 lesson into minified JSON ONLY.${partNote} Match badge "${firstBadge}". Use the book's Korean corner titles ("오늘의 징검다리", "오늘의 회화", "어감의 온도", "오늘의 한자", "일상어", "필사로 맛보는 대화"). Always use 漢字[かんじ] furigana (never 漢字(かんじ) or 漢字（かんじ）). Keep Korean translations in "ko" separate from Japanese "ja"/"q". Put bottom 단어 boxes in each corner's "notes". Group 筆写で味わう対話 (1. word pronunciation + 2. sentence writing) into one "hissa" section with "subGroups" (leave desc empty and do not add "キー表現・文法" subheadings). Schema: {"badge":"","title":"","sub":"","sections":[{"type":"stepping","title":"오늘의 징검다리","items":[{"ja":"","ko":""}]},{"type":"dialog","title":"오늘의 회화","lines":[{"spk":"","ja":"","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"grammar","title":"어감의 온도","items":[{"expr":"","ko":"","desc":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"quiz","title":"입에 붙이기","items":[{"q":"{{정답}}","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"kanji","title":"오늘의 한자","kanji":"","hun":"","onyomi":"","kunyomi":"","items":[{"word":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"idiom","title":"일상어","items":[{"expr":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"hissa","title":"필사로 맛보는 대화","desc":"","subGroups":[{"heading":"1. 다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.","items":[{"word":"","ko":"","ans":""}]},{"heading":"2. 다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.","items":[{"q":"","ans":""}]}]}]}`;
+          return `Extract this EBS 타노시이 중급 일본어 lesson into minified JSON ONLY.${partNote} Match badge "${firstBadge}". Use the book's Korean corner titles ("오늘의 징검다리", "오늘의 회화", "어감의 온도", "오늘의 한자", "일상어", "필사로 맛보는 대화"). Always use 漢字[かんじ] furigana (never 漢字(かんじ) or 漢字（かんじ）) and verify kanji carefully (e.g. 二の足を踏[ふ]む, never 跨む). Keep Korean translations in "ko" separate from Japanese "ja"/"q". For "暮らしの中の日本" / "일상어" essay pages, DO NOT summarize or delete sentences: put ALL Japanese explanation sentences in "body_ja" and ALL Korean explanation sentences in "body_ko" (keep "examples" for A/B dialogs if present), and put bottom 단어 items in "notes". Group 筆写で味わう対話 (1. word pronunciation + 2. sentence writing) into one "hissa" section with "subGroups" (leave desc empty and do not add "キー表現・文法" subheadings). Schema: {"badge":"","title":"","sub":"","sections":[{"type":"stepping","title":"오늘의 징검다리","items":[{"ja":"","ko":""}]},{"type":"dialog","title":"오늘의 회화","lines":[{"spk":"","ja":"","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"grammar","title":"어감의 온도","items":[{"expr":"","ko":"","desc":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"quiz","title":"입에 붙이기","items":[{"q":"{{정답}}","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"kanji","title":"오늘의 한자","kanji":"","hun":"","onyomi":"","kunyomi":"","items":[{"word":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"idiom","title":"일상어","items":[{"expr":"","ko":"","body_ja":"","body_ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"hissa","title":"필사로 맛보는 대화","desc":"","subGroups":[{"heading":"1. 다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.","items":[{"word":"","ko":"","ans":""}]},{"heading":"2. 다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.","items":[{"q":"","ans":""}]}]}]}`;
         };
 
         try {
