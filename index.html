@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261230.17">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261230.19">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1398,9 +1398,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <div class="max-w-4xl mx-auto px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
       <!-- Navigation Tabs -->
       <nav class="flex items-center gap-1 flex-wrap">
-        <button type="button" id="tab-home" onclick="app.setTab('home')" class="tb-btn px-2.5 py-1.5 text-xs" style="">🏠 홈</button>
+        <button type="button" id="tab-home" onclick="app.setTab('home')" class="tb-btn px-2.5 py-1.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">🏠 홈</button>
         <button type="button" id="tab-en" onclick="app.openCourse('en')" class="tb-btn px-2.5 py-1.5 text-xs">영어</button>
-        <button type="button" id="tab-ja" onclick="app.openCourse('ja')" class="tb-btn px-2.5 py-1.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">일본어</button>
+        <button type="button" id="tab-ja" onclick="app.openCourse('ja')" class="tb-btn px-2.5 py-1.5 text-xs" style="">일본어</button>
         <button type="button" id="tab-vocab" onclick="app.setTab('vocab')" class="tb-btn px-2.5 py-1.5 text-xs">단어장</button>
         <button type="button" id="tab-dict" onclick="app.setTab('dict')" class="tb-btn px-2.5 py-1.5 text-xs">사전</button>
       </nav>
@@ -1466,7 +1466,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.17</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.19</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1697,10 +1697,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <script>
-    const APP_BUILD = '20261230.17';
+    const APP_BUILD = '20261230.19';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
+    const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
 
     const AI_MODE_META = {
       fast: {
@@ -1896,7 +1897,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             sections: [
               {
                 type: 'stepping',
-                title: '今日のステップ',
+                title: '오늘의 징검다리',
                 items: [
                   { ja: '皮[かわ]ごと丸[まる]かじりする', ko: '껍질째 통째로 베어 먹다' },
                   { ja: '渋[しぶ]みがあるかと思[おも]ったけど', ko: '떫은맛이 있을까 했는데' },
@@ -1906,7 +1907,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               },
               {
                 type: 'dialog',
-                title: '今日の会話[かいわ]',
+                title: '오늘의 회화',
                 lines: [
                   { spk: '由美', ja: '翔太[しょうた]、この桃[もも]、洗[あら]ったからそのまま食[た]べてみて。', ko: '쇼타, 이 복숭아 씻었으니까 그대로 먹어 봐.' },
                   { spk: '翔太', ja: 'えっ、皮[かわ]を剥[む]かずに、**皮[かわ]ごと**丸[まる]かじりするの？', ko: '어, 껍질을 안 깎고 껍질째 통째로 베어 먹는다고요?' },
@@ -1922,7 +1923,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               },
               {
                 type: 'grammar',
-                title: 'キー表現[ひょうげん]・文法[ぶんぽう]',
+                title: '어감의 온도',
                 items: [
                   {
                     expr: '～ごと', ko: '통째로, ~ 그대로, ~째 전부', desc: "명사에 접속해서 '그것을 함께 통째로'라는 뜻을 나타낸다.",
@@ -1942,7 +1943,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               },
               {
                 type: 'kanji',
-                title: '今日の漢字[かんじ]', kanji: '採', hun: '캘 채', onyomi: 'サイ', kunyomi: 'とる',
+                title: '오늘의 한자', kanji: '採', hun: '캘 채', onyomi: 'サイ', kunyomi: 'とる',
                 items: [
                   { word: '採用[さいよう]', ko: '채용', examples: [{ text: '今年[ことし]は新入社員[しんにゅうしゃいん]を10名[めい]**採用[さいよう]**する予定[よてい]だ。', ko: '올해는 신입사원을 10명 채용할 예정이다.' }] },
                   { word: '採集[さいしゅう]', ko: '채집', examples: [{ text: '夏休[なつやす]みに森[もり]で昆虫[こんちゅう]**採集[さいしゅう]**をした。', ko: '여름방학에 숲에서 곤충 채집을 했다.' }] },
@@ -1951,7 +1952,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               },
               {
                 type: 'idiom',
-                title: 'いつもの日常[にちじょう]語[ご]',
+                title: '일상어',
                 items: [
                   { expr: 'あいにく', ko: '공교롭게도, 하필이면, 유감스럽지만', examples: [{ spk: 'A', text: '部長[ぶちょう]はいらっしゃいますか。', ko: '부장님 계십니까?' }, { spk: 'B', text: '**あいにく**今[いま]席[せき]を外[はず]しております。', ko: '공교롭게도 지금 자리를 비우셨습니다.' }] },
                   { expr: '鬼[おに]に金棒[かなぼう]', ko: '범에 날개를 단 격, 강한 것이 더욱 강해짐', examples: [{ text: '英語[えいご]ができる彼女[かのじょ]が日本語[にほんご]まで話[はな]せるようになれば、まさに**鬼[おに]に金棒[かなぼう]**だね。', ko: '영어를 잘하는 그녀가 일본어까지 말할 수 있게 된다면 그야말로 범에 날개를 단 격이네.' }] }
@@ -1959,8 +1960,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               },
               {
                 type: 'hissa',
-                title: '筆写[ひっしゃ]で味わう対話[たいわ]',
-                desc: '필사의 말맛! 오늘의 한자 단어를 익히고 일본어 문장의 말맛을 새겨 봅니다.',
+                title: '필사로 맛보는 대화',
+                desc: '',
                 subGroups: [
                   {
                     heading: '1. 다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.',
@@ -2429,37 +2430,35 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     /* Section Normalization & Renderers */
-    function toJapaneseOnlySectionTitle(rawTitle, secType) {
+    function toBookKoreanSectionTitle(rawTitle, secType) {
       const t = safeStr(secType).toLowerCase();
-      let s = safeStr(rawTitle).trim();
+      const s = safeStr(rawTitle).trim();
       const plain = stripFurigana(s).replace(/^\s*\d{1,2}[.)]\s*/, '').trim();
 
-      if (t === 'hissa' || /筆写|말맛/.test(plain)) return '筆写[ひっしゃ]で味わう対話[たいわ]';
-      if (t === 'stepping' || /징검다리|ステップ|step/i.test(plain)) return '今日のステップ';
-      if (t === 'dialog' || t === 'conversation' || t === 'dialogue' || /회화|会話|ダイアログ/i.test(plain)) return '今日の会話[かいわ]';
-      if (t === 'grammar' || /문법|핵심\s*표현|文法|表現/.test(plain)) return 'キー表現[ひょうげん]・文法[ぶんぽう]';
-      if (t === 'pattern' || t === 'patterns' || /문형|패턴|パターン/i.test(plain)) return 'キーパターン';
-      if (t === 'kanji' || /한자|漢字/.test(plain)) return '今日の漢字[かんじ]';
-      if (t === 'idiom' || /일상어|日常|慣用/.test(plain)) return 'いつもの日常[にちじょう]語[ご]';
-      if (t === 'culture' || t === 'tip' || /문화|カルチャー|プラス/.test(plain)) return '文化プラス';
-      if (/馴染ませる|연습\s*문제|빈칸|クイズ|ドリル/i.test(plain)) return '口[くち]に馴染[なじ]ませる';
+      if (t === 'hissa' || /筆写|말맛|필사/.test(plain)) return '필사로 맛보는 대화';
+      if (t === 'stepping' || /징검다리|ステップ|step/i.test(plain)) return '오늘의 징검다리';
+      if (t === 'dialog' || t === 'conversation' || t === 'dialogue' || /회화|会話|ダイアログ/i.test(plain)) return '오늘의 회화';
+      if (t === 'grammar' || /문법|핵심\s*표현|文法|表現|言葉の温度|어감/.test(plain)) return '어감의 온도';
+      if (t === 'pattern' || t === 'patterns' || /문형|패턴|パターン/i.test(plain)) return '핵심 패턴';
+      if (t === 'kanji' || /한자|漢字/.test(plain)) return '오늘의 한자';
+      if (t === 'idiom' || /일상어|日常|慣用/.test(plain)) return '일상어';
+      if (t === 'culture' || t === 'tip' || /문화|カルチャー|プラス/.test(plain)) return '문화 플러스';
+      if (/馴染ませる|연습\s*문제|빈칸|クイズ|ドリル/i.test(plain)) return '입에 붙이기';
 
-      if (/[一-龯ぁ-んァ-ヴ]/.test(s)) {
-        s = s
-          .replace(/\s*[（(][^()（）]*[가-힣][^()（）]*[）)]\s*/g, ' ')
-          .replace(/\s*(?:[/·|｜\-–—]\s*)?[가-힣]+(?:\s+[가-힣]+)*\s*$/g, '')
-          .replace(/^[가-힣]+(?:\s+[가-힣]+)*\s*(?:[/·|｜\-–—:]\s*)/g, '')
-          .trim();
-        if (/[一-龯ぁ-んァ-ヴ]/.test(s)) return s;
-      }
-      return 'キー表現[ひょうげん]・文法[ぶんぽう]';
+      return plain || '어감의 온도';
+    }
+
+    function isBogusHissaSubHeading(heading) {
+      const p = stripFurigana(heading).replace(/^\s*\d{1,2}[.)]\s*/, '').trim();
+      if (!p) return true;
+      return /^(?:키?\s*표현(?:\s*[·/・]\s*문법)?|문법|キー表現(?:\s*[·/・]\s*文法)?|文法|言葉の温度|어감의\s*온도)$/i.test(p);
     }
 
     function isStandaloneVocabSection(sec, courseId) {
       if (!sec || typeof sec !== 'object') return false;
       const t = safeStr(sec.type).toLowerCase();
       const title = stripFurigana(sec.title || sec.heading || sec.name || '').trim();
-      if (/읽어|발음|써\s*보|쓰고|연습|빈칸|연결|practice|quiz|筆写/i.test(title)) return false;
+      if (/읽어|발음|써\s*보|쓰고|연습|빈칸|연결|practice|quiz|筆写|필사/i.test(title)) return false;
       if (courseId === 'en' && (t === 'expressions' || /power\s*expressions/i.test(title))) return false;
       if (['vocab', 'words', 'wordlist', 'notes'].includes(t)) return true;
       return /^(단어|어휘|핵심\s*어휘|오늘의\s*단어|오늘의\s*어휘|새\s*단어|어휘\s*정리|vocabulary|words)$/i.test(title);
@@ -2499,7 +2498,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function inferSectionTitle(sec, courseId) {
       const existing = safeStr(sec.title || sec.heading || sec.name);
       const t = safeStr(sec.type).toLowerCase();
-      if (courseId === 'ja') return toJapaneseOnlySectionTitle(existing, t);
+      if (courseId === 'ja') return toBookKoreanSectionTitle(existing, t);
       if (existing) return existing;
       if (t === 'warmup' || t === 'intro') return 'POWER Warm-up';
       if (t === 'expressions') return 'POWER Expressions';
@@ -2536,6 +2535,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         const clone = Object.assign({}, sec);
         clone._resolvedTitle = inferSectionTitle(clone, courseId);
+        if (courseId === 'ja' && (safeStr(clone.type).toLowerCase() === 'hissa' || /필사로\s*맛보는\s*대화|筆写/.test(clone._resolvedTitle))) {
+          clone.desc = '';
+          if (Array.isArray(clone.subGroups)) {
+            clone.subGroups = clone.subGroups.map((g) => {
+              if (!g || typeof g !== 'object') return g;
+              return Object.assign({}, g, { heading: isBogusHissaSubHeading(g.heading) ? '' : g.heading });
+            });
+          }
+        }
         const incomingNotes = pendingNotes.concat(extractVocabPillsFromSection({ notes: [].concat(clone.notes || [], clone.vocab || [], clone.words || []) }));
         pendingNotes = [];
 
@@ -2546,11 +2554,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (courseId === 'ja' && prev && (isHissaWordPart(prev) || prevType === 'hissa') && isHissaSentencePart(clone)) {
           const firstGroup = Array.isArray(prev.subGroups) && prev.subGroups.length
             ? prev.subGroups
-            : [{ heading: prev._resolvedTitle || '1. 다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.', items: Array.isArray(prev.items) ? prev.items : [] }];
-          const secondGroup = { heading: clone._resolvedTitle || '2. 다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.', items: Array.isArray(clone.items) ? clone.items : [] };
+            : [{ heading: isBogusHissaSubHeading(prev._resolvedTitle) ? '1. 다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.' : prev._resolvedTitle, items: Array.isArray(prev.items) ? prev.items : [] }];
+          const secondGroup = { heading: isBogusHissaSubHeading(clone._resolvedTitle) ? '2. 다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.' : clone._resolvedTitle, items: Array.isArray(clone.items) ? clone.items : [] };
           prev.type = 'hissa';
-          prev._resolvedTitle = '筆写[ひっしゃ]で味わう対話[たいわ]';
-          prev.desc = prev.desc || '필사의 말맛! 오늘의 한자 단어를 익히고 일본어 문장의 말맛을 새겨 봅니다.';
+          prev._resolvedTitle = '필사로 맛보는 대화';
+          prev.desc = '';
           prev.subGroups = firstGroup.concat(secondGroup);
           delete prev.items;
           if (incomingNotes.length) prev._mergedNotes = (prev._mergedNotes || []).concat(incomingNotes);
@@ -2559,7 +2567,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         const prevKey = prev ? normalizeSectionMergeKey(prev._resolvedTitle) : '';
         const curKey = normalizeSectionMergeKey(clone._resolvedTitle);
-        const isSameDrill = prev && curKey && prevKey === curKey && (prevType === curType || /馴染ませる|practice|quiz|drill|筆写/i.test(prevKey));
+        const isSameDrill = prev && curKey && prevKey === curKey && (prevType === curType || /馴染ませる|practice|quiz|drill|筆写|필사/i.test(prevKey));
 
         if (isSameDrill && prevType !== 'kanji') {
           if (Array.isArray(clone.subGroups) && clone.subGroups.length) prev.subGroups = (Array.isArray(prev.subGroups) ? prev.subGroups : []).concat(clone.subGroups);
@@ -2573,7 +2581,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
 
       if (pendingNotes.length && out.length) out[0]._mergedNotes = (out[0]._mergedNotes || []).concat(pendingNotes);
-      else if (pendingNotes.length) out.push({ type: 'notes_fallback', _resolvedTitle: courseId === 'ja' ? '単語[たんご]' : 'Key Words', _mergedNotes: pendingNotes });
+      else if (pendingNotes.length) out.push({ type: 'notes_fallback', _resolvedTitle: courseId === 'ja' ? '단어 정리' : 'Key Words', _mergedNotes: pendingNotes });
       return out;
     }
 
@@ -2657,7 +2665,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       return `
         <div class="tb-inline-notes">
-          <div class="text-[11px] font-extrabold text-[var(--muted)] mb-2">${lang === 'ja' ? '📌 単語[たんご]' : '📌 코너 어휘'}</div>
+          <div class="text-[11px] font-extrabold text-[var(--muted)] mb-2">${lang === 'ja' ? '📌 코너 어휘' : '📌 코너 어휘'}</div>
           <div class="notes-grid">
             ${unique.map((n) => {
               const plain = stripFurigana(n.word).replace(/'/g, "\\'");
@@ -2718,13 +2726,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       `;
     }
 
-    function renderQuizItemsList(items, lang) {
+    function formatItemMarker(idx, circled) {
+      if (circled) return CIRCLED_NUMS[idx] || `${idx + 1}.`;
+      return `${idx + 1}.`;
+    }
+
+    function renderQuizItemsList(items, lang, opts = {}) {
       const langCls = lang === 'ja' ? 'jp-text' : 'en-text';
+      const circled = Boolean(opts && opts.circled);
       if (!Array.isArray(items) || !items.length) return '';
 
       return `
         <div class="space-y-2.5">
           ${items.map((it, idx) => {
+            const marker = formatItemMarker(idx, circled);
             if (typeof it === 'string') {
               const split = splitTrailingKoreanSentence(it, '');
               return `
@@ -2744,7 +2759,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               return `
                 <div class="inner-box flex items-center justify-between gap-3 flex-wrap">
                   <div class="flex items-baseline gap-2 flex-wrap">
-                    <span class="font-extrabold course-acc-text">${idx + 1}.</span>
+                    <span class="font-extrabold course-acc-text">${marker}</span>
                     <span class="headword-title ${langCls} w-tok" onclick="app.lookupWord('${escapeHtml(plainWord).replace(/'/g, "\\'")}','${lang}')">${formatStudyLine(wordOnly, lang, { lookup: false, blanks: false })}</span>
                     ${explicitKo ? `<span class="ko-line ko-trans" style="margin-top:0">(${escapeHtml(explicitKo)})</span>` : ''}
                   </div>
@@ -2764,7 +2779,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               return `
                 <div class="inner-box">
                   <div class="flex items-start gap-2">
-                    <span class="font-extrabold course-acc-text shrink-0 mt-0.5">${idx + 1}.</span>
+                    <span class="font-extrabold course-acc-text shrink-0 mt-0.5">${marker}</span>
                     <div class="flex-1 min-w-0">
                       <div class="body-line ${langCls}">${formatStudyLine(split.main, lang)}</div>
                       ${split.ko ? `<div class="ko-line ko-trans">${escapeHtml(split.ko)}</div>` : ''}
@@ -2779,7 +2794,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               return `
                 <div class="inner-box">
                   <div class="flex items-start gap-2">
-                    <span class="font-extrabold course-acc-text shrink-0 mt-0.5">${idx + 1}.</span>
+                    <span class="font-extrabold course-acc-text shrink-0 mt-0.5">${marker}</span>
                     <div class="flex-1 min-w-0">
                       <div class="body-line ${langCls}">${formatStudyLine(split.main, lang)}</div>
                       ${split.ko ? `<div class="ko-line ko-trans">${escapeHtml(split.ko)}</div>` : ''}
@@ -2792,7 +2807,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             return `
               <div class="inner-box space-y-2">
                 <div class="flex items-start gap-2">
-                  <span class="font-extrabold course-acc-text shrink-0">${idx + 1}.</span>
+                  <span class="font-extrabold course-acc-text shrink-0">${marker}</span>
                   <div class="ko-line ko-trans flex-1 min-w-0" style="margin-top:0">${formatStudyLine(qRaw || explicitKo, lang, { lookup: false, blanks: false })}</div>
                 </div>
                 ${ans ? `
@@ -2810,19 +2825,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function renderQuizSection(sec, lang) {
+      const isHissa = lang === 'ja' && (safeStr(sec && sec.type).toLowerCase() === 'hissa' || /필사로\s*맛보는\s*대화|筆写/.test(stripFurigana(sec && (sec._resolvedTitle || sec.title || ''))));
       if (Array.isArray(sec.subGroups) && sec.subGroups.length) {
         return `
           <div class="space-y-4">
-            ${sec.subGroups.map((grp) => `
-              <div class="space-y-2.5">
-                ${grp && grp.heading ? `<div class="sub-group-head">${formatStudyLine(grp.heading, lang, { lookup: false, blanks: false })}</div>` : ''}
-                ${renderQuizItemsList(grp && grp.items, lang)}
-              </div>
-            `).join('')}
+            ${sec.subGroups.map((grp) => {
+              const showHeading = grp && grp.heading && !(isHissa && isBogusHissaSubHeading(grp.heading));
+              return `
+                <div class="space-y-2.5">
+                  ${showHeading ? `<div class="sub-group-head">${formatStudyLine(grp.heading, lang, { lookup: false, blanks: false })}</div>` : ''}
+                  ${renderQuizItemsList(grp && grp.items, lang, { circled: isHissa })}
+                </div>
+              `;
+            }).join('')}
           </div>
         `;
       }
-      return renderQuizItemsList(sec.items, lang);
+      return renderQuizItemsList(sec.items, lang, { circled: isHissa });
     }
 
     function renderSectionBody(sec, courseId) {
@@ -2832,8 +2851,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const title = stripFurigana(sec._resolvedTitle || sec.title || '');
       let html = '';
 
-      if (t === 'kanji' || /漢字/.test(title)) return renderKanjiSection(sec, lang) + renderInlineNotesHtml(sec._mergedNotes, lang);
-      if (t === 'hissa' || Array.isArray(sec.subGroups) || ['quiz', 'practice', 'blank', 'drill'].includes(t) || /power\s*practice|발음을?\s*적어|문장을.*쓰고|연습문제|빈칸|筆写|馴染ませる/i.test(title.toLowerCase())) return renderQuizSection(sec, lang) + renderInlineNotesHtml(sec._mergedNotes, lang);
+      if (t === 'kanji' || /漢字|한자/.test(title)) return renderKanjiSection(sec, lang) + renderInlineNotesHtml(sec._mergedNotes, lang);
+      if (t === 'hissa' || Array.isArray(sec.subGroups) || ['quiz', 'practice', 'blank', 'drill'].includes(t) || /power\s*practice|발음을?\s*적어|문장을.*쓰고|연습문제|빈칸|筆写|필사|馴染ませる|입에\s*붙이기/i.test(title.toLowerCase())) return renderQuizSection(sec, lang) + renderInlineNotesHtml(sec._mergedNotes, lang);
 
       if (t === 'stepping' || /ステップ|징검다리/i.test(title)) {
         const circles = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
@@ -3133,8 +3152,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               const sTitle = sec._resolvedTitle || '';
               const secTypeLow = safeStr(sec.type).toLowerCase();
               const plainSecTitle = stripFurigana(sTitle);
-              const isQuiz = secTypeLow === 'hissa' || Array.isArray(sec.subGroups) || ['quiz', 'practice', 'blank', 'drill'].includes(secTypeLow) || /power\s*practice|발음을?\s*적어|문장을.*쓰고|연습문제|빈칸|筆写|馴染ませる/i.test(plainSecTitle);
+              const isHissa = cid === 'ja' && (secTypeLow === 'hissa' || /필사로\s*맛보는\s*대화|筆写/.test(plainSecTitle));
+              const isQuiz = isHissa || Array.isArray(sec.subGroups) || ['quiz', 'practice', 'blank', 'drill'].includes(secTypeLow) || /power\s*practice|발음을?\s*적어|문장을.*쓰고|연습문제|빈칸|筆写|필사|馴染ませる|입에\s*붙이기/i.test(plainSecTitle);
               const isExprSec = secTypeLow === 'expressions' || /power\s*expressions/i.test(plainSecTitle);
+              const showDesc = Boolean(sec.desc) && !isHissa;
               return `
                 <section class="sec-card">
                   <div class="sec-head">
@@ -3143,7 +3164,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         <span class="sec-num" style="background:var(--course-num-bg)">${String(sIdx + 1).padStart(2, '0')}</span>
                         <h2 class="sec-title ${c.lang === 'ja' ? 'jp-text' : ''}">${formatStudyLine(sTitle, c.lang, { lookup: false, blanks: false })}</h2>
                       </div>
-                      ${sec.desc ? `<div class="sec-desc">${escapeHtml(sec.desc)}</div>` : ''}
+                      ${showDesc ? `<div class="sec-desc">${escapeHtml(sec.desc)}</div>` : ''}
                     </div>
                     ${isQuiz ? `<button type="button" onclick="app.toggleSectionBlanks(this)" class="tb-btn px-2.5 py-1 text-xs">정답 전체 보기</button>` : ''}
                     ${!isQuiz && isExprSec ? `<button type="button" onclick="app.toggleSectionExprMeanings(this)" class="tb-btn px-2.5 py-1 text-xs expr-sec-toggle-btn">뜻 전체 보기</button>` : ''}
@@ -4026,14 +4047,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           (state.lessons[cid] || []).forEach((les) => {
             les.sections = prepareSectionsForRender(les.sections || [], cid).map((s) => {
               const clean = Object.assign({}, s);
-              clean.title = cid === 'ja' ? toJapaneseOnlySectionTitle(clean._resolvedTitle || clean.title, clean.type) : (clean._resolvedTitle || clean.title);
+              clean.title = cid === 'ja' ? toBookKoreanSectionTitle(clean._resolvedTitle || clean.title, clean.type) : (clean._resolvedTitle || clean.title);
+              if (cid === 'ja' && (safeStr(clean.type).toLowerCase() === 'hissa' || /필사로\s*맛보는\s*대화/.test(clean.title))) {
+                clean.desc = '';
+                if (Array.isArray(clean.subGroups)) {
+                  clean.subGroups = clean.subGroups.map((g) => g && typeof g === 'object' ? Object.assign({}, g, { heading: isBogusHissaSubHeading(g.heading) ? '' : g.heading }) : g);
+                }
+              }
               if (clean._mergedNotes && clean._mergedNotes.length) clean.notes = clean._mergedNotes;
               delete clean._resolvedTitle; delete clean._mergedNotes; return clean;
             });
             les.updatedAt = Date.now();
           });
         });
-        saveLocalState(); this.closeModal('modal-settings'); render(); showToast('전 회차 코너 서식 및 일본어 제목 통일이 적용되었습니다.');
+        saveLocalState(); this.closeModal('modal-settings'); render(); showToast('전 회차 코너 서식 및 제목 통일이 적용되었습니다.');
         if (state.fbUrl) syncWithFirebase(true);
       },
       lookupWord(rawWord, lang) {
@@ -4274,7 +4301,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (cid === 'en') {
             return `Extract this EBS POWER ENGLISH lesson into minified JSON ONLY.${partNote} Match badge "${firstBadge}". Include standalone bullet examples after A/B dialogs in POWER Note with spk:"" and **...** emphasis. Schema: {"badge":"","title":"","sub":"","sections":[{"type":"warmup","title":"POWER Warm-up","en":"","ko":""},{"type":"expressions","title":"POWER Expressions","items":[{"expr":"","def":"","ko":""}]},{"type":"dialog","title":"POWER Dialog","lines":[{"spk":"","en":"","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"note","title":"POWER Note","items":[{"expr":"","ko":"","def":"","examples":[{"spk":"A","text":"","ko":""},{"spk":"B","text":"","ko":""},{"spk":"","text":"","ko":""}]}]},{"type":"pattern","title":"POWER Pattern","items":[{"pattern":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}]},{"type":"quiz","title":"POWER Practice","items":[{"q":"","ans":""}]}]}`;
           }
-          return `Extract this EBS 타노시이 중급 일본어 lesson into minified JSON ONLY.${partNote} Match badge "${firstBadge}". Use Japanese-only section titles (NO Korean in section titles). Use 漢字[かんじ] furigana. Keep Korean translations in "ko" separate from Japanese "ja"/"q". Put bottom 単語 boxes in each corner's "notes". Group 筆写で味わう対話 (1. word pronunciation + 2. sentence writing) into one "hissa" section with "subGroups". Schema: {"badge":"","title":"","sub":"","sections":[{"type":"stepping","title":"今日のステップ","items":[{"ja":"","ko":""}]},{"type":"dialog","title":"今日の会話[かいわ]","lines":[{"spk":"","ja":"","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"grammar","title":"キー表現[ひょうげん]・文法[ぶんぽう]","items":[{"expr":"","ko":"","desc":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"quiz","title":"口[くち]に馴染[なじ]ませる","items":[{"q":"{{정답}}","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"kanji","title":"今日の漢字[かんじ]","kanji":"","hun":"","onyomi":"","kunyomi":"","items":[{"word":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"idiom","title":"いつもの日常[にちじょう]語[ご]","items":[{"expr":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"hissa","title":"筆写[ひっしゃ]で味わう対話[たいわ]","desc":"필사의 말맛! 오늘의 한자 단어를 익히고 일본어 문장의 말맛을 새겨 봅니다.","subGroups":[{"heading":"1. 다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.","items":[{"word":"","ko":"","ans":""}]},{"heading":"2. 다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.","items":[{"q":"","ans":""}]}]}]}`;
+          return `Extract this EBS 타노시이 중급 일본어 lesson into minified JSON ONLY.${partNote} Match badge "${firstBadge}". Use the book's Korean corner titles ("오늘의 징검다리", "오늘의 회화", "어감의 온도", "오늘의 한자", "일상어", "필사로 맛보는 대화"). Use 漢字[かんじ] furigana. Keep Korean translations in "ko" separate from Japanese "ja"/"q". Put bottom 단어 boxes in each corner's "notes". Group 筆写で味わう対話 (1. word pronunciation + 2. sentence writing) into one "hissa" section with "subGroups" (leave desc empty and do not add "キー表現・文法" subheadings). Schema: {"badge":"","title":"","sub":"","sections":[{"type":"stepping","title":"오늘의 징검다리","items":[{"ja":"","ko":""}]},{"type":"dialog","title":"오늘의 회화","lines":[{"spk":"","ja":"","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"grammar","title":"어감의 온도","items":[{"expr":"","ko":"","desc":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"quiz","title":"입에 붙이기","items":[{"q":"{{정답}}","ko":""}],"notes":[{"word":"","ko":""}]},{"type":"kanji","title":"오늘의 한자","kanji":"","hun":"","onyomi":"","kunyomi":"","items":[{"word":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"idiom","title":"일상어","items":[{"expr":"","ko":"","examples":[{"spk":"","text":"","ko":""}]}],"notes":[{"word":"","ko":""}]},{"type":"hissa","title":"필사로 맛보는 대화","desc":"","subGroups":[{"heading":"1. 다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.","items":[{"word":"","ko":"","ans":""}]},{"heading":"2. 다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.","items":[{"q":"","ans":""}]}]}]}`;
         };
 
         try {
