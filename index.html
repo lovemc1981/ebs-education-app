@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261230.4">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261230.5">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1341,7 +1341,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.4</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.5</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1575,7 +1575,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        1. Constants, Course Metadata & Starter Reference Lessons
        ========================================================================= */
-    const APP_BUILD = '20261230.4';
+    const APP_BUILD = '20261230.5';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
@@ -4026,7 +4026,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return `${k.slice(0, 6)}...${k.slice(-3)} (${k.length}자)`;
     }
 
-    // Direct 0ms key-prefix routing (NO pre-flight "모델 확인 중" requests)
+    // Direct 0ms routing supporting Google AI Studio AQ./AIza keys FIRST, plus Cloud Express AQ. fallback
     function getDirectRoutesForMode(apiKey, mode) {
       const normMode = normalizeAiMode(mode);
       const sig = getKeySig(apiKey);
@@ -4041,32 +4041,41 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         list.push({ keySig: sig, mode: normMode, gateway, apiVer, transport, modelId, thinking });
       };
 
+      const addBothTransports = (gateway, apiVer, modelId, thinking) => {
+        add(gateway, apiVer, 'header', modelId, thinking);
+        add(gateway, apiVer, 'query', modelId, thinking);
+      };
+
       const cached = state._verifiedRoutes && state._verifiedRoutes[normMode];
       if (cached && cached.keySig === sig && cached.modelId) {
         add(cached.gateway, cached.apiVer, cached.transport, cached.modelId, cached.thinking || null);
       }
 
-      if (isAq) {
-        // AQ. key -> Vertex AI Express direct endpoints
-        if (normMode === 'fast') {
-          add('vertex', 'v1', 'query', 'gemini-2.5-flash', { thinkingBudget: 0 });
-          add('vertex', 'v1beta1', 'query', 'gemini-3-flash-preview', { thinkingLevel: 'MINIMAL' });
-          add('vertex', 'v1', 'header', 'gemini-2.5-flash', { thinkingBudget: 0 });
-        } else {
-          add('vertex', 'v1beta1', 'query', 'gemini-3-flash-preview', { thinkingLevel: 'LOW' });
-          add('vertex', 'v1beta1', 'query', 'gemini-3.1-pro-preview', { thinkingLevel: 'LOW' });
-          add('vertex', 'v1', 'query', 'gemini-2.5-pro', { thinkingBudget: 512 });
-        }
+      // 1st Priority: Google AI Studio (generativelanguage.googleapis.com)
+      // New AI Studio keys start with "AQ.Ab8RN6..." and new projects use Gemini 3.5+ / Helium models.
+      if (normMode === 'fast') {
+        addBothTransports('aistudio', 'v1beta', 'gemini-3.5-flash-lite', { thinkingLevel: 'MINIMAL' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-helium', { thinkingLevel: 'MINIMAL' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-3.6-flash', { thinkingLevel: 'MINIMAL' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-3-flash-preview', { thinkingLevel: 'MINIMAL' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-2.5-flash', { thinkingBudget: 0 });
       } else {
-        // AIza key -> Google AI Studio direct endpoints
+        addBothTransports('aistudio', 'v1beta', 'gemini-helium', { thinkingLevel: 'LOW' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-3.8-flash', { thinkingLevel: 'LOW' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-3.6-flash', { thinkingLevel: 'LOW' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-3.5-flash-lite', { thinkingLevel: 'LOW' });
+        addBothTransports('aistudio', 'v1beta', 'gemini-3.1-pro-preview', { thinkingLevel: 'LOW' });
+      }
+
+      // 2nd Priority: Google Cloud Express / Vertex AI (only if AQ. key was issued in Cloud Express)
+      if (isAq) {
         if (normMode === 'fast') {
-          add('aistudio', 'v1beta', 'query', 'gemini-3-flash-preview', { thinkingLevel: 'MINIMAL' });
-          add('aistudio', 'v1beta', 'query', 'gemini-3.5-flash-lite', { thinkingLevel: 'MINIMAL' });
-          add('aistudio', 'v1beta', 'query', 'gemini-2.5-flash', { thinkingBudget: 0 });
+          addBothTransports('vertex', 'v1beta1', 'gemini-3-flash-preview', { thinkingLevel: 'MINIMAL' });
+          addBothTransports('vertex', 'v1', 'gemini-2.5-flash', { thinkingBudget: 0 });
         } else {
-          add('aistudio', 'v1beta', 'query', 'gemini-3.8-flash', { thinkingLevel: 'LOW' });
-          add('aistudio', 'v1beta', 'query', 'gemini-3-flash-preview', { thinkingLevel: 'LOW' });
-          add('aistudio', 'v1beta', 'query', 'gemini-3.1-pro-preview', { thinkingLevel: 'LOW' });
+          addBothTransports('vertex', 'v1beta1', 'gemini-3-flash-preview', { thinkingLevel: 'LOW' });
+          addBothTransports('vertex', 'v1beta1', 'gemini-3.1-pro-preview', { thinkingLevel: 'LOW' });
+          addBothTransports('vertex', 'v1', 'gemini-2.5-pro', { thinkingBudget: 512 });
         }
       }
       return list;
@@ -4116,16 +4125,103 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return textOut.trim();
     }
 
+    function extractGeminiErrorDetail(res) {
+      const errObj = (res && res.data && res.data.error) || {};
+      const msg = safeStr(errObj.message) || (res && res.netErr) || `HTTP ${(res && res.status) || 0}`;
+      const details = Array.isArray(errObj.details) ? errObj.details : [];
+      const reasons = details.map((d) => safeStr(d && d.reason)).filter(Boolean).join(',');
+      return {
+        status: (res && res.status) || 0,
+        statusText: safeStr(errObj.status),
+        reasons,
+        msg,
+        combined: `${errObj.status || ''} ${reasons} ${msg}`.trim()
+      };
+    }
+
+    function createRouteTracker() {
+      return {
+        blockedGateways: new Set(),
+        blockedModels: new Set(),
+        rejectedTransports: new Set(),
+        serviceDisabledGateways: new Set(),
+        authErrors: [],
+        otherErrors: []
+      };
+    }
+
+    function shouldSkipRoute(route, track) {
+      if (track.blockedGateways.has(route.gateway)) return true;
+      if (track.blockedModels.has(`${route.gateway}:${route.modelId}`)) return true;
+      if (track.rejectedTransports.has(`${route.gateway}:${route.transport}`)) return true;
+      return false;
+    }
+
+    function classifyAndRecordRouteFailure(route, errInfo, track) {
+      const c = errInfo.combined;
+      if (errInfo.status === 0) {
+        track.rejectedTransports.add(`${route.gateway}:${route.transport}`);
+        track.otherErrors.push({ gateway: route.gateway, modelId: route.modelId, info: errInfo });
+        return;
+      }
+      if (
+        errInfo.status === 403 &&
+        /has not been used in project|is disabled|SERVICE_DISABLED|API_KEY_SERVICE_BLOCKED|API keys are not supported/i.test(c)
+      ) {
+        track.serviceDisabledGateways.add(route.gateway);
+        track.blockedGateways.add(route.gateway);
+        return;
+      }
+      if (
+        (errInfo.status === 400 || errInfo.status === 401) &&
+        /API key not valid|API_KEY_INVALID|ACCESS_TOKEN_TYPE_UNSUPPORTED|Expected OAuth|UNAUTHENTICATED|CREDENTIALS_MISSING/i.test(c)
+      ) {
+        track.authErrors.push({ gateway: route.gateway, info: errInfo });
+        track.rejectedTransports.add(`${route.gateway}:${route.transport}`);
+        if (
+          track.rejectedTransports.has(`${route.gateway}:header`) &&
+          track.rejectedTransports.has(`${route.gateway}:query`)
+        ) {
+          track.blockedGateways.add(route.gateway);
+        }
+        return;
+      }
+      track.otherErrors.push({ gateway: route.gateway, modelId: route.modelId, info: errInfo });
+      track.blockedModels.add(`${route.gateway}:${route.modelId}`);
+    }
+
+    function formatFriendlyGeminiError(apiKey, track) {
+      if (track.otherErrors.length > 0) {
+        const joinedOther = track.otherErrors.map((e) => e.info.combined).join(' | ');
+        if (/RESOURCE_EXHAUSTED|quota|429/i.test(joinedOther)) {
+          return '분당 무료 요청 한도(429)에 도달했습니다. 약 30~60초 뒤 다시 시도해 주세요.';
+        }
+        return track.otherErrors[0].info.msg;
+      }
+      if (track.authErrors.length > 0) {
+        if (/^AQ/i.test(apiKey)) {
+          return `AQ 인증키 인증에 실패했습니다 (${maskKeyPreview(apiKey)}). ① 방금 발급한 키라면 활성화까지 약 1분 뒤 다시 눌러 보시고, ② 외부 채팅 등에 공개된 키는 구글 보안 시스템이 자동 차단할 수 있으므로 Google AI Studio(aistudio.google.com/apikey)에서 [Create API key]로 새 키를 발급해 입력해 주세요.`;
+        }
+        return `API 키가 유효하지 않습니다 (${maskKeyPreview(apiKey)}). Google AI Studio에서 키 전체를 다시 복사해 저장해 주세요.`;
+      }
+      if (track.serviceDisabledGateways.size > 0) {
+        return `이 API 키의 프로젝트에서 Gemini API(Generative Language API)가 비활성화되어 있습니다. Google AI Studio(aistudio.google.com/apikey)에서 새 프로젝트로 API 키를 발급해 주세요.`;
+      }
+      return 'AI 서버 응답을 받지 못했습니다. 네트워크와 API 키를 확인한 뒤 다시 시도해 주세요.';
+    }
+
     async function verifyApiKeyForMode(apiKey, mode) {
       const fmtCheck = validateApiKeyFormat(apiKey);
       if (!fmtCheck.ok) throw new Error(fmtCheck.msg);
 
       const normMode = normalizeAiMode(mode);
       const routes = getDirectRoutesForMode(apiKey, normMode);
-      const errors = [];
+      const track = createRouteTracker();
 
       for (let i = 0; i < routes.length; i++) {
         const route = routes[i];
+        if (shouldSkipRoute(route, track)) continue;
+
         const res = await invokeGeminiRoute(route, apiKey, {
           contents: [{ role: 'user', parts: [{ text: 'OK' }] }]
         }, 8000);
@@ -4135,10 +4231,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           saveLocalState();
           return route;
         }
-        const msg = safeStr(res.data && res.data.error && res.data.error.message) || res.netErr || `HTTP ${res.status}`;
-        errors.push(msg);
+        const errInfo = extractGeminiErrorDetail(res);
+        classifyAndRecordRouteFailure(route, errInfo, track);
       }
-      throw new Error(`API 연결 실패 (입력된 키: ${maskKeyPreview(apiKey)}) — ${errors[0] || '키와 네트워크를 확인해 주세요.'}`);
+      throw new Error(formatFriendlyGeminiError(apiKey, track));
     }
 
     async function callGeminiVisionJson(apiKey, parts, mode, onStatus) {
@@ -4148,6 +4244,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const normMode = normalizeAiMode(mode);
       const mMeta = AI_MODE_META[normMode] || AI_MODE_META.fast;
       const routes = getDirectRoutesForMode(apiKey, normMode);
+      const track = createRouteTracker();
 
       const startedAt = Date.now();
       const updateTimer = () => {
@@ -4158,10 +4255,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       updateTimer();
       const timerId = setInterval(updateTimer, 300);
 
-      const errors = [];
       try {
         for (let i = 0; i < routes.length; i++) {
           const route = routes[i];
+          if (shouldSkipRoute(route, track)) continue;
+
           const genCfg = {
             responseMimeType: 'application/json',
             maxOutputTokens: mMeta.maxOutputTokens
@@ -4173,7 +4271,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             generationConfig: genCfg
           }, mMeta.timeoutMs);
 
-          // If thinkingConfig parameter is rejected on a specific endpoint, retry once immediately without thinkingConfig
+          // Retry immediately without thinkingConfig if a model rejects the thinking parameter
           if (!res.ok && res.status === 400 && route.thinking) {
             const firstErr = safeStr(res.data && res.data.error && res.data.error.message);
             if (/thinking|Unknown name|INVALID_ARGUMENT/i.test(firstErr) && !/API key not valid/i.test(firstErr)) {
@@ -4196,22 +4294,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
           }
 
-          const errMsg = safeStr(res.data && res.data.error && res.data.error.message) || res.netErr || `HTTP ${res.status}`;
-          errors.push(errMsg);
-
-          if (/payload size exceeds|Request Entity Too Large/i.test(errMsg) || res.status === 413) {
+          const errInfo = extractGeminiErrorDetail(res);
+          if (/payload size exceeds|Request Entity Too Large/i.test(errInfo.combined) || res.status === 413) {
             throw new Error('사진 전체 용량이 너무 큽니다. 사진을 4~5장씩 나누어 변환해 주세요.');
           }
+          classifyAndRecordRouteFailure(route, errInfo, track);
         }
 
-        const joined = errors.join(' | ');
-        if (/API key not valid|API_KEY_INVALID/i.test(joined)) {
-          throw new Error(`API 키가 유효하지 않습니다 (현재 키: ${maskKeyPreview(apiKey)}). ⚙️ 설정에서 API 키를 다시 확인해 주세요.`);
-        }
-        if (/RESOURCE_EXHAUSTED|quota|429/i.test(joined)) {
-          throw new Error('분당 무료 요청 한도에 도달했습니다. 약 30초 뒤 다시 시도해 주세요.');
-        }
-        throw new Error(errors[0] || 'AI 서버 응답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        throw new Error(formatFriendlyGeminiError(apiKey, track));
       } finally {
         clearInterval(timerId);
       }
@@ -4802,10 +4892,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (msgEl) msgEl.textContent = '⏳ 키 연결 확인 중...';
         try {
           const mode = normalizeAiMode(state.aiMode);
-          await verifyApiKeyForMode(cleaned, mode);
+          const route = await verifyApiKeyForMode(cleaned, mode);
           const keyKind = /^AQ/i.test(cleaned) ? 'AQ 인증키' : 'AIza 키';
+          const gwLabel = route.gateway === 'vertex' ? 'Cloud Express' : 'AI Studio';
           if (msgEl) {
-            msgEl.textContent = `🟢 API 키 연결 정상! (${keyKind} · ${AI_MODE_META[mode].label} 모드 준비 완료)`;
+            msgEl.textContent = `🟢 API 키 연결 정상! (${keyKind} · ${gwLabel} · ${AI_MODE_META[mode].label} 모드 준비 완료)`;
           }
           showToast('API 키 연결이 확인되었습니다!');
         } catch (err) {
