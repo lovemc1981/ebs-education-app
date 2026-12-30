@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261230.7">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261230.10">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1189,6 +1189,49 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       padding: 0.42rem 0.85rem;
     }
 
+    /* Clickable Meaning Toggle for POWER Expressions */
+    .expr-meaning-toggle {
+      display: block;
+      width: 100%;
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      border: 1.5px dashed var(--course-acc, var(--acc));
+      background: var(--sub);
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .expr-meaning-toggle:hover {
+      border-color: var(--acc);
+    }
+    .expr-meaning-toggle:active {
+      transform: scale(0.99);
+    }
+    .expr-meaning-closed {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.82em;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .expr-meaning-open {
+      display: none;
+    }
+    .expr-meaning-toggle.is-open {
+      border-style: solid;
+      background: var(--course-acc-soft, var(--acc-soft));
+    }
+    .expr-meaning-toggle.is-open .expr-meaning-closed {
+      display: none;
+    }
+    .expr-meaning-toggle.is-open .expr-meaning-open {
+      display: block;
+    }
+
     /* Interactive Word Lookup Token & Ruby Furigana */
     .w-tok {
       cursor: pointer;
@@ -1391,7 +1434,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.7</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.10</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1579,21 +1622,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- Textbook Photo AI OCR Modal -->
-  <div id="modal-photo" class="modal-mask hidden" onclick="if(event.target===this)app.closeModal('modal-photo')">
+  <div id="modal-photo" class="modal-mask hidden" onclick="if(event.target===this)app.cancelPhotoModal()">
     <div class="modal-box space-y-3 text-xs">
       <div class="flex items-center justify-between">
         <h3 id="photo-modal-title" class="text-base font-extrabold">📸 교재 사진으로 회차 추가</h3>
-        <button type="button" onclick="app.closeModal('modal-photo')" class="tb-btn w-7 h-7 text-xs">✕</button>
+        <button type="button" onclick="app.cancelPhotoModal()" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
       <p class="text-[11px] text-[var(--muted)] font-semibold leading-relaxed">
         교재 페이지 사진(여러 장 동시 선택 가능)을 올리면 1회차 서식에 맞춰 본문·어휘·패턴·한자·빈칸 문제를 자동 생성하고 사전에 어휘를 자동 등록합니다.
       </p>
       <div class="p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--line)] space-y-1.5">
         <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" id="photo-mode-fast" onclick="app.setAiMode('fast')" class="tb-btn py-2 px-2.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">⚡ 고속 (약 15~20초)</button>
+          <button type="button" id="photo-mode-fast" onclick="app.setAiMode('fast')" class="tb-btn py-2 px-2.5 text-xs" style="background: var(--acc); color: rgb(255, 255, 255); border-color: transparent;">⚡ 고속 (약 15~25초)</button>
           <button type="button" id="photo-mode-precise" onclick="app.setAiMode('precise')" class="tb-btn py-2 px-2.5 text-xs">🎯 정밀 (고화질)</button>
         </div>
-        <div id="photo-mode-desc" class="text-[11px] font-bold text-[var(--muted)] px-0.5">⚡ 고속 모드: 사진 용량과 AI 사고 시간을 최소화해 약 15~20초 내에 빠르게 변환합니다.</div>
+        <div id="photo-mode-desc" class="text-[11px] font-bold text-[var(--muted)] px-0.5">⚡ 고속 모드: 다페이지 병렬 분할 처리로 6~8페이지도 약 15~25초 내에 빠르게 변환합니다.</div>
       </div>
       <label class="tb-btn w-full py-4 border-dashed border-2 border-[var(--acc)] text-[var(--acc)] cursor-pointer flex-col gap-1">
         <span class="text-lg">📷</span>
@@ -1603,7 +1646,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div id="photo-preview-grid" class="grid grid-cols-3 gap-2"></div>
       <div id="photo-progress-msg" class="text-xs font-extrabold text-[var(--acc)] leading-relaxed break-words"></div>
       <div class="flex items-center gap-2 pt-1">
-        <button type="button" onclick="app.closeModal('modal-photo')" class="tb-btn px-4 py-2.5 text-xs">취소</button>
+        <button type="button" onclick="app.cancelPhotoModal()" class="tb-btn px-4 py-2.5 text-xs">취소</button>
         <button type="button" id="photo-run-btn" onclick="app.processPhotoQueue()" class="tb-btn-acc flex-1 py-2.5 text-xs">AI 교재 변환 시작</button>
       </div>
     </div>
@@ -1625,7 +1668,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        1. Constants, Course Metadata & Starter Reference Lessons
        ========================================================================= */
-    const APP_BUILD = '20261230.7';
+    const APP_BUILD = '20261230.10';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
@@ -1634,20 +1677,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       fast: {
         id: 'fast',
         label: '⚡ 고속',
-        desc: '⚡ 고속 모드: 사진 용량과 AI 사고 시간을 최소화해 약 15~20초 내에 빠르게 변환합니다.',
-        imgMaxDim: 1024,
+        desc: '⚡ 고속 모드: 다페이지 병렬 분할 처리로 6~8페이지도 약 15~25초 내에 빠르게 변환합니다.',
+        imgMaxDim: 1080,
         imgQuality: 0.72,
-        maxOutputTokens: 16384,
-        timeoutMs: 75000
+        maxOutputTokens: 8192,
+        timeoutMs: 55000
       },
       precise: {
         id: 'precise',
         label: '🎯 정밀',
-        desc: '🎯 정밀 모드: 고해상도 화질로 작은 후리가나·다페이지·하단 정답지를 꼼꼼하게 추출합니다.',
-        imgMaxDim: 1560,
+        desc: '🎯 정밀 모드: 고해상도 병렬 분할로 작은 후리가나·추가 예문·하단 정답지를 꼼꼼하게 추출합니다.',
+        imgMaxDim: 1520,
         imgQuality: 0.84,
-        maxOutputTokens: 24576,
-        timeoutMs: 120000
+        maxOutputTokens: 14336,
+        timeoutMs: 90000
       }
     };
 
@@ -2766,7 +2809,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (!item || typeof item !== 'object') return [];
       const rawSources = [
         item.examples, item.exs, item.dialogs, item.dialogue,
-        item.lines, item.sentences, item.samples, item.ex, item.sample
+        item.lines, item.sentences, item.samples, item.ex, item.sample,
+        item.extraExample, item.extraExamples, item.moreExamples, item.additional
       ];
       let rawList = [];
       for (const src of rawSources) {
@@ -2805,9 +2849,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (entry.A || entry.B) {
             if (entry.A) rows.push({ spk: 'A', main: safeStr(entry.A), ko: safeStr(entry.koA || '') });
             if (entry.B) rows.push({ spk: 'B', main: safeStr(entry.B), ko: safeStr(entry.koB || entry.ko || '') });
+            if (entry.extra || entry.sentence) {
+              rows.push({ spk: '', main: safeStr(entry.extra || entry.sentence), ko: safeStr(entry.extraKo || entry.sentenceKo || '') });
+            }
             return;
           }
-          const spk = safeStr(entry.spk || entry.speaker || entry.role || entry.name || '');
+          let spk = safeStr(entry.spk || entry.speaker || entry.role || entry.name || '');
+          if (/^[-–—•▸▶*]$/.test(spk) || /^(none|null|standalone|bullet|example)$/i.test(spk)) {
+            spk = '';
+          }
           const main = safeStr(entry.text || entry.en || entry.ja || entry.jp || entry.line || entry.sentence || entry.q || entry.expr || '');
           const ko = safeStr(entry.ko || entry.kr || entry.trans || entry.translation || entry.mean || entry.meaning || '');
           if (main || ko) {
@@ -2823,37 +2873,55 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function renderExamplesHtml(examples, lang) {
       if (!examples || !examples.length) return '';
       const langCls = lang === 'ja' ? 'jp-text' : 'en-text';
+      const hasAnySpeaker = examples.some((e) => !!e.spk);
       return `
         <div class="mt-2.5 pt-2.5 border-t border-dashed border-[var(--line)] space-y-2">
-          ${examples.map((ex) => `
-            <div class="flex items-start gap-2">
-              ${ex.spk ? `<span class="dlg-spk shrink-0 mt-0.5">${escapeHtml(ex.spk)}</span>` : ''}
-              <div class="flex-1 min-w-0">
-                ${ex.main ? `<div class="body-line ${langCls}">${formatStudyLine(ex.main, lang)}</div>` : ''}
-                ${ex.ko ? `<div class="ko-line ko-trans">${escapeHtml(ex.ko)}</div>` : ''}
+          ${examples.map((ex, idx) => {
+            const prevHadSpk = idx > 0 && !!examples[idx - 1].spk;
+            const isExtraAfterDialog = !ex.spk && hasAnySpeaker;
+            return `
+              <div class="flex items-start gap-2 ${!ex.spk && prevHadSpk ? 'pt-2 mt-2 border-t border-dashed border-[var(--line)]' : ''}">
+                ${ex.spk
+                  ? `<span class="dlg-spk shrink-0 mt-0.5">${escapeHtml(ex.spk)}</span>`
+                  : (isExtraAfterDialog ? `<span class="font-extrabold course-acc-text shrink-0 mt-0.5">▸</span>` : '')}
+                <div class="flex-1 min-w-0">
+                  ${ex.main ? `<div class="body-line ${langCls}">${formatStudyLine(ex.main, lang)}</div>` : ''}
+                  ${ex.ko ? `<div class="ko-line ko-trans">${escapeHtml(ex.ko)}</div>` : ''}
+                </div>
               </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
 
     function renderInlineNotesHtml(notes, lang) {
-      if (!notes || !notes.length) return '';
+      if (!Array.isArray(notes) || !notes.length) return '';
       const langCls = lang === 'ja' ? 'jp-text' : 'en-text';
+      const seen = new Set();
+      const unique = [];
+      notes.forEach((n) => {
+        if (!n) return;
+        const w = safeStr(n.word || n.term || n.ja || n.en || n.expr);
+        const ko = safeStr(n.ko || n.kr || n.mean || n.def);
+        if (!w && !ko) return;
+        const key = stripFurigana(w).toLowerCase() + '|' + ko;
+        if (seen.has(key)) return;
+        seen.add(key);
+        unique.push({ word: w, ko });
+      });
+      if (!unique.length) return '';
+
       return `
         <div class="tb-inline-notes">
-          <div class="flex items-center gap-1.5 mb-2">
-            <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold" style="background:var(--course-acc-soft,var(--acc-soft));color:var(--course-acc,var(--acc))">단어 · 어휘</span>
-            <span class="text-[11px] font-bold text-[var(--muted)]">단어를 누르면 사전·단어장과 연동됩니다</span>
-          </div>
+          <div class="text-[11px] font-extrabold text-[var(--muted)] mb-2">📌 코너 어휘</div>
           <div class="notes-grid">
-            ${notes.map((n) => {
+            ${unique.map((n) => {
               const plain = stripFurigana(n.word).replace(/'/g, "\\'");
               return `
-                <div class="note-pill" onclick="app.lookupWord('${escapeHtml(plain)}','${lang}')">
-                  <span class="body-line ${langCls}">${formatStudyLine(n.word, lang, { lookup: false })}</span>
-                  ${n.ko ? `<span class="ko-line ko-trans" style="margin-top:0">${escapeHtml(n.ko)}</span>` : ''}
+                <div class="note-pill" onclick="event.stopPropagation();app.lookupWord('${escapeHtml(plain)}','${lang}')">
+                  <span class="font-extrabold ${langCls}">${formatStudyLine(n.word, lang, { lookup: false, blanks: false })}</span>
+                  ${n.ko ? `<span class="text-xs font-semibold text-[var(--muted)] ko-trans">${escapeHtml(n.ko)}</span>` : ''}
                 </div>
               `;
             }).join('')}
@@ -2863,168 +2931,115 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function renderKanjiSection(sec, lang) {
-      const rawItems = Array.isArray(sec.items) ? sec.items : [];
-      let heroChar = stripFurigana(sec.kanji || sec.char || sec.heroKanji || '').trim().charAt(0);
-      let hun = safeStr(sec.hun || sec.huneum || sec.meaning || sec.sub || '');
-      let on = isPlaceholderDash(sec.onyomi || sec.on) ? '' : safeStr(sec.onyomi || sec.on);
-      let kun = isPlaceholderDash(sec.kunyomi || sec.kun) ? '' : safeStr(sec.kunyomi || sec.kun);
+      const rawKanji = stripFurigana(sec.kanji || '').trim();
+      const kChar = rawKanji.charAt(0) || '漢';
+      const meta = lookupKanjiMeta(kChar) || {};
+      const hun = safeStr(sec.hun || sec.meaning || meta.hun);
+      const onyomi = isPlaceholderDash(sec.onyomi || sec.on) ? (meta.on || '') : safeStr(sec.onyomi || sec.on || meta.on);
+      const kunyomi = isPlaceholderDash(sec.kunyomi || sec.kun) ? (meta.kun || '') : safeStr(sec.kunyomi || sec.kun || meta.kun);
+      const items = Array.isArray(sec.items) ? sec.items : [];
 
-      let wordItems = rawItems.slice();
-      if (!heroChar && wordItems.length) {
-        const firstW = stripFurigana(wordItems[0].kanji || wordItems[0].word || wordItems[0].term || '').trim();
-        if (firstW.length === 1 && !wordItems[0].examples && (wordItems[0].onyomi || wordItems[0].kunyomi || wordItems[0].hun)) {
-          heroChar = firstW;
-          hun = hun || safeStr(wordItems[0].hun || wordItems[0].ko || wordItems[0].mean);
-          on = on || (isPlaceholderDash(wordItems[0].onyomi || wordItems[0].on) ? '' : safeStr(wordItems[0].onyomi || wordItems[0].on));
-          kun = kun || (isPlaceholderDash(wordItems[0].kunyomi || wordItems[0].kun) ? '' : safeStr(wordItems[0].kunyomi || wordItems[0].kun));
-          wordItems = wordItems.slice(1);
-        } else if (firstW) {
-          const kanjis = firstW.match(/[一-龯]/g) || [];
-          heroChar = kanjis[0] || firstW.charAt(0);
-        }
-      }
-
-      const meta = heroChar ? lookupKanjiMeta(heroChar) : null;
-      if (meta) {
-        if (!hun && meta.hun) hun = meta.hun;
-        if (!on && meta.on && !isPlaceholderDash(meta.on)) on = meta.on;
-        if (!kun && meta.kun && !isPlaceholderDash(meta.kun)) kun = meta.kun;
-      }
-
-      const heroHtml = heroChar ? `
-        <div class="kanji-hero-box mb-3">
-          <div class="kanji-hero-char cursor-pointer" onclick="app.lookupWord('${escapeHtml(heroChar)}','ja')">${escapeHtml(heroChar)}</div>
-          <div class="flex-1 min-w-0 space-y-1.5">
-            ${hun ? `<div class="headword-title">${escapeHtml(hun)}</div>` : ''}
-            <div class="flex flex-wrap gap-1.5 text-xs font-extrabold">
-              ${on ? `<span class="px-2.5 py-1 rounded-lg bg-[var(--sub)] border border-[var(--line)]">음독: <span class="jp-text">${escapeHtml(on)}</span></span>` : ''}
-              ${kun ? `<span class="px-2.5 py-1 rounded-lg bg-[var(--sub)] border border-[var(--line)]">훈독: <span class="jp-text">${escapeHtml(kun)}</span></span>` : ''}
+      return `
+        <div class="space-y-3">
+          <div class="kanji-hero-box">
+            <button type="button" class="kanji-hero-char" onclick="app.lookupWord('${escapeHtml(kChar)}','ja')" title="사전에서 보기">${escapeHtml(kChar)}</button>
+            <div class="min-w-0 flex-1 space-y-1">
+              ${hun ? `<div class="headword-title course-acc-text">${escapeHtml(hun)}</div>` : ''}
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-[var(--muted)] jp-text">
+                ${onyomi ? `<span>음독: <strong class="text-[var(--ink)]">${escapeHtml(onyomi)}</strong></span>` : ''}
+                ${kunyomi ? `<span>훈독: <strong class="text-[var(--ink)]">${escapeHtml(kunyomi)}</strong></span>` : ''}
+              </div>
             </div>
           </div>
+          ${items.length ? `
+            <div class="space-y-2.5">
+              ${items.map((it, idx) => {
+                const word = safeStr(it.word || it.expr || it.ja || it.term);
+                const ko = safeStr(it.ko || it.kr || it.mean);
+                const exs = normalizeExampleItems(it);
+                return `
+                  <div class="inner-box">
+                    <div class="flex items-baseline flex-wrap gap-2">
+                      <span class="font-extrabold course-acc-text">${idx + 1}.</span>
+                      <span class="headword-title jp-text">${formatStudyLine(word, 'ja')}</span>
+                      ${ko ? `<span class="body-line course-acc-text ko-trans">${escapeHtml(ko)}</span>` : ''}
+                    </div>
+                    ${renderExamplesHtml(exs, 'ja')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
         </div>
-      ` : '';
-
-      const wordsHtml = wordItems.map((it) => {
-        let w = safeStr(it.word || it.term || it.ja || it.jp || it.vocab || it.expr || '');
-        const rawK = safeStr(it.kanji || '');
-        if (!w && rawK.length > 1) w = rawK;
-
-        const furi = safeStr(it.furi || it.reading || it.yomi || '');
-        const ko = safeStr(it.ko || it.kr || it.mean || it.meaning || '');
-        const exs = normalizeExampleItems(it);
-
-        if ((!w || stripFurigana(w) === heroChar) && heroChar && exs.length && exs[0].main) {
-          const mRuby = exs[0].main.match(new RegExp(`[一-龯]*${heroChar}[一-龯]*(?:\\[[^\\]]+\\])?[ぁ-ん]*`));
-          if (mRuby && stripFurigana(mRuby[0]).length > 1) {
-            w = mRuby[0];
-          }
-        }
-        if (!w && rawK) w = rawK;
-        if (furi && w && !w.includes('[') && !w.includes('<ruby>') && /[一-龯]/.test(w)) {
-          w = `${w}[${furi}]`;
-        }
-
-        return `
-          <div class="inner-box">
-            <div class="flex items-baseline flex-wrap gap-2.5">
-              ${w ? `<span class="headword-title jp-text">${formatStudyLine(w, 'ja')}</span>` : ''}
-              ${ko ? `<span class="body-line course-acc-text">${escapeHtml(ko)}</span>` : ''}
-            </div>
-            ${renderExamplesHtml(exs, 'ja')}
-          </div>
-        `;
-      }).join('');
-
-      return heroHtml + `<div class="space-y-2.5">${wordsHtml}</div>`;
+      `;
     }
 
     function renderQuizSection(sec, lang) {
-      const items = Array.isArray(sec.items) ? sec.items : (Array.isArray(sec.questions) ? sec.questions : []);
-      const secTitle = stripFurigana(sec._resolvedTitle || sec.title || '');
-      const isReadingQuiz = /발음|읽어\s*보/.test(secTitle);
       const langCls = lang === 'ja' ? 'jp-text' : 'en-text';
+      const items = Array.isArray(sec.items) ? sec.items : [];
+      if (!items.length) return '';
 
       return `
         <div class="space-y-2.5">
           ${items.map((it, idx) => {
             if (typeof it === 'string') {
+              return `<div class="inner-box body-line ${langCls}">${formatStudyLine(it, lang)}</div>`;
+            }
+            const wordOnly = safeStr(it.word || it.kanji);
+            const qRaw = safeStr(it.q || it.question || it.prompt || it.text || it.ja || it.en);
+            const ans = safeStr(it.ans || it.answer || it.blank || it.target);
+            const ko = safeStr(it.ko || it.kr || it.mean);
+
+            // 1. Word pronunciation reading quiz (word + optional meaning -> reading answer)
+            if (wordOnly && ans && !qRaw) {
+              const plainWord = stripFurigana(wordOnly);
               return `
-                <div class="inner-box body-line ${langCls}">
-                  <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
-                  ${formatStudyLine(it, lang)}
+                <div class="inner-box flex items-center justify-between gap-3 flex-wrap">
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <span class="font-extrabold course-acc-text">${idx + 1}.</span>
+                    <span class="headword-title ${langCls} w-tok" onclick="app.lookupWord('${escapeHtml(plainWord.replace(/'/g, "\\'"))}','${lang}')">${escapeHtml(plainWord)}</span>
+                    ${ko ? `<span class="ko-line ko-trans">(${escapeHtml(ko)})</span>` : ''}
+                  </div>
+                  <button type="button" class="quiz-blank ${langCls}" onclick="event.stopPropagation();app.toggleBlank(this)">
+                    <span class="qb-ans">${formatStudyLine(ans, lang, { lookup: false, blanks: false })}</span>
+                  </button>
                 </div>
               `;
             }
 
-            let rawPrompt = safeStr(it.q || it.question || it.prompt || it.word || it.term || '');
-            let rawKo = safeStr(it.ko || it.kr || it.mean || it.meaning || it.sub || '');
-            let rawAns = safeStr(
-              it.ans || it.answer || it.a || it.target || it.solution ||
-              it.reading || it.yomi || it.pron || it.furi || it.furigana || it.kana ||
-              (Array.isArray(it.blanks) ? it.blanks.join(', ') : it.blank) || ''
-            );
-
-            const targetCand = safeStr(it.en || it.ja || it.jp || it.sentence || it.text || '');
-            if (!rawPrompt && rawKo && targetCand) {
-              rawPrompt = rawKo;
-              rawKo = '';
-              if (!rawAns) rawAns = targetCand;
-            } else if (rawPrompt && !rawAns && targetCand && targetCand !== rawPrompt) {
-              rawAns = targetCand;
+            // 2. Inline fill-in-the-blank sentence ({{...}} or [[...]] or underscore placeholder with ans)
+            let inlineSentence = qRaw;
+            if (ans && inlineSentence && !/\{\{[\s\S]+?\}\}|\[\[[\s\S]+?\]\]/.test(inlineSentence) && /(?:_{2,}|（\s*）|\(\s*\)|\[\s*\])/.test(inlineSentence)) {
+              inlineSentence = inlineSentence.replace(/(?:_{2,}|（\s*）|\(\s*\)|\[\s*\])/, `{{${ans}}}`);
             }
-
-            if (isReadingQuiz) {
-              if (!rawAns) {
-                const emb = extractFuriganaReading(rawPrompt || targetCand);
-                if (emb) rawAns = emb;
-                else {
-                  const lk = lookupWordData(stripFurigana(rawPrompt || targetCand), 'ja');
-                  if (lk && lk.reading) rawAns = lk.reading;
-                }
-              }
-              rawPrompt = stripFurigana(rawPrompt || targetCand);
-            }
-
-            const hasInlineMarker = /\{\{[\s\S]+?\}\}|\[\[[\s\S]+?\]\]/.test(rawPrompt);
-            if (hasInlineMarker) {
+            if (/\{\{[\s\S]+?\}\}|\[\[[\s\S]+?\]\]/.test(inlineSentence)) {
               return `
                 <div class="inner-box">
-                  <div class="body-line ${langCls}">
-                    <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
-                    ${formatStudyLine(rawPrompt, lang)}
+                  <div class="flex items-start gap-2">
+                    <span class="font-extrabold course-acc-text shrink-0 mt-0.5">${idx + 1}.</span>
+                    <div class="flex-1 min-w-0">
+                      <div class="body-line ${langCls}">${formatStudyLine(inlineSentence, lang)}</div>
+                      ${ko ? `<div class="ko-line ko-trans">${escapeHtml(ko)}</div>` : ''}
+                    </div>
                   </div>
-                  ${rawKo ? `<div class="ko-line ko-trans">${escapeHtml(rawKo)}</div>` : ''}
                 </div>
               `;
             }
 
-            if (/_{2,}|\(\s*\)/.test(rawPrompt) && rawAns) {
-              const merged = rawPrompt.replace(/\(\s*_{2,}\s*\)|_{2,}|\(\s*\)/, `{{${rawAns}}}`);
-              return `
-                <div class="inner-box">
-                  <div class="body-line ${langCls}">
-                    <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
-                    ${formatStudyLine(merged, lang)}
-                  </div>
-                  ${rawKo ? `<div class="ko-line ko-trans">${escapeHtml(rawKo)}</div>` : ''}
-                </div>
-              `;
-            }
-
-            const blankHtml = rawAns
-              ? `<button type="button" class="quiz-blank ${rawAns.length > 10 ? 'quiz-blank-wide' : ''}" onclick="event.stopPropagation();app.toggleBlank(this)"><span class="qb-ans ${langCls}">${formatStudyLine(rawAns, lang, { lookup: false, blanks: false })}</span></button>`
-              : '';
-
+            // 3. Prompt -> Full / phrase answer blank toggle (POWER Practice & Japanese writing quiz)
             return `
-              <div class="inner-box flex items-center justify-between gap-3 flex-wrap">
-                <div class="min-w-0 flex-1">
-                  <div class="body-line ${isReadingQuiz ? 'jp-text' : ''}">
-                    <span class="font-extrabold course-acc-text mr-1.5">${idx + 1}.</span>
-                    ${isReadingQuiz ? escapeHtml(rawPrompt) : formatStudyLine(rawPrompt || rawKo, lang)}
-                  </div>
-                  ${rawPrompt && rawKo ? `<div class="ko-line ko-trans">${escapeHtml(rawKo)}</div>` : ''}
+              <div class="inner-box space-y-2">
+                <div class="flex items-start gap-2">
+                  <span class="font-extrabold course-acc-text shrink-0">${idx + 1}.</span>
+                  <div class="body-line flex-1 min-w-0">${escapeHtml(qRaw || ko)}</div>
                 </div>
-                ${blankHtml}
+                ${ans ? `
+                  <div class="pl-5">
+                    <button type="button" class="quiz-blank quiz-blank-wide ${langCls}" onclick="event.stopPropagation();app.toggleBlank(this)">
+                      <span class="qb-ans">${formatStudyLine(ans, lang, { lookup: false, blanks: false })}</span>
+                    </button>
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('')}
@@ -3147,14 +3162,27 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               const expr = safeStr(it.expr || it.word || it.term || it.en || it.ja);
               const def = safeStr(it.def || it.enDef || it.desc);
               const ko = safeStr(it.ko || it.kr || it.mean);
+              const hasMeaning = Boolean(ko || def);
               return `
                 <div class="inner-box">
                   <div class="flex items-baseline flex-wrap gap-2">
                     <span class="font-extrabold course-acc-text">${idx + 1}.</span>
                     <span class="headword-title ${langCls}">${formatStudyLine(expr, lang)}</span>
-                    ${ko ? `<span class="body-line course-acc-text">${escapeHtml(ko)}</span>` : ''}
                   </div>
-                  ${def ? `<div class="ko-line ${langCls}">${escapeHtml(def)}</div>` : ''}
+                  ${hasMeaning ? `
+                    <button type="button" class="expr-meaning-toggle" onclick="event.stopPropagation();app.toggleExprMeaning(this)" aria-expanded="false">
+                      <span class="expr-meaning-closed">💡 뜻 확인 (터치)</span>
+                      <span class="expr-meaning-open">
+                        <span class="flex items-start justify-between gap-2">
+                          <span class="min-w-0 flex-1">
+                            ${ko ? `<span class="block body-line course-acc-text">${escapeHtml(ko)}</span>` : ''}
+                            ${def ? `<span class="block ko-line ${langCls}" style="margin-top:${ko ? '0.18rem' : '0'}">${escapeHtml(def)}</span>` : ''}
+                          </span>
+                          <span class="text-[11px] font-extrabold text-[var(--muted)] shrink-0">숨기기 ▲</span>
+                        </span>
+                      </span>
+                    </button>
+                  ` : ''}
                 </div>
               `;
             }).join('')}
@@ -3367,16 +3395,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       return `
         <div class="space-y-3 course-theme-${cid}" style="${getCourseThemeStyle(cid)}">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <button type="button" onclick="app.openCourse('${cid}')" class="tb-btn px-3 py-1.5 text-xs">← 목록</button>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" onclick="app.toggleHideKo()" class="tb-btn px-2.5 py-1.5 text-xs ${state.hideKo ? 'border-[var(--acc)] text-[var(--acc)]' : ''}">
-                ${state.hideKo ? '👁 해석 보기' : '🙈 해석 가리기'}
-              </button>
-              <button type="button" onclick="app.toggleInkActive()" class="tb-btn px-2.5 py-1.5 text-xs ${state.inkUI.active ? 'border-[var(--acc)] text-[var(--acc)]' : ''}">✏️ 필기</button>
-              <button type="button" onclick="app.openPhotoModal('${cid}','${escapeHtml(les.id)}')" class="tb-btn px-2.5 py-1.5 text-xs">📸 사진 추가</button>
-              <button type="button" onclick="app.openEditMetaModal('${cid}','${escapeHtml(les.id)}')" class="tb-btn px-2.5 py-1.5 text-xs">✎수정</button>
-            </div>
+          <div class="flex items-center justify-end gap-1.5 flex-wrap">
+            <button type="button" onclick="app.toggleHideKo()" class="tb-btn px-2.5 py-1.5 text-xs ${state.hideKo ? 'border-[var(--acc)] text-[var(--acc)]' : ''}">
+              ${state.hideKo ? '👁 해석 보기' : '🙈 해석 가리기'}
+            </button>
+            <button type="button" onclick="app.toggleInkActive()" class="tb-btn px-2.5 py-1.5 text-xs ${state.inkUI.active ? 'border-[var(--acc)] text-[var(--acc)]' : ''}">✏️ 필기</button>
+            <button type="button" onclick="app.openPhotoModal('${cid}','${escapeHtml(les.id)}')" class="tb-btn px-2.5 py-1.5 text-xs">📸 사진 추가</button>
+            <button type="button" onclick="app.openEditMetaModal('${cid}','${escapeHtml(les.id)}')" class="tb-btn px-2.5 py-1.5 text-xs">✎수정</button>
           </div>
 
           <div id="lesson-canvas-wrap" class="study-root ${state.hideKo ? 'hide-ko' : ''} space-y-4">
@@ -3396,8 +3421,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             ${preparedSections.map((sec, sIdx) => {
               const numStr = String(sIdx + 1).padStart(2, '0');
               const sTitle = sec._resolvedTitle || '';
-              const isQuiz = ['quiz', 'practice', 'blank', 'drill'].includes(safeStr(sec.type).toLowerCase()) ||
-                /power\s*practice|발음을?\s*적어|문장을.*쓰고|연습문제|빈칸/i.test(stripFurigana(sTitle));
+              const secTypeLow = safeStr(sec.type).toLowerCase();
+              const plainSecTitle = stripFurigana(sTitle);
+              const isQuiz = ['quiz', 'practice', 'blank', 'drill'].includes(secTypeLow) ||
+                /power\s*practice|발음을?\s*적어|문장을.*쓰고|연습문제|빈칸/i.test(plainSecTitle);
+              const isExprSec = secTypeLow === 'expressions' || /power\s*expressions/i.test(plainSecTitle);
               return `
                 <section class="sec-card">
                   <div class="sec-head">
@@ -3409,6 +3437,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                       ${sec.desc ? `<div class="sec-desc">${escapeHtml(sec.desc)}</div>` : ''}
                     </div>
                     ${isQuiz ? `<button type="button" onclick="app.toggleSectionBlanks(this)" class="tb-btn px-2.5 py-1 text-xs">정답 전체 보기</button>` : ''}
+                    ${!isQuiz && isExprSec ? `<button type="button" onclick="app.toggleSectionExprMeanings(this)" class="tb-btn px-2.5 py-1 text-xs expr-sec-toggle-btn">뜻 전체 보기</button>` : ''}
                   </div>
                   <div class="sec-body">
                     ${renderSectionBody(sec, cid)}
@@ -3844,48 +3873,65 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           const ordered = [];
           const seen = new Set();
           primary.forEach((item) => {
-            if (item && byId.has(item.id) && !seen.has(item.id)) {
+            if (item && item.id && byId.has(item.id) && !seen.has(item.id)) {
               ordered.push(byId.get(item.id));
               seen.add(item.id);
             }
           });
-          for (const [id, val] of byId.entries()) {
-            if (!seen.has(id)) ordered.push(val);
-          }
+          byId.forEach((val, id) => {
+            if (!seen.has(id)) {
+              ordered.push(val);
+              seen.add(id);
+            }
+          });
           state.lessons[cid] = ordered;
           state.lessonOrderAt[cid] = Math.max(state.lessonOrderAt[cid] || 0, remoteOrderAt[cid] || 0);
         });
 
         const vocabMap = new Map();
-        [].concat(remote.vocab || [], state.vocab || []).forEach((v) => {
-          if (v && v.id) vocabMap.set(v.id, v);
+        const remoteVocab = Array.isArray(remote.vocab) ? remote.vocab : [];
+        remoteVocab.concat(state.vocab || []).forEach((v) => {
+          if (!v || !v.word) return;
+          const key = `${v.lang || 'en'}:${String(v.word).toLowerCase()}`;
+          const prev = vocabMap.get(key);
+          if (!prev || (v.addedAt || 0) >= (prev.addedAt || 0)) {
+            vocabMap.set(key, v);
+          }
         });
         state.vocab = Array.from(vocabMap.values()).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
 
+        const mergedInks = Object.assign({}, remote.inks || {}, state.inks || {});
+        Object.keys(mergedDeleted).forEach((delId) => { delete mergedInks[delId]; });
+        state.inks = mergedInks;
+
         if (pushChanges) {
-          await fetch(endpoint, {
+          const putPayload = {
+            updatedAt: Date.now(),
+            lessons: state.lessons,
+            lessonOrderAt: state.lessonOrderAt,
+            deletedIds: state.deletedIds,
+            vocab: state.vocab,
+            inks: state.inks
+          };
+          const putRes = await fetch(endpoint, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              lessons: state.lessons,
-              deletedIds: state.deletedIds,
-              lessonOrderAt: state.lessonOrderAt,
-              vocab: state.vocab,
-              updatedAt: Date.now()
-            })
+            body: JSON.stringify(putPayload)
           });
+          if (!putRes.ok) throw new Error('PUT HTTP ' + putRes.status);
         }
 
         state.syncState = 'ok';
         state.lastSyncAt = Date.now();
         saveLocalState();
+        updateSyncDot();
+        if (msgEl) msgEl.textContent = `🟢 동기화 완료 (${new Date().toLocaleTimeString('ko-KR')})`;
         render();
-        if (msgEl) msgEl.textContent = '🟢 실시간 동기화 완료 (' + new Date().toLocaleTimeString() + ')';
         return true;
       } catch (err) {
         state.syncState = 'err';
         updateSyncDot();
-        if (msgEl) msgEl.textContent = '🔴 동기화 오류: 주소를 확인해 주세요.';
+        if (msgEl) msgEl.textContent = '🔴 동기화 실패: ' + (err.message || '주소를 확인해 주세요.');
         return false;
       }
     }
@@ -4249,9 +4295,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return list;
     }
 
-    async function invokeGeminiRoute(route, apiKey, bodyObj, timeoutMs = 75000) {
+    async function invokeGeminiRoute(route, apiKey, bodyObj, timeoutMs = 55000, externalSignal = null) {
       const spec = buildGeminiFetchSpec(route, apiKey);
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      let abortedByUser = false;
+      const onExtAbort = () => {
+        abortedByUser = true;
+        if (ctrl) ctrl.abort();
+      };
+      if (externalSignal) {
+        if (externalSignal.aborted) {
+          return { ok: false, status: 0, data: null, netErr: 'USER_ABORTED', userAborted: true };
+        }
+        externalSignal.addEventListener('abort', onExtAbort, { once: true });
+      }
       const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
       try {
         const resp = await fetch(spec.url, {
@@ -4266,17 +4323,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         } catch (e) {
           data = null;
         }
-        return { ok: resp.ok, status: resp.status, data, netErr: '' };
+        return { ok: resp.ok, status: resp.status, data, netErr: '', userAborted: false };
       } catch (err) {
+        if (abortedByUser || (externalSignal && externalSignal.aborted)) {
+          return { ok: false, status: 0, data: null, netErr: 'USER_ABORTED', userAborted: true };
+        }
         const isTimeout = err && err.name === 'AbortError';
         return {
           ok: false,
           status: 0,
           data: null,
-          netErr: isTimeout ? '응답 시간 초과' : (safeStr(err && err.message) || '네트워크 연결 오류')
+          netErr: isTimeout ? '응답 시간 초과' : (safeStr(err && err.message) || '네트워크 연결 오류'),
+          userAborted: false
         };
       } finally {
         if (timer) clearTimeout(timer);
+        if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
       }
     }
 
@@ -4511,85 +4573,274 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       throw err;
     }
 
-    async function callGeminiVisionJson(apiKey, parts, mode, onStatus) {
+    // Locks onto 1 working transport + at most 2 fast candidate models so multi-page conversion NEVER enters a 10-minute retry loop
+    async function resolveCompactRoutesForConversion(apiKey, normMode) {
+      const sig = getKeySig(apiKey);
+      let singleTransport = null;
+
+      const cached = state._verifiedRoutes && state._verifiedRoutes[normMode];
+      if (cached && cached.keySig === sig && cached.transport) {
+        singleTransport = cached.transport;
+      }
+
+      if (!singleTransport && !(state._aiStudioModels && state._aiStudioModels[sig] instanceof Set)) {
+        const prefTr = /^AQ/i.test(apiKey) ? 'header' : 'query';
+        const altTr = prefTr === 'header' ? 'query' : 'header';
+        const [p1, p2] = await Promise.all([
+          fetchAiStudioModelSet(apiKey, prefTr, 2500),
+          fetchAiStudioModelSet(apiKey, altTr, 2500)
+        ]);
+        const okProbe = (p1.ok && p1.models && p1.models.size > 0) ? p1 : ((p2.ok && p2.models && p2.models.size > 0) ? p2 : null);
+        if (okProbe) {
+          state._aiStudioModels[sig] = okProbe.models;
+          singleTransport = okProbe.transport;
+        }
+      }
+
+      let allRoutes = getDirectRoutesForMode(apiKey, normMode);
+      if (singleTransport && state._aiStudioModels && state._aiStudioModels[sig] instanceof Set) {
+        allRoutes = allRoutes.filter((r) => r.gateway === 'aistudio' && r.transport === singleTransport);
+      } else {
+        // Deduplicate models so we don't try both header and query for 7 models sequentially
+        const prefTr = /^AQ/i.test(apiKey) ? 'header' : 'query';
+        const primary = allRoutes.filter((r) => r.transport === prefTr);
+        if (primary.length >= 2) allRoutes = primary;
+      }
+
+      // Cap to max 2 models (1 primary + 1 backup) to prevent multi-minute timeout cascades
+      return allRoutes.slice(0, 2);
+    }
+
+    // Splits 4+ textbook pages into 2~3 page spreads so all chunks convert in parallel within ~15-25s
+    function buildPhotoChunks(queue, isAppend = false) {
+      const n = queue.length;
+      if (n <= 3) return [queue.slice()];
+      if (n === 4) {
+        return isAppend ? [queue.slice(0, 2), queue.slice(2, 4)] : [queue.slice(0, 3), queue.slice(3, 4)];
+      }
+      if (n === 5) return [queue.slice(0, 3), queue.slice(3, 5)];
+      if (n === 6) return [queue.slice(0, 3), queue.slice(3, 6)];
+      if (n === 7) return [queue.slice(0, 3), queue.slice(3, 5), queue.slice(5, 7)];
+      if (n === 8) return [queue.slice(0, 3), queue.slice(3, 5), queue.slice(5, 8)];
+
+      const chunks = [queue.slice(0, 3)];
+      for (let i = 3; i < n; i += 3) {
+        chunks.push(queue.slice(i, i + 3));
+      }
+      return chunks;
+    }
+
+    function hasMeaningfulSectionContent(sec) {
+      if (!sec || typeof sec !== 'object') return false;
+      if (safeStr(sec.en || sec.ja || sec.text || sec.body || sec.kanji)) return true;
+      if (Array.isArray(sec.lines) && sec.lines.length > 0) return true;
+      if (Array.isArray(sec.items) && sec.items.length > 0) return true;
+      if (Array.isArray(sec.paragraphs) && sec.paragraphs.length > 0) return true;
+      if (Array.isArray(sec.notes) && sec.notes.length > 0) return true;
+      return false;
+    }
+
+    function mergeChunkPayloads(chunkPayloads, cid, firstBadge) {
+      let badge = '';
+      let title = '';
+      let sub = '';
+      const mergedSections = [];
+
+      chunkPayloads.forEach((raw) => {
+        const p = unwrapLessonPayload(raw);
+        if (!badge && safeStr(p.badge)) badge = safeStr(p.badge);
+        const candTitle = safeStr(p.title);
+        if (!title && candTitle && !/^(새\s*회차|untitled|lesson)$/i.test(candTitle)) {
+          title = candTitle;
+        }
+        if (!sub && safeStr(p.sub)) sub = safeStr(p.sub);
+
+        const secs = Array.isArray(p.sections) ? p.sections : [];
+        secs.forEach((sec) => {
+          if (!hasMeaningfulSectionContent(sec)) return;
+          const prev = mergedSections.length ? mergedSections[mergedSections.length - 1] : null;
+          if (prev) {
+            const prevType = safeStr(prev.type).toLowerCase();
+            const curType = safeStr(sec.type).toLowerCase();
+            const prevTitle = stripFurigana(prev.title || '').trim().toLowerCase();
+            const curTitle = stripFurigana(sec.title || '').trim().toLowerCase();
+
+            // Merge dialog + separate Korean translation page if split across chunks
+            if (prevType === 'dialog' && curType === 'dialog' && Array.isArray(prev.lines) && Array.isArray(sec.lines)) {
+              const prevMissingKo = prev.lines.every((l) => !safeStr(l && l.ko));
+              const curOnlyKo = sec.lines.every((l) => !safeStr(l && (l.en || l.ja)) && safeStr(l && l.ko));
+              if (prevMissingKo && curOnlyKo) {
+                sec.lines.forEach((kl, idx) => {
+                  if (prev.lines[idx]) prev.lines[idx].ko = safeStr(kl.ko);
+                });
+                if (Array.isArray(sec.notes) && sec.notes.length) {
+                  prev.notes = (prev.notes || []).concat(sec.notes);
+                }
+                return;
+              }
+            }
+
+            // Merge multi-page sections with identical type & title (e.g., POWER Note spanning 2 pages)
+            if (
+              prevType && prevType === curType &&
+              prevTitle && prevTitle === curTitle &&
+              prevType !== 'quiz' && prevType !== 'kanji'
+            ) {
+              if (Array.isArray(sec.items) && sec.items.length) {
+                prev.items = (prev.items || []).concat(sec.items);
+              }
+              if (Array.isArray(sec.lines) && sec.lines.length) {
+                prev.lines = (prev.lines || []).concat(sec.lines);
+              }
+              if (Array.isArray(sec.notes) && sec.notes.length) {
+                prev.notes = (prev.notes || []).concat(sec.notes);
+              }
+              return;
+            }
+          }
+          mergedSections.push(sec);
+        });
+      });
+
+      return {
+        badge: badge || firstBadge,
+        title: title || '새 회차',
+        sub,
+        sections: mergedSections
+      };
+    }
+
+    async function callGeminiSingleChunk(apiKey, routes, parts, mMeta, abortSignal) {
+      const track = createRouteTracker();
+
+      for (let i = 0; i < routes.length; i++) {
+        const route = routes[i];
+        if (shouldSkipRoute(route, track)) continue;
+        if (abortSignal && abortSignal.aborted) {
+          const abErr = new Error('변환이 취소되었습니다.');
+          abErr.userAborted = true;
+          throw abErr;
+        }
+
+        const genCfg = {
+          responseMimeType: 'application/json',
+          maxOutputTokens: mMeta.maxOutputTokens
+        };
+        if (route.thinking) genCfg.thinkingConfig = route.thinking;
+
+        let res = await invokeGeminiRoute(route, apiKey, {
+          contents: [{ role: 'user', parts }],
+          generationConfig: genCfg
+        }, mMeta.timeoutMs, abortSignal);
+
+        if (res.userAborted) {
+          const abErr = new Error('변환이 취소되었습니다.');
+          abErr.userAborted = true;
+          throw abErr;
+        }
+
+        // Automatic 1.8s backoff retry if free-tier burst RPM (429) or transient 503 occurs
+        if (!res.ok && (res.status === 429 || res.status === 503)) {
+          await new Promise((r) => setTimeout(r, 1800));
+          if (abortSignal && abortSignal.aborted) {
+            const abErr = new Error('변환이 취소되었습니다.');
+            abErr.userAborted = true;
+            throw abErr;
+          }
+          res = await invokeGeminiRoute(route, apiKey, {
+            contents: [{ role: 'user', parts }],
+            generationConfig: genCfg
+          }, mMeta.timeoutMs, abortSignal);
+        }
+
+        if (!res.ok && res.status === 400 && route.thinking) {
+          const firstErr = safeStr(res.data && res.data.error && res.data.error.message);
+          if (/thinking|Unknown name|INVALID_ARGUMENT/i.test(firstErr) && !/API key not valid/i.test(firstErr)) {
+            res = await invokeGeminiRoute(route, apiKey, {
+              contents: [{ role: 'user', parts }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                maxOutputTokens: mMeta.maxOutputTokens
+              }
+            }, mMeta.timeoutMs, abortSignal);
+          }
+        }
+
+        if (res.ok && res.data) {
+          const textOut = extractTextFromGeminiData(res.data);
+          if (textOut) {
+            state._verifiedRoutes[route.mode] = route;
+            saveLocalState();
+            return extractJsonFromModelText(textOut);
+          }
+        }
+
+        const errInfo = extractGeminiErrorDetail(res);
+        if (/payload size exceeds|Request Entity Too Large/i.test(errInfo.combined) || res.status === 413) {
+          throw new Error('사진 전체 용량이 너무 큽니다. 사진을 나누어 변환해 주세요.');
+        }
+        classifyAndRecordRouteFailure(route, errInfo, track);
+      }
+
+      throw new Error(formatFriendlyGeminiError(apiKey, track));
+    }
+
+    async function callGeminiVisionChunked(apiKey, photoChunks, buildPromptFn, mode, onStatus, abortSignal) {
       const fmtCheck = validateApiKeyFormat(apiKey);
       if (!fmtCheck.ok) throw new Error(fmtCheck.msg);
 
       const normMode = normalizeAiMode(mode);
-      const sig = getKeySig(apiKey);
       const mMeta = AI_MODE_META[normMode] || AI_MODE_META.fast;
+      const totalChunks = photoChunks.length;
+      let doneChunks = 0;
 
       const startedAt = Date.now();
       const updateTimer = () => {
         if (typeof onStatus !== 'function') return;
         const sec = ((Date.now() - startedAt) / 1000).toFixed(1);
-        onStatus(`${mMeta.label} 변환 중... (${sec}초)`);
+        if (totalChunks > 1) {
+          onStatus(`${mMeta.label} 병렬 변환 중... (${doneChunks}/${totalChunks}묶음 완료 · ${sec}초)`);
+        } else {
+          onStatus(`${mMeta.label} 변환 중... (${sec}초)`);
+        }
       };
       updateTimer();
       const timerId = setInterval(updateTimer, 300);
 
       try {
-        if (!(state._verifiedRoutes && state._verifiedRoutes[normMode] && state._verifiedRoutes[normMode].keySig === sig)) {
-          const prefTr = /^AQ/i.test(apiKey) ? 'header' : 'query';
-          const altTr = prefTr === 'header' ? 'query' : 'header';
-          const [p1, p2] = await Promise.all([
-            fetchAiStudioModelSet(apiKey, prefTr, 2500),
-            fetchAiStudioModelSet(apiKey, altTr, 2500)
-          ]);
-          const okProbe = (p1.ok && p1.models && p1.models.size > 0) ? p1 : ((p2.ok && p2.models && p2.models.size > 0) ? p2 : null);
-          if (okProbe) {
-            state._aiStudioModels[sig] = okProbe.models;
-          }
+        const routes = await resolveCompactRoutesForConversion(apiKey, normMode);
+        if (!routes.length) {
+          throw new Error('사용 가능한 AI 변환 경로를 찾지 못했습니다. ⚙️ 설정에서 [🔌 키 연결 확인]을 먼저 실행해 주세요.');
         }
 
-        const routes = getDirectRoutesForMode(apiKey, normMode);
-        const track = createRouteTracker();
+        const results = new Array(totalChunks);
+        const maxConcurrency = 3;
+        let cursor = 0;
 
-        for (let i = 0; i < routes.length; i++) {
-          const route = routes[i];
-          if (shouldSkipRoute(route, track)) continue;
+        const worker = async () => {
+          while (cursor < totalChunks) {
+            const idx = cursor++;
+            const chunkPhotos = photoChunks[idx];
+            const promptText = buildPromptFn(idx, totalChunks);
+            const parts = chunkPhotos.map((p) => ({
+              inlineData: {
+                mimeType: normalizeImageMime(p.mimeType),
+                data: p.data
+              }
+            })).concat([{ text: promptText }]);
 
-          const genCfg = {
-            responseMimeType: 'application/json',
-            maxOutputTokens: mMeta.maxOutputTokens
-          };
-          if (route.thinking) genCfg.thinkingConfig = route.thinking;
-
-          let res = await invokeGeminiRoute(route, apiKey, {
-            contents: [{ role: 'user', parts }],
-            generationConfig: genCfg
-          }, mMeta.timeoutMs);
-
-          if (!res.ok && res.status === 400 && route.thinking) {
-            const firstErr = safeStr(res.data && res.data.error && res.data.error.message);
-            if (/thinking|Unknown name|INVALID_ARGUMENT/i.test(firstErr) && !/API key not valid/i.test(firstErr)) {
-              res = await invokeGeminiRoute(route, apiKey, {
-                contents: [{ role: 'user', parts }],
-                generationConfig: {
-                  responseMimeType: 'application/json',
-                  maxOutputTokens: mMeta.maxOutputTokens
-                }
-              }, mMeta.timeoutMs);
-            }
+            results[idx] = await callGeminiSingleChunk(apiKey, routes, parts, mMeta, abortSignal);
+            doneChunks++;
+            updateTimer();
           }
+        };
 
-          if (res.ok && res.data) {
-            const textOut = extractTextFromGeminiData(res.data);
-            if (textOut) {
-              state._verifiedRoutes[normMode] = route;
-              saveLocalState();
-              return extractJsonFromModelText(textOut);
-            }
-          }
-
-          const errInfo = extractGeminiErrorDetail(res);
-          if (/payload size exceeds|Request Entity Too Large/i.test(errInfo.combined) || res.status === 413) {
-            throw new Error('사진 전체 용량이 너무 큽니다. 사진을 4~5장씩 나누어 변환해 주세요.');
-          }
-          classifyAndRecordRouteFailure(route, errInfo, track);
+        const workers = [];
+        for (let w = 0; w < Math.min(maxConcurrency, totalChunks); w++) {
+          workers.push(worker());
         }
-
-        throw new Error(formatFriendlyGeminiError(apiKey, track));
+        await Promise.all(workers);
+        return results;
       } finally {
         clearInterval(timerId);
       }
@@ -4691,6 +4942,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const anyClosed = Array.from(blanks).some((b) => !b.classList.contains('is-open'));
         blanks.forEach((b) => b.classList.toggle('is-open', anyClosed));
         headerBtn.textContent = anyClosed ? '정답 전체 숨김' : '정답 전체 보기';
+      },
+
+      toggleExprMeaning(btn) {
+        if (!btn) return;
+        const isOpen = btn.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const sec = btn.closest('.sec-card');
+        if (sec) {
+          const allBtns = sec.querySelectorAll('.expr-meaning-toggle');
+          const hdrBtn = sec.querySelector('.expr-sec-toggle-btn');
+          if (hdrBtn && allBtns.length) {
+            const allOpen = Array.from(allBtns).every((b) => b.classList.contains('is-open'));
+            hdrBtn.textContent = allOpen ? '뜻 전체 숨김' : '뜻 전체 보기';
+          }
+        }
+      },
+
+      toggleSectionExprMeanings(headerBtn) {
+        const sec = headerBtn.closest('.sec-card');
+        if (!sec) return;
+        const boxes = sec.querySelectorAll('.expr-meaning-toggle');
+        const anyClosed = Array.from(boxes).some((b) => !b.classList.contains('is-open'));
+        boxes.forEach((b) => {
+          b.classList.toggle('is-open', anyClosed);
+          b.setAttribute('aria-expanded', anyClosed ? 'true' : 'false');
+        });
+        headerBtn.textContent = anyClosed ? '뜻 전체 숨김' : '뜻 전체 보기';
       },
 
       moveLesson(cid, lid, dir) {
@@ -5358,6 +5636,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       // Textbook Photo AI OCR
       openPhotoModal(cid, appendLessonId = null) {
+        if (state._photoAbortCtrl) {
+          try { state._photoAbortCtrl.abort(); } catch (e) { /* ignore */ }
+          state._photoAbortCtrl = null;
+        }
         state.courseId = cid || state.courseId;
         state.photoTargetLessonId = appendLessonId;
         state.photoQueue = [];
@@ -5371,9 +5653,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           msgEl.style.color = '';
           msgEl.textContent = '';
         }
+        const btn = document.getElementById('photo-run-btn');
+        if (btn) btn.disabled = false;
         const fInp = document.getElementById('photo-file-inp');
         if (fInp) fInp.value = '';
         document.getElementById('modal-photo').classList.remove('hidden');
+      },
+
+      cancelPhotoModal() {
+        if (state._photoAbortCtrl) {
+          try { state._photoAbortCtrl.abort(); } catch (e) { /* ignore */ }
+          state._photoAbortCtrl = null;
+          showToast('교재 변환을 취소했습니다.');
+        }
+        const btn = document.getElementById('photo-run-btn');
+        if (btn) btn.disabled = false;
+        this.closeModal('modal-photo');
       },
 
       renderPhotoPreviewGrid() {
@@ -5453,40 +5748,65 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (btn) btn.disabled = true;
         if (msgEl) {
           msgEl.style.color = '';
-          msgEl.textContent = `${mMeta.label} 변환 시작 중...`;
+          msgEl.textContent = `${mMeta.label} 이미지 최적화 중...`;
         }
+
+        if (state._photoAbortCtrl) {
+          try { state._photoAbortCtrl.abort(); } catch (e) { /* ignore */ }
+        }
+        const abortCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        state._photoAbortCtrl = abortCtrl;
 
         const list = state.lessons[cid] || [];
         const firstBadge = (list[0] && list[0].badge) ? list[0].badge : (cid === 'ja' ? '001> 26.07.02.목' : '001> 26.07.01.수');
 
-        const prompt = cid === 'en'
-          ? `Extract this EBS POWER ENGLISH lesson from the images into a single-line minified JSON object ONLY (no markdown fences, no extra indentation). Match badge style "${firstBadge}". Schema: {"badge":"string","title":"English Title","sub":"한국어 제목","sections":[{"type":"warmup","title":"POWER Warm-up","en":"...","ko":"..."},{"type":"expressions","title":"POWER Expressions","items":[{"expr":"...","def":"...","ko":"..."}]},{"type":"dialog","title":"POWER Dialog","lines":[{"spk":"...","en":"...","ko":"..."}],"notes":[{"word":"...","ko":"..."}]},{"type":"note","title":"POWER Note","items":[{"expr":"...","ko":"...","def":"...","examples":[{"spk":"A","text":"...","ko":"..."}]}]},{"type":"pattern","title":"POWER Pattern","items":[{"pattern":"...","ko":"...","examples":[{"text":"**...** ...","ko":"..."}]}]},{"type":"note","title":"POWER Vocab","items":[{"expr":"...","ko":"...","def":"...","examples":[{"text":"...","ko":"..."}]}]},{"type":"quiz","title":"POWER Practice","items":[{"q":"한국어 문장 (힌트)","ans":"English answer sentence from bottom ANSWERS."}]}]} Include only corners present in the photos.`
-          : `Extract this EBS 타노시이 중급 일본어 lesson from the images into a single-line minified JSON object ONLY (no markdown fences, no extra indentation). Write ALL Japanese kanji with bracket furigana like 漢字[かんじ] (except inside pronunciation-reading quiz prompts). Put each page's bottom 단어 box inside that corner's "notes" array (never create a standalone 단어 section). For fill-in-the-blank drills (口に馴染ませる), put {{정답}} in the blank using the bottom 정답 key. Match badge style "${firstBadge}". Schema: {"badge":"string","title":"日本語[にほんご]タイトル","sub":"한국어 제목","sections":[{"type":"stepping","title":"오늘의 징검다리","items":[{"ja":"...","ko":"..."}]},{"type":"dialog","title":"오늘의 회화","lines":[{"spk":"...","ja":"...","ko":"..."}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"grammar","title":"핵심 표현 · 문법","items":[{"expr":"～...","ko":"뜻","desc":"설명","examples":[{"spk":"A","text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"quiz","title":"口[くち]に馴染[なじ]ませる","items":[{"q":"빈칸에 {{정답}}을 넣은 일본어 문장","ko":"한국어 해석"}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"kanji","title":"오늘의 한자","kanji":"1글자 대표한자","hun":"훈음","onyomi":"음독","kunyomi":"훈독","items":[{"word":"単語[たんご]","ko":"뜻","examples":[{"text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"idiom","title":"いつもの日常[にちじょう]語[ご]","items":[{"expr":"...","ko":"...","examples":[{"spk":"A","text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"quiz","title":"다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.","items":[{"word":"漢字","ko":"뜻","ans":"히라가나 발음"}]},{"type":"quiz","title":"다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.","items":[{"q":"한국어 문장","ans":"日本語[にほんご] 정답 문장"}]}]} Include only corners present in the photos.`;
+        const buildPromptForChunk = (chunkIdx, totalChunks) => {
+          const partNote = totalChunks > 1
+            ? ` (Page batch ${chunkIdx + 1}/${totalChunks}: extract ONLY corners visible in these images; leave badge/title empty if cover header is not in this batch.)`
+            : '';
+
+          if (cid === 'en') {
+            return `Extract this EBS POWER ENGLISH lesson from the images into a single-line minified JSON object ONLY (no markdown fences).${partNote} Match badge style "${firstBadge}".
+CRITICAL RULES:
+1. POWER Expressions: match each expression with its exact English definition ("def") AND provide its accurate Korean meaning ("ko").
+2. POWER Note (often spans 2 pages where the next page continues with another expression without repeating the POWER Note title): extract EVERY expression, and inside "examples" include BOTH the A/B mini-dialog lines (spk:"A", spk:"B") AND EVERY standalone bullet example sentence (▸ ...) with its Korean translation that appears BELOW the A/B dialog (use spk:"" for standalone sentences). NEVER omit the standalone example sentence after A/B! Wrap key expressions in **...**.
+3. POWER Pattern & POWER Vocab: extract all bullet examples with English ("text") and Korean ("ko").
+4. POWER Practice: use the bottom ANSWERS box for "ans".
+Schema: {"badge":"string","title":"English Title","sub":"한국어 제목","sections":[{"type":"warmup","title":"POWER Warm-up","en":"...","ko":"..."},{"type":"expressions","title":"POWER Expressions","items":[{"expr":"...","def":"English definition","ko":"한국어 뜻"}]},{"type":"dialog","title":"POWER Dialog","lines":[{"spk":"...","en":"...","ko":"..."}],"notes":[{"word":"...","ko":"..."}]},{"type":"note","title":"POWER Note","items":[{"expr":"...","ko":"한국어 뜻","def":"English definition","examples":[{"spk":"A","text":"...","ko":"..."},{"spk":"B","text":"... **...** ...","ko":"..."},{"spk":"","text":"Standalone ▸ example sentence **...** after A/B","ko":"A/B 대화 아래 단독 추가 예문 해석"}]}]},{"type":"pattern","title":"POWER Pattern","items":[{"pattern":"...","ko":"...","examples":[{"spk":"","text":"**...** ...","ko":"..."}]}]},{"type":"note","title":"POWER Vocab","items":[{"expr":"...","ko":"...","def":"...","examples":[{"spk":"","text":"...","ko":"..."}]}]},{"type":"quiz","title":"POWER Practice","items":[{"q":"한국어 문장 (힌트)","ans":"English answer from ANSWERS"}]}]}`;
+          }
+
+          return `Extract this EBS 타노시이 중급 일본어 lesson from the images into a single-line minified JSON object ONLY (no markdown fences).${partNote} Match badge style "${firstBadge}".
+CRITICAL RULES:
+1. Write Japanese kanji with bracket furigana like 漢字[かんじ] (except inside pronunciation-reading quiz prompts "word").
+2. Put each page's bottom 단어 box into that corner's "notes" array (never create a standalone 단어 section).
+3. Include ALL example sentences (A/B dialogs AND standalone bullet examples with spk:"") and their Korean translations.
+4. For fill-in-the-blank drills (口に馴染ませる) and writing/reading quizzes, fill {{정답}} or "ans" accurately using the bottom 정답 key.
+Schema: {"badge":"string","title":"日本語[にほんご]タイトル","sub":"한국어 제목","sections":[{"type":"stepping","title":"오늘의 징검다리","items":[{"ja":"...","ko":"..."}]},{"type":"dialog","title":"오늘의 회화","lines":[{"spk":"...","ja":"...","ko":"..."}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"grammar","title":"핵심 표현 · 문법","items":[{"expr":"～...","ko":"뜻","desc":"설명","examples":[{"spk":"","text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"quiz","title":"口[くち]に馴染[なじ]ませる","items":[{"q":"빈칸에 {{정답}}을 넣은 일본어 문장","ko":"한국어 해석"}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"kanji","title":"오늘의 한자","kanji":"1글자 대표한자","hun":"훈음","onyomi":"음독","kunyomi":"훈독","items":[{"word":"単語[たんご]","ko":"뜻","examples":[{"spk":"","text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"idiom","title":"いつもの日常[にちじょう]語[ご]","items":[{"expr":"...","ko":"...","examples":[{"spk":"","text":"...","ko":"..."}]}],"notes":[{"word":"漢字[かんじ]","ko":"뜻"}]},{"type":"quiz","title":"다음 단어를 소리 내어 읽어 보고 발음을 적어 보세요.","items":[{"word":"漢字","ko":"뜻","ans":"히라가나 발음"}]},{"type":"quiz","title":"다음 문장을 일본어로 쓰고 소리 내어 읽어 보세요.","items":[{"q":"한국어 문장","ans":"日本語[にほんご] 정답 문장"}]}]}`;
+        };
 
         try {
           let workingQueue = state.photoQueue.slice();
           if (mode === 'fast') {
-            const fastDim = workingQueue.length >= 7 ? 960 : mMeta.imgMaxDim;
-            workingQueue = await Promise.all(workingQueue.map((p) => recompressPhotoItem(p, fastDim, mMeta.imgQuality)));
+            workingQueue = await Promise.all(workingQueue.map((p) => recompressPhotoItem(p, mMeta.imgMaxDim, mMeta.imgQuality)));
           } else {
             const totalChars = workingQueue.reduce((acc, p) => acc + (p.data ? p.data.length : 0), 0);
-            if (totalChars > 13 * 1024 * 1024) {
-              workingQueue = await Promise.all(workingQueue.map((p) => recompressPhotoItem(p, 1400, 0.78)));
+            if (totalChars > 10 * 1024 * 1024) {
+              workingQueue = await Promise.all(workingQueue.map((p) => recompressPhotoItem(p, mMeta.imgMaxDim, 0.80)));
             }
           }
 
-          const parts = workingQueue.map((p) => ({
-            inlineData: {
-              mimeType: normalizeImageMime(p.mimeType),
-              data: p.data
-            }
-          })).concat([{ text: prompt }]);
+          const photoChunks = buildPhotoChunks(workingQueue, !!state.photoTargetLessonId);
+          const chunkResults = await callGeminiVisionChunked(
+            cleanKey,
+            photoChunks,
+            buildPromptForChunk,
+            mode,
+            (st) => { if (msgEl) msgEl.textContent = st; },
+            abortCtrl ? abortCtrl.signal : null
+          );
 
-          const rawParsed = await callGeminiVisionJson(cleanKey, parts, mode, (st) => {
-            if (msgEl) msgEl.textContent = st;
-          });
-          const parsed = unwrapLessonPayload(rawParsed);
-          const extractedSections = Array.isArray(parsed.sections) ? parsed.sections : [];
+          const merged = mergeChunkPayloads(chunkResults, cid, firstBadge);
+          const extractedSections = Array.isArray(merged.sections) ? merged.sections : [];
           if (!extractedSections.length) {
             throw new Error('사진에서 교재 코너 내용을 추출하지 못했습니다. [🎯 정밀] 모드로 다시 시도해 주세요.');
           }
@@ -5500,9 +5820,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           } else {
             const newLesson = {
               id: cid + '_' + Date.now(),
-              badge: parsed.badge || firstBadge,
-              title: parsed.title || '새 회차',
-              sub: parsed.sub || '',
+              badge: merged.badge || firstBadge,
+              title: merged.title || '새 회차',
+              sub: merged.sub || '',
               updatedAt: Date.now(),
               sections: extractedSections
             };
@@ -5512,16 +5832,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           }
 
           saveLocalState();
+          state._photoAbortCtrl = null;
           this.closeModal('modal-photo');
           render();
           showToast('교재 변환 및 어휘 사전 자동 등록이 완료되었습니다!');
           if (state.fbUrl) syncWithFirebase(true);
         } catch (err) {
+          if (err && err.userAborted) return;
           if (msgEl) {
             msgEl.style.color = state.dark ? '#FCA5A5' : '#DC2626';
             msgEl.textContent = '🔴 변환 실패: ' + (err.message || 'API 키나 네트워크를 확인해 주세요.');
           }
         } finally {
+          state._photoAbortCtrl = null;
           if (btn) btn.disabled = false;
         }
       },
