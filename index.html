@@ -763,7 +763,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="EBS 어학당">
   <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
-  <meta id="meta-app-build" name="ebs-app-build" content="20261230.5">
+  <meta id="meta-app-build" name="ebs-app-build" content="20261230.7">
   <meta id="meta-sync-seed" name="ebs-sync-seed" content="eyJhcGlLZXkiOiIiLCJmYlVybCI6IiJ9">
   <title>EBS 오디오 어학당</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -899,6 +899,56 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     html.dark .tb-btn-acc { color: #0F172A; }
     .tb-btn-acc:hover { opacity: 0.92; }
     .tb-btn-acc:active { transform: scale(0.98); }
+    .tb-btn:disabled,
+    .tb-btn-acc:disabled {
+      opacity: 0.58;
+      cursor: wait;
+      transform: none !important;
+    }
+
+    .api-status-box {
+      padding: 0.62rem 0.75rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .api-status-box.is-info {
+      color: var(--muted);
+    }
+    .api-status-box.is-loading {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.12);
+      color: #B45309;
+    }
+    html.dark .api-status-box.is-loading {
+      border-color: #FBBF24;
+      background: rgba(251, 191, 36, 0.16);
+      color: #FDE68A;
+    }
+    .api-status-box.is-ok {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.13);
+      color: #065F46;
+    }
+    html.dark .api-status-box.is-ok {
+      border-color: #34D399;
+      background: rgba(52, 211, 153, 0.18);
+      color: #A7F3D0;
+    }
+    .api-status-box.is-err {
+      border-color: #EF4444;
+      background: rgba(239, 68, 68, 0.11);
+      color: #B91C1C;
+    }
+    html.dark .api-status-box.is-err {
+      border-color: #F87171;
+      background: rgba(248, 113, 113, 0.16);
+      color: #FECACA;
+    }
 
     /* Study Content Scaling & Consistent Typography Hierarchy */
     .study-root {
@@ -1341,7 +1391,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <h3 class="text-base font-extrabold">앱 설정 및 파일 관리</h3>
-          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.5</span>
+          <span id="set-build-ver-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[var(--sub)] text-[var(--muted)]">v20261230.7</span>
         </div>
         <button type="button" onclick="app.closeModal('modal-settings')" class="tb-btn w-7 h-7 text-xs">✕</button>
       </div>
@@ -1351,7 +1401,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <label class="font-extrabold block">🔑 Gemini API 키 (AIza / AQ 인증키 지원)</label>
           <button type="button" onclick="app.toggleApiKeyVisibility()" id="btn-toggle-key-vis" class="text-[11px] font-extrabold text-[var(--muted)] underline">키 보기</button>
         </div>
-        <input id="set-api-key" type="password" placeholder="AIza... 또는 AQ.Ab8..." autocomplete="off" autocapitalize="off" spellcheck="false" onchange="app.autoSaveApiKeyDraft(this.value)" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--card)] font-mono text-xs">
+        <input id="set-api-key" type="password" placeholder="AIza... 또는 AQ.Ab8..." autocomplete="off" autocapitalize="off" spellcheck="false" oninput="app.onApiKeyInput(this.value)" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--card)] font-mono text-xs">
         <div class="space-y-1.5 pt-0.5">
           <span class="font-extrabold text-[11px] text-[var(--muted)] block">교재 AI 변환 모드</span>
           <div class="grid grid-cols-2 gap-1.5">
@@ -1359,11 +1409,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <button type="button" id="set-mode-precise" onclick="app.setAiMode('precise')" class="tb-btn py-2 px-2.5 text-xs">🎯 정밀 (고화질)</button>
           </div>
         </div>
-        <div id="set-api-test-msg" class="text-[11px] font-bold text-[var(--muted)] leading-relaxed break-words"></div>
+        <div id="set-api-test-msg" class="api-status-box is-info">API 키를 입력하고 [🔌 키 연결 확인]을 눌러 주세요.</div>
         <div class="flex items-center justify-between gap-1.5 flex-wrap">
           <button type="button" onclick="app.toggleTheme()" class="tb-btn px-2.5 py-2 text-xs">🌓 음영 전환</button>
           <div class="flex items-center gap-1.5 ml-auto">
-            <button type="button" id="btn-test-api-key" onclick="app.testApiKeyNow()" class="tb-btn px-3 py-2 text-xs">🔌 키 연결 확인</button>
+            <button type="button" id="btn-test-api-key" onclick="app.testApiKeyNow()" class="tb-btn px-3 py-2 text-xs border-[var(--acc)] text-[var(--acc)]">🔌 키 연결 확인</button>
             <button type="button" onclick="app.saveSettingsApiKey()" class="tb-btn-acc px-3.5 py-2 text-xs">API 키 저장</button>
           </div>
         </div>
@@ -1575,7 +1625,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        1. Constants, Course Metadata & Starter Reference Lessons
        ========================================================================= */
-    const APP_BUILD = '20261230.5';
+    const APP_BUILD = '20261230.7';
     const STORAGE_KEY = 'ebs_lang_studio_v3';
     const DICT_DB_NAME = 'ebs_ext_dict_db_v1';
     const DICT_STORE_NAME = 'dict_packs';
@@ -2341,6 +2391,104 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* =========================================================================
        5. Offline Dictionary (.txt IndexedDB + Automatic Lesson Word Index)
        ========================================================================= */
+    function openDictDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB 미지원'));
+          return;
+        }
+        const req = indexedDB.open(DICT_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DICT_STORE_NAME)) {
+            db.createObjectStore(DICT_STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('IndexedDB 열기 실패'));
+      });
+    }
+
+    function parseTxtDictContent(text) {
+      const lines = String(text || '').split(/\r?\n/);
+      let added = 0;
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || line.startsWith('#') || line.startsWith('//')) continue;
+
+        let parts = line.includes('\t') ? line.split('\t') : line.split(':');
+        parts = parts.map((p) => p.trim());
+        if (parts.length < 2) continue;
+
+        const head = parts[0];
+        if (!head) continue;
+
+        if (parts.length >= 4 && head.length === 1 && /[一-龯]/.test(head)) {
+          const hun = parts[1];
+          const on = isPlaceholderDash(parts[2]) ? '' : parts[2];
+          const kun = isPlaceholderDash(parts[3]) ? '' : parts[3];
+          runtimeDict.extKanji.set(head, { hun, on, kun });
+          mergeDictEntry(runtimeDict.extJa, head, {
+            reading: [on ? `음독 ${on}` : '', kun ? `훈독 ${kun}` : ''].filter(Boolean).join(' · '),
+            ko: hun
+          });
+          added++;
+          continue;
+        }
+
+        const isJa = /[一-龯ぁ-んァ-ヴー]/.test(head);
+        if (isJa) {
+          if (parts.length >= 3) {
+            const reading = parts[1];
+            const ko = parts.slice(2).join(': ').trim();
+            mergeDictEntry(runtimeDict.extJa, stripFurigana(head), { reading, ko });
+            if (reading && reading !== head) {
+              mergeDictEntry(runtimeDict.extJa, reading, { reading: stripFurigana(head), ko });
+            }
+          } else {
+            const ko = parts[1];
+            const embReading = extractFuriganaReading(head);
+            mergeDictEntry(runtimeDict.extJa, stripFurigana(head), { reading: embReading, ko });
+          }
+          added++;
+        } else {
+          const ko = parts.slice(1).join(': ').trim();
+          mergeDictEntry(runtimeDict.extEn, head, { reading: '', ko });
+          added++;
+        }
+      }
+      return added;
+    }
+
+    async function loadPersistedDictPacks() {
+      runtimeDict.extEn.clear();
+      runtimeDict.extJa.clear();
+      runtimeDict.extKanji.clear();
+      runtimeDict.packsMeta = [];
+      try {
+        const db = await openDictDb();
+        const packs = await new Promise((resolve) => {
+          const tx = db.transaction(DICT_STORE_NAME, 'readonly');
+          const req = tx.objectStore(DICT_STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+        packs.forEach((p) => {
+          if (!p || !p.content) return;
+          const cnt = parseTxtDictContent(p.content);
+          runtimeDict.packsMeta.push({
+            id: p.id,
+            name: p.name || p.id,
+            count: p.count || cnt,
+            addedAt: p.addedAt || 0
+          });
+        });
+        if (state.tab === 'dict') render();
+      } catch (e) {
+        /* Ignore IndexedDB restrictions in sandboxed preview */
+      }
+    }
+
     function mergeDictEntry(map, key, entry) {
       const cleanKey = safeStr(key).trim();
       if (!cleanKey) return;
@@ -2366,132 +2514,57 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function rebuildLessonDictIndex() {
-      runtimeDict.lessonEn.clear();
-      runtimeDict.lessonJa.clear();
-      runtimeDict.lessonKanji.clear();
+      try {
+        runtimeDict.lessonEn.clear();
+        runtimeDict.lessonJa.clear();
+        runtimeDict.lessonKanji.clear();
 
-      ['en', 'ja'].forEach((cid) => {
-        const list = state.lessons[cid] || [];
-        const targetMap = cid === 'en' ? runtimeDict.lessonEn : runtimeDict.lessonJa;
-        list.forEach((les) => {
-          (les.sections || []).forEach((sec) => {
-            const noteArr = [].concat(sec.notes || [], sec.vocab || [], sec.words || []);
-            noteArr.forEach((n) => {
-              const rawW = safeStr(n.word || n.term || n.ja || n.en || n.expr);
-              const plainW = stripFurigana(rawW);
-              const furi = safeStr(n.reading || n.furi || extractFuriganaReading(rawW));
-              const ko = safeStr(n.ko || n.kr || n.mean || n.def);
-              if (plainW && ko) {
-                mergeDictEntry(targetMap, plainW, { reading: furi, ko });
-                if (furi && cid === 'ja') mergeDictEntry(targetMap, furi, { reading: plainW, ko });
+        ['en', 'ja'].forEach((cid) => {
+          const list = Array.isArray(state.lessons[cid]) ? state.lessons[cid] : [];
+          const targetMap = cid === 'en' ? runtimeDict.lessonEn : runtimeDict.lessonJa;
+          list.forEach((les) => {
+            if (!les || typeof les !== 'object') return;
+            (Array.isArray(les.sections) ? les.sections : []).forEach((sec) => {
+              if (!sec || typeof sec !== 'object') return;
+              const noteArr = [].concat(sec.notes || [], sec.vocab || [], sec.words || []);
+              noteArr.forEach((n) => {
+                if (!n || typeof n !== 'object') return;
+                const rawW = safeStr(n.word || n.term || n.ja || n.en || n.expr);
+                const plainW = stripFurigana(rawW);
+                const furi = safeStr(n.reading || n.furi || extractFuriganaReading(rawW));
+                const ko = safeStr(n.ko || n.kr || n.mean || n.def);
+                if (plainW && ko) {
+                  mergeDictEntry(targetMap, plainW, { reading: furi, ko });
+                  if (furi && cid === 'ja') mergeDictEntry(targetMap, furi, { reading: plainW, ko });
+                }
+              });
+
+              (Array.isArray(sec.items) ? sec.items : []).forEach((it) => {
+                if (!it || typeof it !== 'object') return;
+                const rawW = safeStr(it.expr || it.word || it.term || it.pattern || it.ja || it.en);
+                const plainW = stripFurigana(rawW);
+                const furi = safeStr(it.reading || it.furi || extractFuriganaReading(rawW));
+                const ko = safeStr(it.ko || it.kr || it.mean || it.def);
+                if (plainW && ko && plainW.length <= 48) {
+                  mergeDictEntry(targetMap, plainW, { reading: furi, ko, extra: safeStr(it.def || it.desc) });
+                }
+              });
+
+              if (sec.kanji && safeStr(sec.hun || sec.meaning)) {
+                const kChar = stripFurigana(sec.kanji).trim().charAt(0);
+                if (kChar) {
+                  runtimeDict.lessonKanji.set(kChar, {
+                    hun: safeStr(sec.hun || sec.meaning),
+                    on: isPlaceholderDash(sec.onyomi || sec.on) ? '' : safeStr(sec.onyomi || sec.on),
+                    kun: isPlaceholderDash(sec.kunyomi || sec.kun) ? '' : safeStr(sec.kunyomi || sec.kun)
+                  });
+                }
               }
             });
-
-            (sec.items || []).forEach((it) => {
-              const rawW = safeStr(it.expr || it.word || it.term || it.pattern || it.ja || it.en);
-              const plainW = stripFurigana(rawW);
-              const furi = safeStr(it.reading || it.furi || extractFuriganaReading(rawW));
-              const ko = safeStr(it.ko || it.kr || it.mean || it.def);
-              if (plainW && ko && plainW.length <= 48) {
-                mergeDictEntry(targetMap, plainW, { reading: furi, ko, extra: safeStr(it.def || it.desc) });
-              }
-            });
-
-            if (sec.kanji && safeStr(sec.hun || sec.meaning)) {
-              const kChar = stripFurigana(sec.kanji).trim().charAt(0);
-              if (kChar) {
-                runtimeDict.lessonKanji.set(kChar, {
-                  hun: safeStr(sec.hun || sec.meaning),
-                  on: isPlaceholderDash(sec.onyomi || sec.on) ? '' : safeStr(sec.onyomi || sec.on),
-                  kun: isPlaceholderDash(sec.kunyomi || sec.kun) ? '' : safeStr(sec.kunyomi || sec.kun)
-                });
-              }
-            }
           });
         });
-      });
-    }
-
-    function openDictDb() {
-      return new Promise((resolve, reject) => {
-        try {
-          if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
-          const req = indexedDB.open(DICT_DB_NAME, 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(DICT_STORE_NAME)) {
-              db.createObjectStore(DICT_STORE_NAME, { keyPath: 'id' });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
-
-    function parseTxtDictContent(text) {
-      const lines = String(text || '').split(/\r?\n/);
-      let count = 0;
-      lines.forEach((rawLine) => {
-        const line = rawLine.trim();
-        if (!line || line.startsWith('#') || line.startsWith('//')) return;
-        const sep = line.includes('\t') ? '\t' : (line.includes('|') ? '|' : ':');
-        const parts = line.split(sep).map((p) => p.trim());
-        if (parts.length < 2 || !parts[0]) return;
-
-        const head = parts[0];
-        const isJaOrKanji = /[一-龯ぁ-んァ-ヴ]/.test(head);
-
-        if (isJaOrKanji && parts.length >= 4 && head.length === 1 && /[一-龯]/.test(head)) {
-          const hun = parts[1];
-          const on = isPlaceholderDash(parts[2]) ? '' : parts[2];
-          const kun = isPlaceholderDash(parts[3]) ? '' : parts[3];
-          runtimeDict.extKanji.set(head, { hun, on, kun });
-          const koSummary = [hun, on ? `음독 ${on}` : '', kun ? `훈독 ${kun}` : ''].filter(Boolean).join(' · ');
-          mergeDictEntry(runtimeDict.extJa, head, { reading: [on, kun].filter(Boolean).join(' / '), ko: koSummary });
-          count++;
-        } else if (isJaOrKanji && parts.length >= 3) {
-          const furi = parts[1];
-          const ko = parts.slice(2).join(': ').trim();
-          mergeDictEntry(runtimeDict.extJa, stripFurigana(head), { reading: furi, ko });
-          if (furi) mergeDictEntry(runtimeDict.extJa, furi, { reading: stripFurigana(head), ko });
-          count++;
-        } else {
-          const ko = parts.slice(1).join(': ').trim();
-          if (isJaOrKanji) {
-            mergeDictEntry(runtimeDict.extJa, stripFurigana(head), { reading: extractFuriganaReading(head), ko });
-          } else {
-            mergeDictEntry(runtimeDict.extEn, head, { reading: '', ko });
-          }
-          count++;
-        }
-      });
-      return count;
-    }
-
-    async function loadPersistedDictPacks() {
-      runtimeDict.extEn.clear();
-      runtimeDict.extJa.clear();
-      runtimeDict.extKanji.clear();
-      runtimeDict.packsMeta = [];
-      try {
-        const db = await openDictDb();
-        const packs = await new Promise((resolve, reject) => {
-          const tx = db.transaction(DICT_STORE_NAME, 'readonly');
-          const req = tx.objectStore(DICT_STORE_NAME).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-        packs.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
-        packs.forEach((p) => {
-          const c = parseTxtDictContent(p.content || '');
-          runtimeDict.packsMeta.push({ id: p.id, name: p.name, count: p.count || c, addedAt: p.addedAt });
-        });
-        if (state.tab === 'dict' || state.tab === 'home') render();
       } catch (e) {
-        /* Ignore IndexedDB errors in restricted iframe sandboxes */
+        /* Ignore dictionary indexing error on malformed custom JSON */
       }
     }
 
@@ -4026,11 +4099,79 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return `${k.slice(0, 6)}...${k.slice(-3)} (${k.length}자)`;
     }
 
+    function setApiStatusBox(kind, textOrHtml, allowHtml = false) {
+      const msgEl = document.getElementById('set-api-test-msg');
+      if (!msgEl) return;
+      msgEl.className = 'api-status-box is-' + (kind || 'info');
+      if (allowHtml) msgEl.innerHTML = textOrHtml;
+      else msgEl.textContent = textOrHtml;
+    }
+
+    function getThinkingForModel(modelId, normMode) {
+      const m = String(modelId || '').toLowerCase();
+      if (m.includes('2.5-flash')) {
+        return normMode === 'fast' ? { thinkingBudget: 0 } : { thinkingBudget: 512 };
+      }
+      if (m.includes('2.5-pro')) {
+        return { thinkingBudget: 512 };
+      }
+      if (m.includes('3.8-flash') || m.includes('3.1-pro') || m.includes('4-neon') || m.includes('4-carbon')) {
+        return { thinkingLevel: 'LOW' };
+      }
+      if (m.includes('3.5-flash-lite') || m.includes('3.6-flash') || m.includes('3-flash') || m.includes('helium') || m.includes('3.1-flash-lite')) {
+        return { thinkingLevel: normMode === 'fast' ? 'MINIMAL' : 'LOW' };
+      }
+      return null;
+    }
+
+    async function fetchAiStudioModelSet(apiKey, transport = 'query', timeoutMs = 4500) {
+      const base = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100';
+      const url = transport === 'query' ? `${base}&key=${encodeURIComponent(apiKey)}` : base;
+      const headers = transport === 'header' ? { 'x-goog-api-key': apiKey } : {};
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+      try {
+        const resp = await fetch(url, {
+          method: 'GET',
+          headers,
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (e) { data = null; }
+        if (resp.ok && data && Array.isArray(data.models)) {
+          const models = new Set();
+          data.models.forEach((m) => {
+            if (!m || !m.name) return;
+            const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+            if (methods.length && !methods.includes('generateContent')) return;
+            models.add(String(m.name).replace(/^models\//, ''));
+          });
+          return { ok: true, status: resp.status, transport, models, data };
+        }
+        return { ok: false, status: resp.status, transport, models: null, data, netErr: '' };
+      } catch (err) {
+        const isTimeout = err && err.name === 'AbortError';
+        return {
+          ok: false,
+          status: 0,
+          transport,
+          models: null,
+          data: null,
+          netErr: isTimeout ? '응답 시간 초과' : (safeStr(err && err.message) || '네트워크 연결 오류')
+        };
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
     // Direct 0ms routing supporting Google AI Studio AQ./AIza keys FIRST, plus Cloud Express AQ. fallback
     function getDirectRoutesForMode(apiKey, mode) {
       const normMode = normalizeAiMode(mode);
       const sig = getKeySig(apiKey);
       const isAq = /^AQ/i.test(apiKey);
+      const knownModels = state._aiStudioModels && state._aiStudioModels[sig] instanceof Set
+        ? state._aiStudioModels[sig]
+        : null;
       const list = [];
       const seen = new Set();
 
@@ -4038,45 +4179,72 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const k = `${gateway}:${apiVer}:${transport}:${modelId}`;
         if (seen.has(k)) return;
         seen.add(k);
-        list.push({ keySig: sig, mode: normMode, gateway, apiVer, transport, modelId, thinking });
+        list.push({
+          keySig: sig,
+          mode: normMode,
+          gateway,
+          apiVer,
+          transport,
+          modelId,
+          thinking: thinking !== undefined ? thinking : getThinkingForModel(modelId, normMode)
+        });
       };
 
-      const addBothTransports = (gateway, apiVer, modelId, thinking) => {
-        add(gateway, apiVer, 'header', modelId, thinking);
-        add(gateway, apiVer, 'query', modelId, thinking);
+      const addStudioModel = (modelId, preferredTransport) => {
+        if (knownModels && knownModels.size > 0 && !knownModels.has(modelId)) return;
+        if (preferredTransport === 'header') {
+          add('aistudio', 'v1beta', 'header', modelId);
+          add('aistudio', 'v1beta', 'query', modelId);
+        } else {
+          add('aistudio', 'v1beta', 'query', modelId);
+          add('aistudio', 'v1beta', 'header', modelId);
+        }
       };
 
       const cached = state._verifiedRoutes && state._verifiedRoutes[normMode];
       if (cached && cached.keySig === sig && cached.modelId) {
-        add(cached.gateway, cached.apiVer, cached.transport, cached.modelId, cached.thinking || null);
+        add(cached.gateway, cached.apiVer, cached.transport, cached.modelId, cached.thinking);
       }
 
-      // 1st Priority: Google AI Studio (generativelanguage.googleapis.com)
-      // New AI Studio keys start with "AQ.Ab8RN6..." and new projects use Gemini 3.5+ / Helium models.
-      if (normMode === 'fast') {
-        addBothTransports('aistudio', 'v1beta', 'gemini-3.5-flash-lite', { thinkingLevel: 'MINIMAL' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-helium', { thinkingLevel: 'MINIMAL' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-3.6-flash', { thinkingLevel: 'MINIMAL' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-3-flash-preview', { thinkingLevel: 'MINIMAL' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-2.5-flash', { thinkingBudget: 0 });
-      } else {
-        addBothTransports('aistudio', 'v1beta', 'gemini-helium', { thinkingLevel: 'LOW' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-3.8-flash', { thinkingLevel: 'LOW' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-3.6-flash', { thinkingLevel: 'LOW' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-3.5-flash-lite', { thinkingLevel: 'LOW' });
-        addBothTransports('aistudio', 'v1beta', 'gemini-3.1-pro-preview', { thinkingLevel: 'LOW' });
+      const fastOrder = [
+        'gemini-3.5-flash-lite',
+        'gemini-3-flash-preview',
+        'gemini-3.6-flash',
+        'gemini-helium',
+        'gemini-2.5-flash',
+        'gemini-3.1-flash-lite',
+        'gemini-2.5-flash-lite'
+      ];
+      const preciseOrder = [
+        'gemini-helium',
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
+        'gemini-3-flash-preview',
+        'gemini-3.1-pro-preview',
+        'gemini-2.5-pro',
+        'gemini-2.5-flash',
+        'gemini-3.5-flash-lite'
+      ];
+
+      const studioOrder = normMode === 'fast' ? fastOrder : preciseOrder;
+      const prefTr = isAq ? 'header' : 'query';
+      studioOrder.forEach((m) => addStudioModel(m, prefTr));
+
+      if (knownModels && list.length === 0) {
+        Array.from(knownModels)
+          .filter((m) => /gemini/i.test(m) && !/tts|embedding|live|transcribe|imagen|veo/i.test(m))
+          .slice(0, 4)
+          .forEach((m) => addStudioModel(m, prefTr));
       }
 
-      // 2nd Priority: Google Cloud Express / Vertex AI (only if AQ. key was issued in Cloud Express)
       if (isAq) {
-        if (normMode === 'fast') {
-          addBothTransports('vertex', 'v1beta1', 'gemini-3-flash-preview', { thinkingLevel: 'MINIMAL' });
-          addBothTransports('vertex', 'v1', 'gemini-2.5-flash', { thinkingBudget: 0 });
-        } else {
-          addBothTransports('vertex', 'v1beta1', 'gemini-3-flash-preview', { thinkingLevel: 'LOW' });
-          addBothTransports('vertex', 'v1beta1', 'gemini-3.1-pro-preview', { thinkingLevel: 'LOW' });
-          addBothTransports('vertex', 'v1', 'gemini-2.5-pro', { thinkingBudget: 512 });
-        }
+        const vxModels = normMode === 'fast'
+          ? [['v1beta1', 'gemini-3-flash-preview'], ['v1', 'gemini-2.5-flash']]
+          : [['v1beta1', 'gemini-3-flash-preview'], ['v1beta1', 'gemini-3.1-pro-preview'], ['v1', 'gemini-2.5-pro']];
+        vxModels.forEach(([ver, m]) => {
+          add('vertex', ver, 'query', m);
+          add('vertex', ver, 'header', m);
+        });
       }
       return list;
     }
@@ -4191,21 +4359,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function formatFriendlyGeminiError(apiKey, track) {
-      if (track.otherErrors.length > 0) {
-        const joinedOther = track.otherErrors.map((e) => e.info.combined).join(' | ');
-        if (/RESOURCE_EXHAUSTED|quota|429/i.test(joinedOther)) {
-          return '분당 무료 요청 한도(429)에 도달했습니다. 약 30~60초 뒤 다시 시도해 주세요.';
-        }
+      const allInfos = []
+        .concat(track.otherErrors.map((e) => e.info))
+        .concat(track.authErrors.map((e) => e.info));
+      const allText = allInfos.map((i) => i.combined).join(' | ');
+
+      if (/RESOURCE_EXHAUSTED|quota|429/i.test(allText)) {
+        return '분당 무료 요청 한도(429)에 도달했습니다. 약 30~60초 뒤 다시 시도해 주세요.';
+      }
+      const allZero = allInfos.length > 0 && allInfos.every((i) => i.status === 0);
+      if (allZero) {
+        return '브라우저에서 Google AI 서버로 연결하지 못했습니다. 에디터 미리보기 화면이라면 실제 Safari / 홈 화면 앱에서 확인하거나 인터넷 연결을 점검해 주세요.';
+      }
+      if (track.otherErrors.length > 0 && track.otherErrors[0].info.status !== 0) {
         return track.otherErrors[0].info.msg;
       }
-      if (track.authErrors.length > 0) {
+      if (track.authErrors.length > 0 || track.serviceDisabledGateways.size > 0) {
+        const projMatch = allText.match(/project[=\s]+(\d{6,})/i);
+        const projNote = projMatch ? ` (감지된 프로젝트: ${projMatch[1]})` : '';
         if (/^AQ/i.test(apiKey)) {
-          return `AQ 인증키 인증에 실패했습니다 (${maskKeyPreview(apiKey)}). ① 방금 발급한 키라면 활성화까지 약 1분 뒤 다시 눌러 보시고, ② 외부 채팅 등에 공개된 키는 구글 보안 시스템이 자동 차단할 수 있으므로 Google AI Studio(aistudio.google.com/apikey)에서 [Create API key]로 새 키를 발급해 입력해 주세요.`;
+          return `Google 서버가 이 AQ 인증키(${maskKeyPreview(apiKey)})를 거부했습니다${projNote}. 채팅창 등 외부에 노출되어 자동 차단되었거나 Gemini API 권한이 없는 프로젝트 키일 수 있으니, Google AI Studio(aistudio.google.com/apikey)에서 [새 프로젝트로 API 키 만들기]를 눌러 새 키를 발급해 주세요.`;
         }
-        return `API 키가 유효하지 않습니다 (${maskKeyPreview(apiKey)}). Google AI Studio에서 키 전체를 다시 복사해 저장해 주세요.`;
-      }
-      if (track.serviceDisabledGateways.size > 0) {
-        return `이 API 키의 프로젝트에서 Gemini API(Generative Language API)가 비활성화되어 있습니다. Google AI Studio(aistudio.google.com/apikey)에서 새 프로젝트로 API 키를 발급해 주세요.`;
+        return `API 키(${maskKeyPreview(apiKey)})가 유효하지 않거나 비활성화되었습니다${projNote}. Google AI Studio(aistudio.google.com/apikey)에서 새 키를 발급해 입력해 주세요.`;
       }
       return 'AI 서버 응답을 받지 못했습니다. 네트워크와 API 키를 확인한 뒤 다시 시도해 주세요.';
     }
@@ -4215,26 +4390,125 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (!fmtCheck.ok) throw new Error(fmtCheck.msg);
 
       const normMode = normalizeAiMode(mode);
-      const routes = getDirectRoutesForMode(apiKey, normMode);
+      const sig = getKeySig(apiKey);
+      const isAq = /^AQ/i.test(apiKey);
       const track = createRouteTracker();
+      let detectedProjectId = '';
 
-      for (let i = 0; i < routes.length; i++) {
-        const route = routes[i];
-        if (shouldSkipRoute(route, track)) continue;
+      const recordProbeErr = (gateway, transport, modelId, res) => {
+        const info = extractGeminiErrorDetail(res);
+        const pm = info.combined.match(/project[=\s]+(\d{6,})/i);
+        if (pm && pm[1]) detectedProjectId = pm[1];
+        classifyAndRecordRouteFailure({ gateway, transport, modelId }, info, track);
+      };
 
-        const res = await invokeGeminiRoute(route, apiKey, {
-          contents: [{ role: 'user', parts: [{ text: 'OK' }] }]
-        }, 8000);
-
-        if (res.ok && res.data && Array.isArray(res.data.candidates)) {
-          state._verifiedRoutes[normMode] = route;
-          saveLocalState();
-          return route;
-        }
-        const errInfo = extractGeminiErrorDetail(res);
-        classifyAndRecordRouteFailure(route, errInfo, track);
+      // Step 1: Fast parallel discovery (takes ~0.4s - 2.5s instead of 60s+ sequential waiting)
+      const probeTasks = [
+        fetchAiStudioModelSet(apiKey, 'query', 4500),
+        fetchAiStudioModelSet(apiKey, 'header', 4500)
+      ];
+      const vertexQuickRoute = {
+        keySig: sig,
+        mode: normMode,
+        gateway: 'vertex',
+        apiVer: 'v1beta1',
+        transport: 'query',
+        modelId: 'gemini-3-flash-preview',
+        thinking: { thinkingLevel: 'MINIMAL' }
+      };
+      if (isAq) {
+        probeTasks.push(
+          invokeGeminiRoute(vertexQuickRoute, apiKey, {
+            contents: [{ role: 'user', parts: [{ text: 'OK' }] }],
+            generationConfig: { maxOutputTokens: 6 }
+          }, 5000)
+        );
       }
-      throw new Error(formatFriendlyGeminiError(apiKey, track));
+
+      const probeResults = await Promise.all(probeTasks);
+      const studioListOk = probeResults.find((r) => r && r.models instanceof Set && r.models.size > 0);
+
+      if (studioListOk) {
+        state._aiStudioModels[sig] = studioListOk.models;
+        const studioRoutes = getDirectRoutesForMode(apiKey, normMode)
+          .filter((r) => r.gateway === 'aistudio' && r.transport === studioListOk.transport)
+          .slice(0, 3);
+
+        for (let i = 0; i < studioRoutes.length; i++) {
+          const candidate = studioRoutes[i];
+          const pingRes = await invokeGeminiRoute(candidate, apiKey, {
+            contents: [{ role: 'user', parts: [{ text: 'OK' }] }],
+            generationConfig: { maxOutputTokens: 6 }
+          }, 5500);
+
+          if (pingRes.ok && pingRes.data && Array.isArray(pingRes.data.candidates)) {
+            state._verifiedRoutes[normMode] = candidate;
+            saveLocalState();
+            return candidate;
+          }
+          recordProbeErr('aistudio', candidate.transport, candidate.modelId, pingRes);
+        }
+
+        // Model list succeeded on AI Studio even if one model hit a temporary limit
+        if (studioRoutes.length > 0 && track.authErrors.length === 0) {
+          state._verifiedRoutes[normMode] = studioRoutes[0];
+          saveLocalState();
+          return studioRoutes[0];
+        }
+      } else {
+        if (probeResults[0]) recordProbeErr('aistudio', 'query', 'models', probeResults[0]);
+        if (probeResults[1]) recordProbeErr('aistudio', 'header', 'models', probeResults[1]);
+      }
+
+      if (isAq && probeResults[2]) {
+        const vxRes = probeResults[2];
+        if (vxRes.ok && vxRes.data && Array.isArray(vxRes.data.candidates)) {
+          state._verifiedRoutes[normMode] = vertexQuickRoute;
+          saveLocalState();
+          return vertexQuickRoute;
+        }
+        recordProbeErr('vertex', 'query', vertexQuickRoute.modelId, vxRes);
+      }
+
+      // Step 2: Fallback direct generateContent probe (covers keys restricted from ListModels)
+      const fallbackCandidates = [
+        { keySig: sig, mode: normMode, gateway: 'aistudio', apiVer: 'v1beta', transport: isAq ? 'header' : 'query', modelId: 'gemini-3.5-flash-lite', thinking: { thinkingLevel: 'MINIMAL' } },
+        { keySig: sig, mode: normMode, gateway: 'aistudio', apiVer: 'v1beta', transport: 'query', modelId: 'gemini-2.5-flash', thinking: { thinkingBudget: 0 } }
+      ];
+      if (isAq) {
+        fallbackCandidates.push({
+          keySig: sig,
+          mode: normMode,
+          gateway: 'vertex',
+          apiVer: 'v1',
+          transport: 'header',
+          modelId: 'gemini-2.5-flash',
+          thinking: { thinkingBudget: 0 }
+        });
+      }
+
+      const fbFiltered = fallbackCandidates.filter((r) => !shouldSkipRoute(r, track));
+      if (fbFiltered.length > 0) {
+        const fbResults = await Promise.all(
+          fbFiltered.map((r) => invokeGeminiRoute(r, apiKey, {
+            contents: [{ role: 'user', parts: [{ text: 'OK' }] }],
+            generationConfig: { maxOutputTokens: 6 }
+          }, 5500))
+        );
+        for (let i = 0; i < fbResults.length; i++) {
+          if (fbResults[i].ok && fbResults[i].data && Array.isArray(fbResults[i].data.candidates)) {
+            state._verifiedRoutes[normMode] = fbFiltered[i];
+            saveLocalState();
+            return fbFiltered[i];
+          }
+          recordProbeErr(fbFiltered[i].gateway, fbFiltered[i].transport, fbFiltered[i].modelId, fbResults[i]);
+        }
+      }
+
+      const err = new Error(formatFriendlyGeminiError(apiKey, track));
+      err.projectId = detectedProjectId;
+      err.isAuthOrDisabled = track.authErrors.length > 0 || track.serviceDisabledGateways.size > 0;
+      throw err;
     }
 
     async function callGeminiVisionJson(apiKey, parts, mode, onStatus) {
@@ -4242,9 +4516,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (!fmtCheck.ok) throw new Error(fmtCheck.msg);
 
       const normMode = normalizeAiMode(mode);
+      const sig = getKeySig(apiKey);
       const mMeta = AI_MODE_META[normMode] || AI_MODE_META.fast;
-      const routes = getDirectRoutesForMode(apiKey, normMode);
-      const track = createRouteTracker();
 
       const startedAt = Date.now();
       const updateTimer = () => {
@@ -4256,6 +4529,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const timerId = setInterval(updateTimer, 300);
 
       try {
+        if (!(state._verifiedRoutes && state._verifiedRoutes[normMode] && state._verifiedRoutes[normMode].keySig === sig)) {
+          const prefTr = /^AQ/i.test(apiKey) ? 'header' : 'query';
+          const altTr = prefTr === 'header' ? 'query' : 'header';
+          const [p1, p2] = await Promise.all([
+            fetchAiStudioModelSet(apiKey, prefTr, 2500),
+            fetchAiStudioModelSet(apiKey, altTr, 2500)
+          ]);
+          const okProbe = (p1.ok && p1.models && p1.models.size > 0) ? p1 : ((p2.ok && p2.models && p2.models.size > 0) ? p2 : null);
+          if (okProbe) {
+            state._aiStudioModels[sig] = okProbe.models;
+          }
+        }
+
+        const routes = getDirectRoutesForMode(apiKey, normMode);
+        const track = createRouteTracker();
+
         for (let i = 0; i < routes.length; i++) {
           const route = routes[i];
           if (shouldSkipRoute(route, track)) continue;
@@ -4271,7 +4560,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             generationConfig: genCfg
           }, mMeta.timeoutMs);
 
-          // Retry immediately without thinkingConfig if a model rejects the thinking parameter
           if (!res.ok && res.status === 400 && route.thinking) {
             const firstErr = safeStr(res.data && res.data.error && res.data.error.message);
             if (/thinking|Unknown name|INVALID_ARGUMENT/i.test(firstErr) && !/API key not valid/i.test(firstErr)) {
@@ -4791,8 +5079,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         syncAiModeButtonsUI();
 
         const mMeta = AI_MODE_META[norm];
-        const setMsg = document.getElementById('set-api-test-msg');
-        if (setMsg) setMsg.textContent = mMeta.desc;
+        setApiStatusBox('info', mMeta.desc);
 
         const photoMsg = document.getElementById('photo-progress-msg');
         if (photoMsg && state.photoQueue.length) {
@@ -4801,15 +5088,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       },
 
-      autoSaveApiKeyDraft(rawVal) {
+      onApiKeyInput(rawVal) {
         const cleaned = sanitizeApiKey(rawVal);
-        if (!cleaned || cleaned === state.apiKey) return;
-        const check = validateApiKeyFormat(cleaned);
-        if (check.ok) {
-          state.apiKey = cleaned;
+        if (cleaned !== state.apiKey) {
           state._verifiedRoutes = {};
-          saveLocalState();
         }
+      },
+
+      autoSaveApiKeyDraft(rawVal) {
+        this.onApiKeyInput(rawVal);
       },
 
       openSettingsModal() {
@@ -4823,14 +5110,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const mMeta = AI_MODE_META[state.aiMode];
         const visBtn = document.getElementById('btn-toggle-key-vis');
         if (visBtn) visBtn.textContent = '키 보기';
-        const msgEl = document.getElementById('set-api-test-msg');
-        if (msgEl) {
-          if (state.apiKey) {
-            const kType = /^AQ/i.test(state.apiKey) ? 'AQ 인증키' : 'AIza 키';
-            msgEl.textContent = `저장된 ${kType} (${maskKeyPreview(state.apiKey)}) · ${mMeta.label} 모드`;
+        if (state.apiKey) {
+          const kType = /^AQ/i.test(state.apiKey) ? 'AQ 인증키' : 'AIza 키';
+          const cached = state._verifiedRoutes && state._verifiedRoutes[state.aiMode];
+          if (cached && cached.keySig === getKeySig(state.apiKey)) {
+            const gwLabel = cached.gateway === 'vertex' ? 'Cloud Express' : 'AI Studio';
+            setApiStatusBox('ok', `🟢 API 키 연결 정상! (${kType} · ${gwLabel} · ${cached.modelId})`);
           } else {
-            msgEl.textContent = mMeta.desc;
+            setApiStatusBox('info', `저장된 ${kType} (${maskKeyPreview(state.apiKey)}) · [🔌 키 연결 확인]을 눌러 연결을 점검해 보세요.`);
           }
+        } else {
+          setApiStatusBox('info', 'API 키를 입력한 뒤 [🔌 키 연결 확인]을 눌러 주세요.');
         }
         document.getElementById('modal-settings').classList.remove('hidden');
       },
@@ -4851,8 +5141,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         if (cleaned) {
           const check = validateApiKeyFormat(cleaned);
           if (!check.ok) {
-            const msgEl = document.getElementById('set-api-test-msg');
-            if (msgEl) msgEl.textContent = '🔴 ' + check.msg;
+            setApiStatusBox('err', '🔴 ' + check.msg);
             showToast('API 키 형식을 확인해 주세요.');
             return;
           }
@@ -4862,25 +5151,26 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
         state.apiKey = cleaned;
         saveLocalState();
-        const msgEl = document.getElementById('set-api-test-msg');
-        if (msgEl) {
-          msgEl.textContent = cleaned
-            ? `✅ 저장 완료 (${/^AQ/i.test(cleaned) ? 'AQ 인증키' : 'AIza 키'} · ${cleaned.length}자)`
-            : 'API 키가 비워졌습니다.';
-        }
+        setApiStatusBox(
+          cleaned ? 'info' : 'err',
+          cleaned
+            ? `✅ 키 저장 완료 (${/^AQ/i.test(cleaned) ? 'AQ 인증키' : 'AIza 키'} · ${cleaned.length}자). 옆의 [🔌 키 연결 확인]을 눌러 정상 작동 여부를 확인해 보세요.`
+            : 'API 키가 비워졌습니다.'
+        );
         showToast('Gemini API 키가 저장되었습니다.');
       },
 
       async testApiKeyNow() {
         const inp = document.getElementById('set-api-key');
-        const cleaned = sanitizeApiKey(inp ? inp.value : state.apiKey);
+        const rawVal = inp ? inp.value : state.apiKey;
+        const cleaned = sanitizeApiKey(rawVal);
         if (inp) inp.value = cleaned;
-        const msgEl = document.getElementById('set-api-test-msg');
         const btn = document.getElementById('btn-test-api-key');
 
         const check = validateApiKeyFormat(cleaned);
         if (!check.ok) {
-          if (msgEl) msgEl.textContent = '🔴 ' + check.msg;
+          setApiStatusBox('err', '🔴 ' + check.msg);
+          showToast(cleaned ? 'API 키 형식을 확인해 주세요.' : '먼저 API 키를 입력해 주세요.');
           return;
         }
 
@@ -4888,21 +5178,54 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         state._verifiedRoutes = {};
         saveLocalState();
 
-        if (btn) btn.disabled = true;
-        if (msgEl) msgEl.textContent = '⏳ 키 연결 확인 중...';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = '⏳ 확인 중...';
+        }
+        const t0 = Date.now();
+        setApiStatusBox('loading', '⏳ Google AI 서버와 키 연결을 확인하는 중입니다... (0.0초)');
+        const tick = setInterval(() => {
+          const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+          setApiStatusBox('loading', `⏳ Google AI 서버와 키 연결을 확인하는 중입니다... (${elapsed}초)`);
+        }, 250);
+
         try {
           const mode = normalizeAiMode(state.aiMode);
           const route = await verifyApiKeyForMode(cleaned, mode);
+          clearInterval(tick);
           const keyKind = /^AQ/i.test(cleaned) ? 'AQ 인증키' : 'AIza 키';
           const gwLabel = route.gateway === 'vertex' ? 'Cloud Express' : 'AI Studio';
-          if (msgEl) {
-            msgEl.textContent = `🟢 API 키 연결 정상! (${keyKind} · ${gwLabel} · ${AI_MODE_META[mode].label} 모드 준비 완료)`;
-          }
-          showToast('API 키 연결이 확인되었습니다!');
+          setApiStatusBox(
+            'ok',
+            `🟢 API 키 연결 정상! (${keyKind} · ${gwLabel} · ${route.modelId} · ${AI_MODE_META[mode].label} 준비 완료)`
+          );
+          showToast('🟢 API 키 연결 정상!');
         } catch (err) {
-          if (msgEl) msgEl.textContent = '🔴 ' + (err.message || '연결 실패');
+          clearInterval(tick);
+          const errMsg = escapeHtml((err && err.message) || '연결 실패');
+          if (err && err.isAuthOrDisabled) {
+            const projLink = err.projectId
+              ? `<a href="https://console.developers.google.com/apis/api/generativelanguage.googleapis.com/overview?project=${encodeURIComponent(err.projectId)}" target="_blank" rel="noopener noreferrer" class="tb-btn px-2.5 py-1.5 text-[11px] mt-1.5">☁️ 프로젝트(${escapeHtml(err.projectId)}) Gemini API 켜기 ↗</a>`
+              : '';
+            setApiStatusBox(
+              'err',
+              `<div>🔴 ${errMsg}</div>
+               <div class="mt-2 pt-2 border-t border-current/20 flex flex-wrap gap-1.5">
+                 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="tb-btn-acc px-3 py-1.5 text-[11px]">🔑 Google AI Studio 새 무료 키 발급 ↗</a>
+                 ${projLink}
+               </div>`,
+              true
+            );
+          } else {
+            setApiStatusBox('err', '🔴 ' + ((err && err.message) || '연결 실패'));
+          }
+          showToast('API 키 연결 실패 — 안내 메시지를 확인해 주세요.');
         } finally {
-          if (btn) btn.disabled = false;
+          clearInterval(tick);
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '🔌 키 연결 확인';
+          }
         }
       },
 
@@ -4940,7 +5263,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
         if (/^https?:$/i.test(window.location.protocol)) {
           try {
-            const resp = await fetch(window.location.pathname + '?_check=' + Date.now(), { cache: 'no-store' });
+            const resp = await fetch(window.location.pathname + '?_check=' + Date.now(), {
+              cache: 'no-store',
+              headers: { 'Cache-Control': 'no-cache' }
+            });
             if (resp.ok) {
               const html = await resp.text();
               const m = html.match(/name="ebs-app-build"\s+content="([^"]+)"/i) || html.match(/content="([^"]+)"\s+name="ebs-app-build"/i);
@@ -4957,7 +5283,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           }
         }
         render();
-        showToast(state.fbUrl ? '최신 상태로 동기화되었습니다.' : '화면을 새로고침했습니다.');
+        showToast(state.fbUrl ? `최신 상태입니다 (v${APP_BUILD})` : `새로고침 완료 (v${APP_BUILD})`);
       },
 
       exportJsonBackup() {
@@ -5010,15 +5336,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
         ['#set-api-key', '#sync-fb-url'].forEach((sel) => {
           const inp = clone.querySelector(sel);
-          if (inp) {
-            inp.value = '';
-            inp.removeAttribute('value');
-          }
+          if (inp) inp.removeAttribute('value');
         });
-        ['#main-view', '#modal-word-body', '#photo-preview-grid', '#photo-progress-msg', '#sync-status-msg', '#set-api-test-msg'].forEach((sel) => {
+        ['#main-view', '#modal-word-body', '#photo-preview-grid', '#photo-progress-msg', '#sync-status-msg'].forEach((sel) => {
           const el = clone.querySelector(sel);
           if (el) el.innerHTML = '';
         });
+        const statusBox = clone.querySelector('#set-api-test-msg');
+        if (statusBox) {
+          statusBox.className = 'api-status-box is-info';
+          statusBox.textContent = 'API 키를 입력하고 [🔌 키 연결 확인]을 눌러 주세요.';
+        }
         const htmlText = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
         const a = document.createElement('a');
